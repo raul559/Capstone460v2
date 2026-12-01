@@ -11,6 +11,8 @@ import {
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { getConditionContent } from '../data/condition-content';
+import { BulletList } from '../components/bullet-list';
+import { Section } from '../components/section';
 
 export default function LearnMoreScreen() {
   const { code } = useLocalSearchParams<{ code?: string }>();
@@ -117,34 +119,6 @@ export default function LearnMoreScreen() {
   );
 }
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <View style={styles.section}>
-      <ThemedText style={styles.sectionTitle}>{title}</ThemedText>
-      {children}
-    </View>
-  );
-}
-
-function BulletList({ items }: { items: string[] }) {
-  return (
-    <View style={styles.bulletList}>
-      {items.map((item, index) => (
-        <View key={`${index}-${item}`} style={styles.bulletRow}>
-          <ThemedText style={styles.bullet}>•</ThemedText>
-          <ThemedText style={styles.body}>{item}</ThemedText>
-        </View>
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -202,28 +176,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
-  section: {
-    marginBottom: 22,
-  },
-  sectionTitle: {
-    fontSize: 19,
-    fontWeight: '700',
-    marginBottom: 10,
-  },
   body: {
     fontSize: 15,
-    lineHeight: 23,
-  },
-  bulletList: {
-    gap: 9,
-  },
-  bulletRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-  },
-  bullet: {
-    fontSize: 18,
     lineHeight: 23,
   },
   disclaimer: {
