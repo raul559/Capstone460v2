@@ -20,9 +20,9 @@ This project was developed as part of a Senior Capstone at Purdue University For
 ```
 apps/
   mobile/        React Native (Expo) mobile app — active V2 development
-  web-v1/        React/Vite web frontend (V1, served by legacy/v1-node)
 legacy/
-  v1-node/       Node/Express server: auth, image storage, serves apps/web-v1
+  v1-web/        React/Vite web frontend (V1, served by legacy/v1-node)
+  v1-node/       Node/Express server: auth, image storage, serves legacy/v1-web
   v1-flask/      Python/Flask API: ML inference, expert system, chatbot
 services/        FastAPI backend for V2 (see docs/architecture)
 intelligence/    V2 ML and expert-system modules (see docs/architecture)
