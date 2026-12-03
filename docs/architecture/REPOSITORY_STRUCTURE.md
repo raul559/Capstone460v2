@@ -187,6 +187,7 @@ skinai/
 ├── models/
 │   ├── README.md
 │   ├── manifest.json
+│   ├── artifacts/              # Git-ignored local copy of the pinned model file
 │   └── datasets/
 │       └── skinai-master/      # dataset summaries and checksums, no row-level data
 │

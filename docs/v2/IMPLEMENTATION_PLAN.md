@@ -93,10 +93,12 @@ processes, and the first FastAPI request.
 **Status: in progress.** V1 expert-system reference captured
 (`tests/regression/expert/`: CF math, rules, risk selection, evidence
 mapping, and known V1 behaviors KI-1 to KI-7). Decisions in ADR 0005. CF
-engine ported (`intelligence/expert/`, `cf-rules-v1`). Model probability
-fixtures and the ML port wait for the v4 model.
+engine ported (`intelligence/expert/`, `cf-rules-v1`). v4 model located and
+pinned in `models/manifest.json` (`resnet50-v4`). Next: model probability
+fixtures and the ML port.
 
-- [ ] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
+- [x] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
+      (`resnet50-v4`; file kept out of Git, storage location still to decide)
 - [ ] Capture V1 regression fixtures before porting:
       CF math, rules + risk selection, and the model's 7 probabilities on test images
 - [x] Decision record: keep or change V1's missing-intake → "no",

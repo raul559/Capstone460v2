@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "model_version": "resnet50-v4",
+  "description": "Seven-class ResNet50 that SkinAI V1 deployed. V1 does not record its training data or metrics.",
+  "artifact": {
+    "file_name": "resnet50_skin_disease_finetuned_v4.keras",
+    "local_path": "models/artifacts/resnet50_skin_disease_finetuned_v4.keras",
+    "sha256": "09ec2efb6d41c3dff034ac2c3b864792bca4ee638ced1ab303bef132b40999a4",
+    "size_bytes": 217039243,
+    "format": "keras-v3",
+    "storage": "pending: not in Git; see models/README.md"
+  },
+  "framework": {
+    "saved_with_keras": "3.10.0",
+    "saved_at": "2026-02-12T23:31:21",
+    "v1_runtime": {"tensorflow": "2.20.0", "keras": "3.13.2", "numpy": "2.3.4", "pillow": "12.0.0"}
+  },
+  "input": {
+    "shape": [null, 224, 224, 3],
+    "dtype": "float32",
+    "color": "RGB",
+    "value_range": [0, 255],
+    "in_model_preprocessing": "resnet50 preprocess_input (caffe): RGB to BGR, add [-103.939, -116.779, -123.68]"
+  },
+  "output": {
+    "activation": "softmax",
+    "classes": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
+  },
+  "inactive_at_inference": ["RandomFlip", "RandomRotation", "RandomZoom"]
+}
