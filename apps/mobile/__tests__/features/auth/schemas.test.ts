@@ -1,5 +1,5 @@
 import { AUTH_VALIDATION, PASSWORD_MIN_LENGTH } from '@/features/auth/constants';
-import { registerSchema, signInSchema } from '@/features/auth/schemas';
+import { changePasswordSchema, registerSchema, signInSchema } from '@/features/auth/schemas';
 import { NAME_MAX_LENGTH, NAME_TOO_LONG_MESSAGE } from '@/utils/profile-name-schema';
 
 const VALID_REGISTRATION = {
@@ -74,5 +74,34 @@ describe('registerSchema', () => {
     expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.path).toEqual(['confirmPassword']);
     expect(firstError(result)).toBe(AUTH_VALIDATION.passwordsDiffer);
+  });
+});
+
+describe('changePasswordSchema', () => {
+  const VALID = {
+    currentPassword: 'old-password',
+    newPassword: 'new-password-1',
+    confirmPassword: 'new-password-1',
+  };
+
+  it('accepts a different, long-enough, confirmed new password', () => {
+    expect(changePasswordSchema.safeParse(VALID).success).toBe(true);
+  });
+
+  it('rejects reusing the current password', () => {
+    const result = changePasswordSchema.safeParse({
+      ...VALID,
+      newPassword: 'old-password',
+      confirmPassword: 'old-password',
+    });
+
+    expect(result.error?.issues[0]?.path).toEqual(['newPassword']);
+    expect(firstError(result)).toBe(AUTH_VALIDATION.passwordUnchanged);
+  });
+
+  it('rejects a mismatched confirmation', () => {
+    const result = changePasswordSchema.safeParse({ ...VALID, confirmPassword: 'other-password' });
+
+    expect(result.error?.issues[0]?.path).toEqual(['confirmPassword']);
   });
 });
