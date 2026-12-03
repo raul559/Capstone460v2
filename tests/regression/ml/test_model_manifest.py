@@ -35,6 +35,8 @@ def test_manifest_pins_the_artifact() -> None:
     assert re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"])
     assert artifact["local_path"].startswith("models/artifacts/")
     assert MANIFEST["model_version"] == "resnet50-v4"
+    assert artifact["download_url"].startswith("https://github.com/")
+    assert artifact["download_url"].endswith("/" + artifact["file_name"])
 
 
 def test_manifest_input_matches_v1_preprocessing() -> None:

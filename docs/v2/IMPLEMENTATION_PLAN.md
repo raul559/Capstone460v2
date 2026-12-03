@@ -98,7 +98,7 @@ pinned in `models/manifest.json` (`resnet50-v4`). Next: model probability
 fixtures and the ML port.
 
 - [x] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
-      (`resnet50-v4`; file kept out of Git, storage location still to decide)
+      (`resnet50-v4`; file kept out of Git, on GitHub release `model-resnet50-v4`)
 - [ ] Capture V1 regression fixtures before porting:
       CF math, rules + risk selection, and the model's 7 probabilities on test images
 - [x] Decision record: keep or change V1's missing-intake → "no",

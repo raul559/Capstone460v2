@@ -20,14 +20,18 @@ deployed. It records the file's SHA-256, size, Keras version, input contract
 model), and the seven-class output order. `tests/regression/ml/` checks that
 order against `intelligence/expert` and V1.
 
-The 217 MB `.keras` file is not in Git. Put it at
-`models/artifacts/resnet50_skin_disease_finetuned_v4.keras` (Git-ignored) and
-check it:
+The 217 MB `.keras` file is not in Git. It is attached to the GitHub release
+[`model-resnet50-v4`](https://github.com/raul559/Capstone460v2/releases/tag/model-resnet50-v4).
+Download it into the Git-ignored `models/artifacts/` folder and check it from
+the repo root:
 
 ```bash
+gh release download model-resnet50-v4 -D models/artifacts
 python scripts/models/verify_model_artifact.py
 ```
 
-Where the team downloads it from is still to be decided (`artifact.storage`).
+The release is public because the repository is; the checksum, not the
+download location, is what makes the file trustworthy. A release asset should
+never be replaced in place: a new model gets a new release tag.
 Replacing the model means a new `model_version`, a new manifest entry, and new
 regression fixtures; it never happens as a cleanup.
