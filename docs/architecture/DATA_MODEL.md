@@ -255,9 +255,13 @@ Designed in the architecture diagrams, added only when their milestone starts:
 
 | Table | Milestone | Purpose |
 |---|---|---|
-| `explanations` | 7 | Gemini text for an analysis, stored separately from the deterministic result, with provider and model |
+| `explanations` | 7 | Gemini text for an analysis, stored separately from the deterministic result, with provider, model, prompt version, and the passages used |
 | `conversations`, `conversation_messages` | 7 | Assistant chat sessions |
+| `knowledge_passages` | 7, if grounding is used | Curated, versioned educational passages with a pgvector `vector` column for retrieval; never user data |
 | `reports` | 8 | Shareable summaries and clinician notes |
+
+The Milestone 7 tables follow [ADR 0003](decisions/0003-llm-explanations-fastapi-and-pgvector.md)
+(proposed): the LLM is called from FastAPI and cannot write any result table.
 
 ## Database roles
 

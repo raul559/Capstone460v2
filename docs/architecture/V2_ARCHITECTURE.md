@@ -121,6 +121,10 @@ Acceptable prototype alternative:
 - Place the provider behind an `AssistantService` interface
 - The LLM may explain deterministic results and guide the user through follow-up information
 - The LLM must not independently determine the final risk classification
+- Proposed direction for Milestone 7: the Gemini call stays in FastAPI, and
+  explanations are grounded in curated content retrieved with pgvector in the
+  same Supabase Postgres (no Edge Functions or separate vector store). See
+  [ADR 0003](decisions/0003-llm-explanations-fastapi-and-pgvector.md).
 
 ### Authentication
 

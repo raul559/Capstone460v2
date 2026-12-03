@@ -199,6 +199,12 @@ Flow: `deterministic result → structured assistant context → Gemini → expl
 
 Gemini must remain downstream of deterministic decisioning.
 
+Proposed approach ([ADR 0003](../architecture/decisions/0003-llm-explanations-fastapi-and-pgvector.md)):
+the Gemini call stays in FastAPI behind `AssistantService`; explanations are
+stored separately in Supabase Postgres with provider, model, and prompt
+version; if grounding is needed, curated passages are retrieved with pgvector
+in the same database. Confirm or revise the ADR when this milestone starts.
+
 ## Milestone 8 — Demo Candidate
 
 **Status: not started**
