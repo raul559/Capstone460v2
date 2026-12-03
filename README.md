@@ -1,82 +1,80 @@
-# SkinAI Classifier (Capstone)
+# SkinAI Classifier
 
-SkinAI Classifier is a demo web application designed to assist with the analysis of skin lesion images and provide AI-assisted conversational guidance. The system is intended for **educational and demonstration purposes only** and is **not a medical diagnosis tool**.
+SkinAI is an AI-assisted skin-lesion analysis application built as a senior
+capstone at Purdue University Fort Wayne. A user photographs a skin spot and
+answers a short questionnaire; a ResNet50 model classifies the image, a
+certainty-factor expert system reasons over the result and the answers, and the
+app presents a risk assessment with clear escalation guidance.
 
-This project was developed as part of a Senior Capstone at Purdue University Fort Wayne.
+> **Educational and screening-support use only.** SkinAI is not a medical
+> diagnosis tool. Do not use its results for diagnosis or treatment decisions.
 
----
+## Status
 
-## Tech Stack
+V2, a React Native mobile app with a FastAPI backend, is in active development.
+V1, the original web app, is kept under `legacy/` as a behavioral reference.
+Milestone progress is tracked in
+[`docs/v2/IMPLEMENTATION_PLAN.md`](docs/v2/IMPLEMENTATION_PLAN.md).
 
-- **Frontend:** React, Vite, React Router
-- **Backend:** Python, Flask
-- **AI Integration:** Google Gemini API
-- **Styling:** Custom CSS (dark theme with gold accents)
+## How it works
 
----
-
-## Project Structure
-
-```
-apps/
-  mobile/        React Native (Expo) mobile app — active V2 development
-legacy/
-  v1-web/        React/Vite web frontend (V1, served by legacy/v1-node)
-  v1-node/       Node/Express server: auth, image storage, serves legacy/v1-web
-  v1-flask/      Python/Flask API: ML inference, expert system, chatbot
-services/        FastAPI backend for V2 (see docs/architecture)
-intelligence/    V2 ML and expert-system modules (see docs/architecture)
-tests/           V2 unit/integration/contract/regression tests
-docs/
-  architecture/  V2 architecture brief
-  v1/            V1 implementation and deployment docs
-scripts/         Repo-wide maintenance scripts
+```text
+Mobile app --image + intake--> FastAPI --> quality gate --> ResNet50 (ml)
+                                       --> certainty-factor expert system
+                                       --> deterministic risk level
+                                       --> optional Gemini explanation (cannot change risk)
 ```
 
-See `CLAUDE.md` and `docs/architecture/V2_ARCHITECTURE.md` for the full
-rationale and the target V2 architecture.
+The architecture is a modular monolith: one deployable API with clear internal
+layers. Details: [`docs/architecture/V2_ARCHITECTURE.md`](docs/architecture/V2_ARCHITECTURE.md).
 
----
+## Repository layout
 
-## Features
+| Path | What lives there |
+|---|---|
+| [`apps/mobile/`](apps/mobile) | React Native (Expo, TypeScript) mobile app |
+| [`services/api/`](services/api) | FastAPI backend: routes, schemas, services, persistence, provider adapters |
+| [`intelligence/ml/`](intelligence/ml) | Image preprocessing, model loading, inference, class labels |
+| [`intelligence/expert/`](intelligence/expert) | Certainty-factor engine, rules, deterministic risk selection |
+| [`models/`](models) | Model and dataset metadata, manifests, checksums (no large binaries) |
+| [`scripts/`](scripts) | Repository tooling, such as the dataset build pipeline |
+| [`tests/`](tests) | Cross-system tests: API contract, ML and expert-system regression |
+| [`docs/`](docs) | Architecture, decision records, V2 guides, V1 reference docs |
+| [`legacy/`](legacy) | V1 code (Node server, Flask backend, React web app), read-only |
 
-- Image upload interface for skin lesion analysis
-- AI-powered chatbot for guided interaction
-- Session-based chat history
-- Modular frontend and backend architecture
+Each project keeps its own unit and integration tests. The source of truth for
+directory ownership and dependency rules is
+[`docs/architecture/REPOSITORY_STRUCTURE.md`](docs/architecture/REPOSITORY_STRUCTURE.md).
 
----
+## Tech stack
 
-## Disease Trained On
-akiec   - Actinic keratosis
-bcc     - Basal cell carcinoma
-bkl     - Benign keratosis
-df      - Dermatofibroma
-mel     - Melanoma
-nv      - Melanocytic nevi
-vasc    - Vascular lesions
+| Layer | Technology |
+|---|---|
+| Mobile | React Native, Expo, TypeScript, Expo Router |
+| API | Python 3.12+, FastAPI, Pydantic, pytest |
+| Data (planned) | PostgreSQL, SQLAlchemy, Alembic; private object storage for images |
+| Intelligence | TensorFlow/Keras ResNet50, Python certainty-factor expert system |
+| Explanation | Gemini behind an `AssistantService` abstraction |
 
-## Running the Project
+The model classifies seven HAM10000 lesion types: actinic keratosis (akiec),
+basal cell carcinoma (bcc), benign keratosis (bkl), dermatofibroma (df),
+melanoma (mel), melanocytic nevi (nv), and vascular lesions (vasc).
 
-- **V2 (mobile app and FastAPI):** see [`docs/v2/DEVELOPMENT.md`](docs/v2/DEVELOPMENT.md) for setup, tests, and manual testing.
-- **V1 (web app):** see [`docs/v1/RUN.md`](docs/v1/RUN.md).
+## Getting started
 
----
+- **V2 (mobile app and API):** setup, tests, and manual testing in
+  [`docs/v2/DEVELOPMENT.md`](docs/v2/DEVELOPMENT.md).
+- **V1 (legacy web app):** [`docs/v1/RUN.md`](docs/v1/RUN.md).
 
-## Project Documentation
+## Contributing
 
-### Architecture
+- Coding rules and the checks CI runs:
+  [`docs/v2/CODING_STANDARDS.md`](docs/v2/CODING_STANDARDS.md)
+- How the team works with AI assistance:
+  [`docs/v2/LEARNING_AND_COLLABORATION.md`](docs/v2/LEARNING_AND_COLLABORATION.md)
+- Architecture decisions: [`docs/architecture/decisions/`](docs/architecture/decisions)
+- Agent instructions: [`CLAUDE.md`](CLAUDE.md) (entry point for other tools:
+  [`AGENTS.md`](AGENTS.md))
 
-- [SkinAI V2 Architecture](docs/architecture/V2_ARCHITECTURE.md)
-- [Repository Structure](docs/architecture/REPOSITORY_STRUCTURE.md)
-
-### V2 Delivery and Learning
-
-- [Implementation Plan](docs/v2/IMPLEMENTATION_PLAN.md)
-- [Learning and Collaboration Protocol](docs/v2/LEARNING_AND_COLLABORATION.md)
-- [Claude Session Prompt Template](docs/v2/SESSION_PROMPT_TEMPLATE.md)
-
----
-
- **Disclaimer:**  
-This application is for demonstration and academic purposes only. It should not be used for real medical diagnosis or treatment decisions.
+Open pull requests against `main` using the template in
+[`.github/pull_request_template.md`](.github/pull_request_template.md).
