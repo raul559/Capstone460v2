@@ -110,6 +110,7 @@ erDiagram
         text bleeding
         text itching
         text pain
+        text family_history
         timestamptz created_at
     }
     PREDICTIONS {
@@ -197,6 +198,7 @@ an analysis can exist without intake answers.
 | `body_location` | `text` | `head_neck`, `trunk`, `upper_extremity`, `lower_extremity`, `other` |
 | `duration_range` | `text` | `under_1_month`, `1_to_12_months`, `over_1_year`, `not_sure` |
 | `rapid_change`, `bleeding`, `itching`, `pain` | `text` | `yes`, `no`, `not_sure`. **Nullable, no default**: null means unanswered |
+| `family_history` | `text` | Close family member had skin cancer: `yes`, `no`, `not_sure`; nullable, no default. Approved 2026-12-03 **[D3]**; added by `0003_intake_family_history.sql` |
 | `created_at` | `timestamptz` | Default `now()` |
 
 The columns and allowed values match the questionnaire exactly
@@ -207,9 +209,6 @@ key is nullable, because every question is optional.
 
 Not stored **[D3]**:
 
-- **Family history of skin cancer**: the questionnaire asks it, but storing it
-  is additional health information that needs team approval (CLAUDE.md). It is
-  added as a column only after that approval.
 - **Free-text medical history and medications** from the original architecture
   data model.
 - **Fitzpatrick skin type and sun exposure**: not collected by the app; added
@@ -373,6 +372,6 @@ and, if it alters the schema, a migration in the same change.
 |---|---|---|---|---|
 | D1 | UUID version | v4 via `gen_random_uuid()`, built into Postgres 17 | v7 (time-ordered, generated in Python; built in only from Postgres 18) | Insert volume makes index locality matter, or the project moves to Postgres 18; switching affects only new rows |
 | D2 | Age | Ranges (less personal data), unless the Milestone 2 evidence mapping requires an exact age | Exact age, as in V1 and the original data model | The Milestone 2 evidence mapping is finalized |
-| D3 | Extra health and personal data | Not stored: no medical history, medications, or email | Storing them as in the original data model | A feature needs one and the team approves (CLAUDE.md) |
+| D3 | Extra health and personal data | Not stored: no medical history, medications, or email. **Exception approved 2026-12-03:** the questionnaire's family-history answer (`intake_responses.family_history`) | Storing them as in the original data model | A feature needs one and the team approves (CLAUDE.md) |
 | D4 | Predictions kept | All seven classes, ranked | Top-K only | The model's class count changes (ADR 0001) |
 | D5 | Retention | Deleted analyses: rows and image objects purged within 30 days | Indefinite retention | Before any real users, and before deciding on account deletion |
