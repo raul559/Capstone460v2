@@ -40,8 +40,8 @@ wheels
 .env.local
 
 # Large data files (optional - uncomment if needed)
-# data/HAM10000_images_part_1
-# data/HAM10000_images_part_2
+# legacy/v1-flask/data/HAM10000_images_part_1
+# legacy/v1-flask/data/HAM10000_images_part_2
 
 # Testing
 .pytest_cache

@@ -4,7 +4,7 @@ File: `docs/v2/ANATOMICAL_SITE_MAPPING.md`
 
 How lesion locations from seven datasets are harmonized for the SkinAI master
 dataset. Converted from Emma Lytle's "SkinAI Anatomical Site Mapping Guide"
-(originally a .docx). Overview of the full pipeline:
+(originally a .docx, kept in [`source-docs/`](source-docs/)). Overview of the full pipeline:
 [`DATASETS.md`](DATASETS.md).
 
 Use PAD-UFES-20-like detail where the source supports it, not as a forced
