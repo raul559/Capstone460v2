@@ -96,6 +96,9 @@ Preferred production-oriented design:
 - **PostgreSQL** for structured application data
 - **Object storage** for uploaded skin images
   - Amazon S3, Azure Blob Storage, or Google Cloud Storage
+- Proposed provider for both: **Supabase** (managed PostgreSQL and private
+  Storage), used only from the API, never from the mobile app. See
+  [ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 - **Redis** only when needed for caching, rate limits, temporary conversation state, or task queues
 
 Acceptable prototype alternative:
@@ -502,8 +505,8 @@ Store structured records and relationships in PostgreSQL.
 
 Store lesion images in private object storage.
 
-Provider proposal (PostgreSQL on Cloud SQL, Google Cloud Storage) and how the
-mobile app uses it: [ADR 0002](decisions/0002-postgresql-and-google-cloud-storage.md).
+Provider proposal (Supabase PostgreSQL and Storage behind the API) and how the
+mobile app uses it: [ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 Use:
 

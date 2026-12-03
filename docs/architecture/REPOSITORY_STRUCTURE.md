@@ -621,7 +621,7 @@ Exception: the persistence and storage packages in `services/api/app/`
 (`core/`, `db/`, `db/models/`, `repositories/`, `services/`, `integrations/`,
 `integrations/storage/`) exist early as docstring-only placeholders, so their
 boundaries are fixed before Milestone 5. See
-[ADR 0002](decisions/0002-postgresql-and-google-cloud-storage.md).
+[ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 ---
 

@@ -1,7 +1,34 @@
 # services/api
 
-FastAPI backend for SkinAI V2. Not yet implemented.
+FastAPI backend for SkinAI V2. Today it serves `GET /api/v2/health`; the
+analysis endpoint (Milestone 3) and persistence (Milestone 5) come next.
 
-See `docs/architecture/V2_ARCHITECTURE.md` (Phase 2: Introduce FastAPI) and
-`CLAUDE.md` for the target structure, API conventions, and safety-critical
-rules before adding code here.
+## Layout
+
+| Path | Layer | Rule |
+|---|---|---|
+| `app/main.py` | App setup | Creates the FastAPI app and mounts routers under `/api/v2` |
+| `app/api/routes/` | Transport | Thin handlers: validate, call one service, return a schema |
+| `app/schemas/` | Contracts | Pydantic request and response models (added with the first endpoint) |
+| `app/services/` | Use cases | Orchestrates storage, inference, expert evaluation, persistence |
+| `app/repositories/` | Persistence boundary | The only code that queries PostgreSQL |
+| `app/db/`, `app/db/models/` | Database | Engine, session, ORM models (storage shapes, never API contracts) |
+| `app/integrations/storage/` | Provider adapter | The only code that talks to Supabase Storage |
+| `app/core/` | Cross-cutting | Typed settings, security, logging, errors |
+| `tests/` | Tests | `unit/` today; `integration/` with the first database test |
+
+Dependencies point inward: routes call services, and services call repositories
+and integration interfaces. Routes never touch the ORM or a provider SDK. The
+full rules are in
+[`docs/architecture/REPOSITORY_STRUCTURE.md`](../../docs/architecture/REPOSITORY_STRUCTURE.md).
+
+## Configuration
+
+Settings come from environment variables, loaded by `app/core/` (Milestone 5).
+The template is [`.env.example`](.env.example): copy it to `.env`, which Git
+ignores. These values are server-only secrets; see
+[ADR 0002](../../docs/architecture/decisions/0002-supabase-postgresql-and-storage.md).
+
+## Commands
+
+Setup, running, and tests: [`docs/v2/DEVELOPMENT.md`](../../docs/v2/DEVELOPMENT.md).

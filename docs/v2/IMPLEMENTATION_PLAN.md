@@ -167,6 +167,10 @@ Add:
 - Expert results
 - Object storage integration
 
+Provider: Supabase PostgreSQL and Storage, reached only from the API
+([ADR 0002](../architecture/decisions/0002-supabase-postgresql-and-storage.md), proposed).
+The package skeleton and `services/api/.env.example` are already in place.
+
 Definition of Done: completed analyses can be retrieved after application
 restart.
 
