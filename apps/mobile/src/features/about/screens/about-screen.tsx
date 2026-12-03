@@ -100,7 +100,7 @@ export default function AboutScreen() {
         </ThemedView>
 
         <Pressable
-          onPress={() => router.push('/upload')}
+          onPress={() => router.navigate('/scan')}
           style={styles.primaryButton}
         >
           <ThemedText style={styles.buttonText}>
