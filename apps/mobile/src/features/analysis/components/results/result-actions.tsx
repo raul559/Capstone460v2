@@ -34,7 +34,7 @@ export function ResultActions({ imageUri }: Props) {
         accessibilityRole="button"
         onPress={() =>
           router.push({
-            pathname: '/explore',
+            pathname: '/chat',
             params: {
               imageUri,
               from: 'results',
