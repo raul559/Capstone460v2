@@ -282,11 +282,13 @@ that changes it lands.
 | `(tabs)/index.tsx` | home | `(tabs)/index.tsx` | unchanged |
 | `(tabs)/questionnaire.tsx` | guided questionnaire (answers kept in memory only, not scored) | `(tabs)/questionnaire.tsx` | unchanged; answers feed `intake/` when expert-system evidence mapping lands (Milestone 4) |
 | `(tabs)/scan.tsx`, `camera.tsx` | pick or capture a photo | `(tabs)/scan.tsx`, `analysis/new.tsx` | when the intake form is added (Milestone 4) |
-| `results.tsx` | result of the last analysis | `analysis/[analysisId].tsx` | when results are stored and fetched by id (Milestone 5) |
+| `results.tsx` | result of the last analysis (V1 flow, in memory) | `analysis/[analysisId].tsx` | when the create endpoint saves results (Milestones 3 and 5) |
+| `analysis/[analysisId].tsx` | one saved analysis from the API: result, signed photo, delete | `analysis/[analysisId].tsx` | built (Milestone 5 read side) |
+| `history.tsx` | saved-analyses list, opened from Account > History & images | `(tabs)/history.tsx` | moving it to a tab is an open navigation decision; until then the list lives in `features/analysis/` to reuse the result cards |
 | `chat.tsx` | assistant chat (stack screen, opened from Home and Results) | `chat.tsx` | unchanged; connected to the API in Milestone 7 |
 | `about.tsx` | about SkinAI and the 2-part methodology | `about.tsx` | unchanged |
 | `(tabs)/account.tsx` | account and theme | `(tabs)/profile.tsx` | when sign-in exists (Milestone 6) |
-| none | | `(tabs)/history.tsx`, `(auth)/` | not built yet (Milestones 5 and 6) |
+| `(auth)/login.tsx`, `(auth)/register.tsx` | sign in and create account | `(auth)/` | built (Milestone 6) |
 
 ### `apps/mobile/src/features/`
 

@@ -15,14 +15,16 @@ const FALLBACK_CAPTION = 'Analyzed image';
 
 type Props = {
   imageUri: string;
+  /** Overrides the file name, e.g. for a saved photo behind a signed link. */
+  caption?: string;
 };
 
 /** The photo that was analyzed, its file name, and a control to view it full screen. */
-export function AnalyzedImageCard({ imageUri }: Props) {
+export function AnalyzedImageCard({ imageUri, caption: captionOverride }: Props) {
   const colors = useTheme();
   const styles = createStyles(colors);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const caption = getImageFileName(imageUri) ?? FALLBACK_CAPTION;
+  const caption = captionOverride ?? getImageFileName(imageUri) ?? FALLBACK_CAPTION;
 
   return (
     <Card variant="panel" style={styles.card}>
