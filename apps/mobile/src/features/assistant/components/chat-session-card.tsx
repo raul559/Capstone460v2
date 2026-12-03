@@ -1,70 +1,50 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Card } from '@/components/ui/card';
+import { IconTile } from '@/components/ui/icon-tile';
+import { FontSize, Spacing } from '@/constants/theme';
 
-export function ChatSessionCard() {
-  const styles = createChatSessionCardStyles(useTheme());
+type ChatSessionCardProps = {
+  /** True when the chat was opened with an uploaded image attached. */
+  hasImage: boolean;
+};
 
+/** The current chat session: what it is about and that it is in progress. */
+export function ChatSessionCard({ hasImage }: ChatSessionCardProps) {
   return (
-    <View style={styles.sessionCard}>
-      <View style={styles.sessionIcon}>
-        <ThemedText style={styles.sessionIconText}>✦</ThemedText>
-      </View>
+    <Card variant="panel" style={styles.card}>
+      <IconTile icon="messageCircle" />
 
-      <View style={styles.sessionInfo}>
-        <ThemedText style={styles.sessionTitle}>
-          Skin image questions
+      <View style={styles.info}>
+        <ThemedText style={styles.title}>
+          {hasImage ? 'Skin image questions' : 'Skin health questions'}
         </ThemedText>
-        <ThemedText style={styles.sessionSubtitle}>
+        <ThemedText themeColor="textSecondary" style={styles.subtitle}>
           Current conversation
         </ThemedText>
       </View>
-
-      <ThemedText style={styles.sessionMenu}>•••</ThemedText>
-    </View>
+    </Card>
   );
 }
 
-function createChatSessionCardStyles(colors: ThemePalette) {
-  return StyleSheet.create({
-    sessionCard: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: colors.backgroundElement,
-      borderRadius: 14,
-      padding: 13,
-      gap: 11,
-    },
-    sessionIcon: {
-      width: 38,
-      height: 38,
-      borderRadius: 12,
-      backgroundColor: colors.backgroundSelected,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    sessionIconText: {
-      color: colors.accent,
-      fontSize: 21,
-    },
-    sessionInfo: {
-      flex: 1,
-      gap: 4,
-    },
-    sessionTitle: {
-      color: colors.text,
-      fontWeight: '700',
-      fontSize: 13,
-    },
-    sessionSubtitle: {
-      color: colors.textSecondary,
-      fontSize: 11,
-    },
-    sessionMenu: {
-      color: colors.textSecondary,
-      fontWeight: '700',
-    },
-  });
-}
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  info: {
+    flex: 1,
+    gap: Spacing.half,
+  },
+  title: {
+    fontSize: FontSize.body,
+    lineHeight: FontSize.body * 1.2,
+    fontWeight: 'bold',
+  },
+  subtitle: {
+    fontSize: FontSize.footnote,
+    lineHeight: FontSize.footnote * 1.2,
+    fontWeight: 'normal',
+  },
+});
