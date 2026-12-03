@@ -1,40 +1,30 @@
-import { StyleSheet, Text } from 'react-native';
-
-import { ThemeOptionRow } from '@/features/account/components/theme-option-row';
+import { AccountListCard } from '@/features/account/components/account-list-card';
+import { AccountRow } from '@/features/account/components/account-row';
+import { RadioIndicator } from '@/features/account/components/radio-indicator';
 import { THEME_OPTIONS } from '@/features/account/utils/theme-options';
-import { useTheme } from '@/hooks/use-theme';
 import { useThemePreference } from '@/providers/theme-preference';
 
+/** Light, dark, or system theme choice, stored by the theme preference provider. */
 export function AccountAppearanceOptions() {
-  const colors = useTheme();
   const { preference, setPreference } = useThemePreference();
 
   return (
-    <>
-      <Text
-        style={[
-          styles.appearanceDescription,
-          { color: colors.textSecondary },
-        ]}
-      >
-        Choose how SkinAI looks on your device.
-      </Text>
+    <AccountListCard title="APPEARANCE">
+      {THEME_OPTIONS.map((option) => {
+        const selected = preference === option.value;
 
-      {THEME_OPTIONS.map((option) => (
-        <ThemeOptionRow
-          key={option.value}
-          label={option.label}
-          selected={preference === option.value}
-          onPress={() => setPreference(option.value)}
-        />
-      ))}
-    </>
+        return (
+          <AccountRow
+            key={option.value}
+            title={option.label}
+            icon={option.icon}
+            accessibilityRole="radio"
+            selected={selected}
+            trailing={<RadioIndicator selected={selected} />}
+            onPress={() => setPreference(option.value)}
+          />
+        );
+      })}
+    </AccountListCard>
   );
 }
-
-const styles = StyleSheet.create({
-  appearanceDescription: {
-    fontSize: 12,
-    paddingVertical: 12,
-  },
-});
