@@ -10,7 +10,7 @@ result = evaluate(
     [Prediction("mel", 0.62), Prediction("nv", 0.27), Prediction("bkl", 0.11)],
     IntakeAnswers(rapid_change="yes", bleeding="no", itching="yes", pain="not_sure"),
 )
-result.risk_level        # "clinician_review"
+result.risk_level  # "clinician_review"
 result.rule_set_version  # "cf-rules-v1"
 ```
 
