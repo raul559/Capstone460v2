@@ -20,8 +20,10 @@ export const Colors = {
     danger: '#B84A4A',
     onAccent: '#EFF1F4',
     tabBar: '#000000',
-    tabIcon: '#FFFFFF',
-    tabIconActive: '#7A8AA3',
+    // Inactive tabs are muted so the selected tab (white on the indicator) stands out.
+    tabIcon: '#8B95A5',
+    tabIconActive: '#FFFFFF',
+    tabIndicator: '#3E839C',
   },
   dark: {
     text: '#F4F7FA',
@@ -35,8 +37,10 @@ export const Colors = {
     danger: '#F07878',
     onAccent: '#F4F7FA',
     tabBar: '#000000',
-    tabIcon: '#FFFFFF',
-    tabIconActive: '#7A8AA3',
+    // Inactive tabs are muted so the selected tab (white on the indicator) stands out.
+    tabIcon: '#8B95A5',
+    tabIconActive: '#FFFFFF',
+    tabIndicator: '#3E839C',
   },
 } as const;
 
