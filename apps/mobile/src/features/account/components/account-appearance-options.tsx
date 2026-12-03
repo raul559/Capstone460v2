@@ -1,30 +1,61 @@
-import { AccountListCard } from '@/features/account/components/account-list-card';
-import { AccountRow } from '@/features/account/components/account-row';
-import { RadioIndicator } from '@/features/account/components/radio-indicator';
-import { THEME_OPTIONS } from '@/features/account/utils/theme-options';
+import { StyleSheet, View } from 'react-native';
+
+import { ThemedText } from '@/components/themed-text';
+import { Card } from '@/components/ui/card';
+import { SectionLabel } from '@/components/ui/section-label';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import { FontSize, LineHeight, Spacing } from '@/constants/theme';
+import { THEME_CAPTIONS, THEME_OPTIONS } from '@/features/account/utils/theme-options';
 import { useThemePreference } from '@/providers/theme-preference';
 
-/** Light, dark, or system theme choice, stored by the theme preference provider. */
+/** Theme setting row: label and current choice on the left, compact control on the right. */
 export function AccountAppearanceOptions() {
   const { preference, setPreference } = useThemePreference();
 
   return (
-    <AccountListCard title="APPEARANCE">
-      {THEME_OPTIONS.map((option) => {
-        const selected = preference === option.value;
+    <View style={styles.section}>
+      <SectionLabel label="APPEARANCE" />
 
-        return (
-          <AccountRow
-            key={option.value}
-            title={option.label}
-            icon={option.icon}
-            accessibilityRole="radio"
-            selected={selected}
-            trailing={<RadioIndicator selected={selected} />}
-            onPress={() => setPreference(option.value)}
-          />
-        );
-      })}
-    </AccountListCard>
+      <Card variant="panel" style={styles.row}>
+        <View style={styles.text}>
+          <ThemedText style={styles.title}>Theme</ThemedText>
+          <ThemedText themeColor="textSecondary" style={styles.caption}>
+            {THEME_CAPTIONS[preference]}
+          </ThemedText>
+        </View>
+
+        <SegmentedControl
+          options={THEME_OPTIONS}
+          value={preference}
+          onChange={setPreference}
+          accessibilityLabel="Theme"
+        />
+      </Card>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  section: {
+    gap: Spacing.two + Spacing.one,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+  },
+  text: {
+    flex: 1,
+    gap: Spacing.half,
+  },
+  title: {
+    fontSize: FontSize.button,
+    lineHeight: LineHeight.body,
+    fontWeight: '500',
+  },
+  caption: {
+    fontSize: FontSize.small,
+    lineHeight: LineHeight.small,
+    fontWeight: 'normal',
+  },
+});
