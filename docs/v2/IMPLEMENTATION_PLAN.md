@@ -66,22 +66,22 @@ The following are **not** required for the first vertical slice:
 
 ## Milestone 1 — Repository Foundation
 
-**Status: in progress**
+**Status: complete (2026-12-03)**
 
 - [x] Create V2 repository structure
 - [x] Import V1 as legacy/reference code
 - [x] Add CLAUDE.md
 - [x] Add architecture documentation
-- [ ] Configure Python environment
+- [x] Configure Python environment (Python 3.12 venv; `pip install -e ".[dev]"`)
 - [x] Initialize Expo TypeScript application (pre-existing)
-- [ ] Initialize FastAPI application
+- [x] Initialize FastAPI application
 - [x] Configure test infrastructure (Jest with jest-expo for mobile, pytest for the API)
 
 Definition of Done:
 
-- [ ] Expo application runs/
-- [ ] FastAPI starts locally
-- [ ] FastAPI health endpoint responds
+- [x] Expo application runs
+- [x] FastAPI starts locally
+- [x] FastAPI health endpoint responds (`GET /api/v2/health`)
 - [x] V1 remains unchanged
 - [x] unit test commands run successfully (`npm test`, `pytest`)
 
@@ -167,7 +167,12 @@ flow, not just assemble screens around a working API call.
 
 ## Milestone 5 — Persistence
 
-**Status: not started**
+**Status: in progress.** Schema, accounts and profiles (`/api/v2/me`), the
+private-storage adapter, and the Alembic baseline are in place. The read side
+of saved analyses (history list, detail with an ownership check, signed photo
+link, delete) is being built before Milestone 3's create endpoint, because it
+depends only on the schema and storage; tests create and roll back their own
+rows rather than showing invented results.
 
 Add:
 
@@ -180,14 +185,25 @@ Add:
 - Expert results
 - Object storage integration
 
+Provider: Supabase PostgreSQL and Storage, reached only from the API
+([ADR 0002](../architecture/decisions/0002-supabase-postgresql-and-storage.md), proposed).
+The package skeleton and `services/api/.env.example` are already in place.
+
 Definition of Done: completed analyses can be retrieved after application
 restart.
 
 ## Milestone 6 — Identity and Authorization
 
-**Status: not started**
+**Status: in progress (started early).** Provider chosen: Supabase Auth
+([ADR 0004](../architecture/decisions/0004-supabase-auth.md)). Mobile sign-up,
+sign-in, sign-out, and encrypted sessions are built (PR #43); the API verifies
+tokens and serves the signed-in user's account. Analysis ownership comes with
+the Milestone 3 analysis endpoints.
 
-Add the selected managed identity provider.
+- [x] Select the managed identity provider (ADR 0004)
+- [x] Mobile account creation, sign-in, sign-out, and encrypted session storage
+- [x] API token verification and `GET /api/v2/me` (find-or-create user, save profile names)
+- [ ] Ownership checks and the "user A cannot read user B's analysis" test
 
 Implement server-side:
 
@@ -207,6 +223,12 @@ Add `AssistantService`.
 Flow: `deterministic result → structured assistant context → Gemini → explanation`
 
 Gemini must remain downstream of deterministic decisioning.
+
+Proposed approach ([ADR 0003](../architecture/decisions/0003-llm-explanations-fastapi-and-pgvector.md)):
+the Gemini call stays in FastAPI behind `AssistantService`; explanations are
+stored separately in Supabase Postgres with provider, model, and prompt
+version; if grounding is needed, curated passages are retrieved with pgvector
+in the same database. Confirm or revise the ADR when this milestone starts.
 
 ## Milestone 8 — Demo Candidate
 

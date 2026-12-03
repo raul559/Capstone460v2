@@ -96,6 +96,9 @@ Preferred production-oriented design:
 - **PostgreSQL** for structured application data
 - **Object storage** for uploaded skin images
   - Amazon S3, Azure Blob Storage, or Google Cloud Storage
+- Proposed provider for both: **Supabase** (managed PostgreSQL and private
+  Storage), used only from the API, never from the mobile app. See
+  [ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 - **Redis** only when needed for caching, rate limits, temporary conversation state, or task queues
 
 Acceptable prototype alternative:
@@ -118,6 +121,10 @@ Acceptable prototype alternative:
 - Place the provider behind an `AssistantService` interface
 - The LLM may explain deterministic results and guide the user through follow-up information
 - The LLM must not independently determine the final risk classification
+- Proposed direction for Milestone 7: the Gemini call stays in FastAPI, and
+  explanations are grounded in curated content retrieved with pgvector in the
+  same Supabase Postgres (no Edge Functions or separate vector store). See
+  [ADR 0003](decisions/0003-llm-explanations-fastapi-and-pgvector.md).
 
 ### Authentication
 
@@ -130,6 +137,9 @@ Possible providers include:
 - AWS Cognito
 - Microsoft Entra External ID
 - Supabase Auth
+
+Chosen: **Supabase Auth**, with the API verifying every token itself. See
+[ADR 0004](decisions/0004-supabase-auth.md).
 
 The mobile application should store access and refresh tokens only in OS-backed secure storage. Never place provider secrets, Gemini keys, database credentials, or storage keys in the mobile application bundle.
 
@@ -501,6 +511,9 @@ Store structured records and relationships in PostgreSQL.
 ### Images
 
 Store lesion images in private object storage.
+
+Provider proposal (Supabase PostgreSQL and Storage behind the API) and how the
+mobile app uses it: [ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 Use:
 

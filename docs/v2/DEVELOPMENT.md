@@ -23,6 +23,53 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
+Run the API (from `services/api`, with the virtual environment active), then
+open `http://localhost:8000/api/v2/health`:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+## Supabase development project (Milestone 5)
+
+The API will use Supabase for PostgreSQL and image storage. Only the API talks
+to Supabase; the mobile app never does
+([ADR 0002](../architecture/decisions/0002-supabase-postgresql-and-storage.md)).
+The API reads these settings for accounts (`/api/v2/me`) and, once
+`SUPABASE_SERVICE_ROLE_KEY` is set, for private image storage.
+
+1. Create a free Supabase project for development (one per developer, or one
+   shared dev project; never the production project).
+2. In Storage, create a bucket named `lesion-images` with public access
+   **off**.
+3. Copy `services/api/.env.example` to `services/api/.env` and fill in:
+   - `DATABASE_URL`: the direct or session-pooler connection string (port
+     5432) from the project's database settings.
+   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: from the project's API
+     settings. The service-role key bypasses row-level security, so treat it
+     like a password.
+4. Never put any of these values in `apps/mobile/.env`, an `EXPO_PUBLIC_*`
+   variable, a screenshot, or a commit.
+
+### Database migrations (Alembic)
+
+Schema changes are Alembic revisions in `services/api/migrations/versions/`.
+They run as `skinai_migrator`, the schema owner, through
+`MIGRATION_DATABASE_URL`; the running API never uses that login.
+
+- The schema before Alembic is `services/api/sql/0001`-`0004`. Revision
+  `0001_baseline` stands for those files and changes nothing.
+- A database that already ran those files (the shared dev project) is
+  recorded once with `alembic stamp 0001_baseline`.
+- A new database runs `sql/0001`-`0004` in order as the Supabase admin (they
+  create roles), then is stamped the same way.
+- After that: `alembic revision -m "..."` to add a change, `alembic upgrade head`
+  to apply it, from `services/api`. Prefer expand-then-contract changes
+  (`DATA_MODEL.md`, Schema evolution).
+
+Free projects pause after a period of inactivity; open the dashboard to wake
+the project before a demo.
+
 ## Automated tests
 
 | What | Command | Where tests live |
