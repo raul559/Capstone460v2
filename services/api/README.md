@@ -8,11 +8,15 @@ FastAPI backend for SkinAI V2. Today it serves:
 | `GET /api/v2/me` | Bearer token | The signed-in user's account, created on first call |
 | `PUT /api/v2/me/profile` | Bearer token | Replace the user's optional first and last name |
 | `GET /api/v2/me/data` | Bearer token | What SkinAI holds about the user: account facts and counts, no content |
+| `GET /api/v2/analyses?limit=&cursor=` | Bearer token | The user's history, newest first; keyset pages (`limit` 1-50, default 20) with an opaque `next_cursor` |
 | `GET /api/v2/analyses/{id}` | Bearer token | One of the user's own analyses with its predictions. Missing, deleted, and other users' analyses all return the same 404 |
+| `GET /api/v2/analyses/{id}/image` | Bearer token | A signed photo link that expires after `SIGNED_URL_TTL_SECONDS`, issued only after the ownership check |
+| `DELETE /api/v2/analyses/{id}` | Bearer token | Soft-delete (gone from history at once) and remove the photo; rows purged within 30 days (D5) |
 | `GET /api/v2/privacy` | None | Versioned plain-language data notice (`services/privacy_notice.py`; update its version with any wording change) |
 
 Tokens are Supabase Auth access tokens, verified against the project's public
-keys (ADR 0004). Errors use one shape: `{"error": {"code": ..., "message": ...}}`.
+keys (ADR 0004). Every analyses route is owner-scoped in its SQL and answers
+`Cache-Control: no-store`. Errors use one shape: `{"error": {"code": ..., "message": ...}}`.
 The analysis endpoint (Milestone 3) comes next.
 
 ## Layout

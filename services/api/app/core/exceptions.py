@@ -30,6 +30,19 @@ class AnalysisNotFoundError(AppError):
     message = "That analysis was not found."
 
 
+class ImageNotFoundError(AppError):
+    # The analysis is the caller's, but no photo was kept (e.g. a rejected image).
+    status_code = 404
+    code = "image_not_found"
+    message = "This analysis has no stored photo."
+
+
+class InvalidCursorError(AppError):
+    status_code = 400
+    code = "invalid_cursor"
+    message = "That page link is no longer valid. Reload the list."
+
+
 def error_body(code: str, message: str) -> dict[str, dict[str, str]]:
     return {"error": {"code": code, "message": message}}
 

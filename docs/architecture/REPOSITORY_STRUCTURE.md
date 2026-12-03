@@ -114,7 +114,7 @@ skinai/
 │       │   │   ├── dependencies.py
 │       │   │   └── routes/
 │       │   │       ├── health.py
-│       │   │       ├── analyses.py        # saved analyses, owner-scoped (GET /analyses/{id})
+│       │   │       ├── analyses.py        # saved analyses, owner-scoped (list, detail, image link, delete)
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
 │       │   │       ├── privacy.py         # public data notice (GET /privacy)
