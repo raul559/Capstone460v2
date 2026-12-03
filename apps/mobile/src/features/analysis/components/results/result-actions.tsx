@@ -1,115 +1,49 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { PillButton } from '@/components/ui/pill-button';
+import { TextLink } from '@/components/ui/text-link';
+import { FontSize, LineHeight, Spacing } from '@/constants/theme';
 
 type Props = {
   imageUri: string;
 };
 
+/** Next steps after a result: the questionnaire call to action and the chat link. */
 export function ResultActions({ imageUri }: Props) {
-  const styles = createStyles(useTheme());
-
   return (
-    <View style={styles.questionnaire}>
-      <ThemedText style={styles.questionnaireText}>
-        Boost confidence: Complete the symptom check to provide additional
-        information about your skin.
+    <View style={styles.container}>
+      <ThemedText themeColor="textSecondary" style={styles.prompt}>
+        Boost confidence: Complete the 1-minute symptom check to corroborate this photo scan
       </ThemedText>
 
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => {}}
-        style={styles.questionnaireButton}
-      >
-        <ThemedText style={styles.questionnaireButtonText}>
-          Questionnaire coming soon
-        </ThemedText>
-        <ThemedText style={styles.arrow}>›</ThemedText>
-      </Pressable>
+      <PillButton
+        label="Begin your questionnaire"
+        icon="squareQuestion"
+        accessibilityHint="Opens the symptom questionnaire"
+        onPress={() => router.navigate('/questionnaire')}
+      />
 
-      <Pressable
-        accessibilityRole="button"
+      <TextLink
+        label="Chat with SkinAI"
+        accessibilityHint="Opens the SkinAI learning assistant"
         onPress={() =>
-          router.push({
-            pathname: '/chat',
-            params: {
-              imageUri,
-              from: 'results',
-            },
-          })
+          router.push({ pathname: '/chat', params: { imageUri } })
         }
-        style={({ pressed }) => [
-          styles.chatButton,
-          pressed && styles.buttonPressed,
-        ]}
-      >
-        <ThemedText style={styles.chatButtonText}>
-          Chat with SkinAI
-        </ThemedText>
-        <ThemedText style={styles.chatArrow}>›</ThemedText>
-      </Pressable>
+      />
     </View>
   );
 }
 
-function createStyles(colors: ThemePalette) {
-  return StyleSheet.create({
-    questionnaire: {
-      marginBottom: 20,
-    },
-    questionnaireText: {
-      color: colors.textSecondary,
-      fontSize: 13,
-      fontWeight: 'bold',
-      textAlign: 'center',
-      lineHeight: 20,
-      marginBottom: 13,
-    },
-    questionnaireButton: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      backgroundColor: colors.accent,
-      borderRadius: 100,
-      paddingVertical: 16,
-      paddingHorizontal: 20,
-      elevation: 4,
-    },
-    questionnaireButtonText: {
-      color: colors.white,
-      fontSize: 14,
-      fontWeight: 'bold',
-    },
-    chatButton: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      backgroundColor: colors.backgroundElement,
-      borderColor: colors.accent,
-      borderWidth: 1,
-      borderRadius: 100,
-      paddingVertical: 16,
-      paddingHorizontal: 20,
-      marginTop: 12,
-    },
-    chatButtonText: {
-      color: colors.accent,
-      fontSize: 14,
-      fontWeight: 'bold',
-    },
-    chatArrow: {
-      color: colors.accent,
-      fontSize: 24,
-    },
-    buttonPressed: {
-      opacity: 0.7,
-    },
-    arrow: {
-      color: colors.white,
-      fontSize: 24,
-    },
-  });
-}
+const styles = StyleSheet.create({
+  container: {
+    gap: Spacing.three,
+  },
+  prompt: {
+    fontSize: FontSize.label,
+    lineHeight: LineHeight.small,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+});

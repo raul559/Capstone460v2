@@ -1,51 +1,23 @@
-import { ScrollView, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { ThemedView } from '@/components/themed-view';
-import { ResultsBackButton } from '@/features/analysis/components/results/results-back-button';
+import { PageTitle } from '@/components/ui/page-title';
+import { ScreenHeader } from '@/components/ui/screen-header';
+import { ScreenScrollView } from '@/components/ui/screen-scroll-view';
 import { ResultsUnavailable } from '@/features/analysis/components/results/results-unavailable';
 import { SkinAnalysisResults } from '@/features/analysis/components/results/skin-analysis-results';
 import { useStoredAnalysis } from '@/features/analysis/hooks/use-stored-analysis';
-import { useTheme } from '@/hooks/use-theme';
 
 export default function ResultsScreen() {
-  const colors = useTheme();
   const { analysisResult, imageUri, handleBack } = useStoredAnalysis();
 
   return (
-    <ThemedView
-      style={[styles.container, { backgroundColor: colors.background }]}
-    >
-      <SafeAreaView style={styles.safeArea}>
-        <ScrollView
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-        >
-          <ResultsBackButton onPress={handleBack} />
+    <ScreenScrollView withBottomInset>
+      <ScreenHeader title="RESULT OVERVIEW" onBack={handleBack} />
+      <PageTitle title="Your analysis" />
 
-          {analysisResult && imageUri ? (
-            <SkinAnalysisResults
-              result={analysisResult}
-              imageUri={imageUri}
-            />
-          ) : (
-            <ResultsUnavailable />
-          )}
-        </ScrollView>
-      </SafeAreaView>
-    </ThemedView>
+      {analysisResult && imageUri ? (
+        <SkinAnalysisResults result={analysisResult} imageUri={imageUri} />
+      ) : (
+        <ResultsUnavailable />
+      )}
+    </ScreenScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-  },
-  content: {
-    padding: 20,
-    paddingBottom: 40,
-  },
-});
