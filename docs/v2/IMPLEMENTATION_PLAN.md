@@ -66,22 +66,22 @@ The following are **not** required for the first vertical slice:
 
 ## Milestone 1 — Repository Foundation
 
-**Status: in progress**
+**Status: complete (2026-12-03)**
 
 - [x] Create V2 repository structure
 - [x] Import V1 as legacy/reference code
 - [x] Add CLAUDE.md
 - [x] Add architecture documentation
-- [ ] Configure Python environment
+- [x] Configure Python environment (Python 3.12 venv; `pip install -e ".[dev]"`)
 - [x] Initialize Expo TypeScript application (pre-existing)
-- [ ] Initialize FastAPI application
+- [x] Initialize FastAPI application
 - [x] Configure test infrastructure (Jest with jest-expo for mobile, pytest for the API)
 
 Definition of Done:
 
-- [ ] Expo application runs/
-- [ ] FastAPI starts locally
-- [ ] FastAPI health endpoint responds
+- [x] Expo application runs
+- [x] FastAPI starts locally
+- [x] FastAPI health endpoint responds (`GET /api/v2/health`)
 - [x] V1 remains unchanged
 - [x] unit test commands run successfully (`npm test`, `pytest`)
 
