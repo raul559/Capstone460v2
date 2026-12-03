@@ -10,6 +10,15 @@ jest.mock('expo-router', () => ({
   router: { replace: jest.fn(), push: jest.fn(), back: jest.fn(), canGoBack: () => false },
 }));
 
+// The screen test covers UI behavior; it must never reach the live Supabase project.
+jest.mock('@/features/auth/services/auth-service', () => ({
+  authService: {
+    signIn: jest.fn().mockResolvedValue({ ok: false, error: 'auth_unavailable' }),
+    register: jest.fn(),
+    signOut: jest.fn(),
+  },
+}));
+
 // Fixed frame so SafeAreaView renders synchronously in tests.
 const SAFE_AREA_METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },

@@ -4,9 +4,25 @@ import { Card } from '@/components/ui/card';
 import { PillButton } from '@/components/ui/pill-button';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { TextLink } from '@/components/ui/text-link';
+import { useAuthSession } from '@/providers/auth-session';
 
-/** Entry point to sign in or create an account from the account screen. */
+/** Signed-out: entry to sign in or create an account. Signed-in: who is signed in. */
 export function AccountSignInCard() {
+  const { status, email } = useAuthSession();
+
+  if (status === 'loading') return null;
+
+  if (status === 'signed_in') {
+    return (
+      <Card>
+        <SectionHeading
+          title="Signed in"
+          description={email ? `You're signed in as ${email}.` : "You're signed in."}
+        />
+      </Card>
+    );
+  }
+
   return (
     <Card>
       <SectionHeading

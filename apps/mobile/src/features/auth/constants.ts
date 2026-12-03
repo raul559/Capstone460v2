@@ -20,6 +20,8 @@ export const AUTH_ERROR_MESSAGES: Record<AuthErrorCode, string> = {
     "Accounts aren't available yet. You can keep using SkinAI without signing in.",
   invalid_credentials: "That email and password don't match an account.",
   email_in_use: 'An account with this email already exists. Try signing in instead.',
+  weak_password: 'Choose a stronger password: longer, and harder to guess.',
+  email_confirmation_required: 'Check your email to confirm your account, then sign in.',
   network: "Couldn't reach SkinAI. Check your connection and try again.",
   unknown: 'Something went wrong. Please try again.',
 };
