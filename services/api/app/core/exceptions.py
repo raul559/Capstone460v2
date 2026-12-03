@@ -22,6 +22,14 @@ class ServiceUnavailableError(AppError):
     message = "This service is temporarily unavailable. Please try again."
 
 
+class AnalysisNotFoundError(AppError):
+    # Also used for another user's analysis: 404, not 403, so the response
+    # never confirms that someone else's record exists.
+    status_code = 404
+    code = "analysis_not_found"
+    message = "That analysis was not found."
+
+
 def error_body(code: str, message: str) -> dict[str, dict[str, str]]:
     return {"error": {"code": code, "message": message}}
 
