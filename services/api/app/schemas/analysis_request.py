@@ -14,7 +14,10 @@ SymptomAnswer = Literal["yes", "no", "not_sure"]
 
 
 class IntakeForm(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    # "ignore", not "forbid": the photo arrives in the same multipart form, and
+    # FastAPI hands every form field to this model. Only the fields below are
+    # ever read or stored, so anything else is dropped, never kept.
+    model_config = ConfigDict(extra="ignore")
 
     rapid_change: SymptomAnswer
     bleeding: SymptomAnswer

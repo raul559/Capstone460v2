@@ -46,7 +46,7 @@ def test_optional_answers_use_the_database_values() -> None:
         IntakeForm(**SYMPTOMS, body_location="arm")
 
 
-def test_unknown_fields_are_refused() -> None:
-    # Nothing beyond the approved intake columns is collected.
-    with pytest.raises(ValidationError):
-        IntakeForm(**SYMPTOMS, notes="free text")
+def test_unknown_fields_are_dropped_never_kept() -> None:
+    # Nothing beyond the approved intake columns is collected or stored.
+    form = IntakeForm(**SYMPTOMS, notes="free text")
+    assert "notes" not in form.model_dump()

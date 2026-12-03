@@ -1,12 +1,24 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    Header,
+    Query,
+    Response,
+    UploadFile,
+    status,
+)
 
-from app.api.dependencies import CurrentUser, DbSession, ImageStore
+from app.api.dependencies import CurrentUser, DbSession, ImageStore, LoadedPredictor
 from app.core.config import Settings, get_settings
 from app.schemas.analysis import AnalysisDetail, AnalysisPage, ImageLink
-from app.services import analysis_service
+from app.schemas.analysis_request import IntakeForm
+from app.services import analysis_creation, analysis_service
+from app.services.upload_validation import MAX_IMAGE_BYTES
 
 DEFAULT_PAGE_SIZE = 20
 MAX_PAGE_SIZE = 50
@@ -20,6 +32,34 @@ def no_store(response: Response) -> None:
 router = APIRouter(
     prefix="/analyses", tags=["analyses"], dependencies=[Depends(no_store)]
 )
+
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+def create_analysis(  # noqa: PLR0913 (FastAPI injects each part separately)
+    *,
+    response: Response,
+    image: Annotated[UploadFile, File(description="JPG or PNG, up to 10 MB")],
+    intake: Annotated[IntakeForm, Form()],
+    idempotency_key: Annotated[uuid.UUID, Header(alias="Idempotency-Key")],
+    user: CurrentUser,
+    session: DbSession,
+    storage: ImageStore,
+    predictor: LoadedPredictor,
+) -> AnalysisDetail:
+    """Analyze a photo with the intake answers and save the result.
+
+    201 with the new analysis; 200 with the existing one when the same
+    Idempotency-Key is sent again (a retried upload never runs twice).
+    """
+    # One byte over the limit is enough to know it is too large.
+    image_bytes = image.file.read(MAX_IMAGE_BYTES + 1)
+    submission = analysis_creation.Submission(image_bytes, intake, idempotency_key)
+    analysis, created = analysis_creation.create_analysis(
+        session, user, submission, predictor=predictor, storage=storage
+    )
+    if not created:
+        response.status_code = status.HTTP_200_OK
+    return analysis
 
 
 @router.get("")

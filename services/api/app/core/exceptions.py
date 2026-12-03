@@ -23,6 +23,13 @@ class ServiceUnavailableError(AppError):
     message = "This service is temporarily unavailable. Please try again."
 
 
+class ModelUnavailableError(ServiceUnavailableError):
+    # The model is not loaded (not installed or not downloaded): analyses
+    # cannot run, and nothing is saved or guessed.
+    code = "model_unavailable"
+    message = "Photo analysis is temporarily unavailable. Please try again later."
+
+
 class AnalysisNotFoundError(AppError):
     # Also used for another user's analysis: 404, not 403, so the response
     # never confirms that someone else's record exists.
