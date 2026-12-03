@@ -176,9 +176,15 @@ restart.
 
 ## Milestone 6 — Identity and Authorization
 
-**Status: not started**
+**Status: in progress (started early).** Provider chosen: Supabase Auth
+([ADR 0004](../architecture/decisions/0004-supabase-auth.md)). Mobile sign-up,
+sign-in, sign-out, and encrypted sessions are built (PR #43); the server-side
+items below are next.
 
-Add the selected managed identity provider.
+- [x] Select the managed identity provider (ADR 0004)
+- [x] Mobile account creation, sign-in, sign-out, and encrypted session storage
+- [ ] API token verification and `GET /api/v2/me` (find-or-create user, save profile names)
+- [ ] Ownership checks and the "user A cannot read user B's analysis" test
 
 Implement server-side:
 

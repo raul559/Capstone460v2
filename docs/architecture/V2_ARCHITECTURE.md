@@ -138,6 +138,9 @@ Possible providers include:
 - Microsoft Entra External ID
 - Supabase Auth
 
+Chosen: **Supabase Auth**, with the API verifying every token itself. See
+[ADR 0004](decisions/0004-supabase-auth.md).
+
 The mobile application should store access and refresh tokens only in OS-backed secure storage. Never place provider secrets, Gemini keys, database credentials, or storage keys in the mobile application bundle.
 
 ---
