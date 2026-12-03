@@ -9,6 +9,7 @@ what exists in the database; the schema design itself is
 | `0001_initial_schema.sql` | Roles `skinai_migrator` and `skinai_api` (no login), the private `app` schema, the five Milestone 5 tables, indexes, RLS, and the API-only policies |
 | `0002_storage_buckets.sql` | The private `lesion-images` bucket (10 MB, JPEG and PNG) |
 | `0003_intake_family_history.sql` | `intake_responses.family_history` (`yes`, `no`, `not_sure`; approved under D3) |
+| `0004_user_profiles.sql` | `user_profiles` with optional first and last name, separate from health data (approved under D3) |
 
 When Alembic is added, its first revision executes these files, and databases
 that already ran them are marked with `alembic stamp head`. After that, every

@@ -36,8 +36,9 @@ What it does **not** hold:
   object key, MIME type, size, and checksum.
 - **Passwords or tokens.** Sign-in belongs to the identity provider
   (Milestone 6); the database stores only the provider's subject ID.
-- **Email or names**, unless a feature needs them later and the team approves
-  **[D3]**.
+- **Email** (the identity provider holds it) or other identifiers **[D3]**.
+  Optional first and last name are the one approved exception, kept in their
+  own `user_profiles` table, away from health data.
 
 ## Design principles
 
@@ -71,10 +72,18 @@ What it does **not** hold:
 ```mermaid
 erDiagram
     USERS ||--o{ ANALYSES : owns
+    USERS ||--o| USER_PROFILES : "has (optional)"
     ANALYSES ||--o| INTAKE_RESPONSES : "has (if submitted)"
     ANALYSES ||--o{ PREDICTIONS : "has one per class"
     ANALYSES ||--o| EXPERT_RESULTS : produces
 
+    USER_PROFILES {
+        uuid user_id PK,FK
+        text first_name "optional"
+        text last_name "optional"
+        timestamptz created_at
+        timestamptz updated_at
+    }
     USERS {
         uuid id PK
         text identity_subject UK "null until Milestone 6"
@@ -143,6 +152,25 @@ user.
 | `identity_subject` | `text` | Unique; the identity provider's user ID (`sub`); null until Milestone 6 |
 | `role` | `text` | `patient`, `clinician`, or `admin`; default `patient`; changed only server-side |
 | `created_at`, `updated_at` | `timestamptz` | Default `now()` |
+
+### `app.user_profiles`
+
+Optional display identity for the account screen. One row per user at most,
+keyed by the user ID. Added by `0004_user_profiles.sql`, approved under **[D3]**.
+
+| Column | Type | Rules |
+|---|---|---|
+| `user_id` | `uuid` | Primary key; references `users(id)`; `on delete cascade` |
+| `first_name`, `last_name` | `text` | Optional; when set, 1 to 100 characters and not only whitespace |
+| `created_at`, `updated_at` | `timestamptz` | Default `now()` |
+
+Why a separate table: names never share rows with analyses or intake answers,
+so health-data queries, exports, and logs carry IDs rather than people, and a
+person's identity can be deleted without touching analysis records. Not on the
+profile, by design: **email** (held by the identity provider), and **age or
+sex**, which are per-analysis evidence in `intake_responses` **[D2]**.
+Pre-filling the questionnaire from a profile would silently substitute intake
+answers, which CLAUDE.md forbids.
 
 ### `app.analyses`
 
@@ -372,6 +400,6 @@ and, if it alters the schema, a migration in the same change.
 |---|---|---|---|---|
 | D1 | UUID version | v4 via `gen_random_uuid()`, built into Postgres 17 | v7 (time-ordered, generated in Python; built in only from Postgres 18) | Insert volume makes index locality matter, or the project moves to Postgres 18; switching affects only new rows |
 | D2 | Age | Ranges (less personal data), unless the Milestone 2 evidence mapping requires an exact age | Exact age, as in V1 and the original data model | The Milestone 2 evidence mapping is finalized |
-| D3 | Extra health and personal data | Not stored: no medical history, medications, or email. **Exception approved 2026-12-03:** the questionnaire's family-history answer (`intake_responses.family_history`) | Storing them as in the original data model | A feature needs one and the team approves (CLAUDE.md) |
+| D3 | Extra health and personal data | Not stored: no medical history, medications, or email. **Exceptions approved 2026-12-03:** the questionnaire's family-history answer (`intake_responses.family_history`), and optional first and last name in a separate `user_profiles` table | Storing them as in the original data model | A feature needs one and the team approves (CLAUDE.md) |
 | D4 | Predictions kept | All seven classes, ranked | Top-K only | The model's class count changes (ADR 0001) |
 | D5 | Retention | Deleted analyses: rows and image objects purged within 30 days | Indefinite retention | Before any real users, and before deciding on account deletion |
