@@ -7,6 +7,8 @@ order, V1's preprocessing, and the model's probabilities.
 |---|---|
 | `test_model_manifest.py` | `models/manifest.json` class order equals `intelligence.expert` and V1 |
 | `test_v1_model_reference.py` | the V1 model reference below |
+| `test_preprocessing_matches_v1.py` | `preproc-v1` equals V1's pixels on all 14 images; EXIF photos come out upright (the one intentional change); bad bytes raise `InvalidImageError` |
+| `test_predictor.py` | predictor contract with a fake model; refused outputs, files, and manifests; the real model matches V1 within 1e-5 (skips without TensorFlow) |
 
 ## The V1 model reference
 
