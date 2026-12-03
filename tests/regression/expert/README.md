@@ -20,7 +20,9 @@ prediction with and without alarm symptoms, and all 16 symptom combinations),
 and 4 pipeline cases showing how V1 turns form values into evidence.
 
 The V2 engine in `intelligence/expert/` must reproduce these results, except
-where the Milestone 2 decision record lists an intentional change. The
+where [ADR 0005](../../../docs/architecture/decisions/0005-v1-expert-system-port.md)
+lists an intentional change (KI-3 and KI-7 change; the others are kept in
+`cf-rules-v1` and revisited in rule-set v2). The
 reference records V1 as it is, including the behaviors below; it does not
 endorse them.
 

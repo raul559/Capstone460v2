@@ -98,8 +98,9 @@ for the v4 model.
 - [ ] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
 - [ ] Capture V1 regression fixtures before porting:
       CF math, rules + risk selection, and the model's 7 probabilities on test images
-- [ ] Decision record: keep or change V1's missing-intake → "no",
+- [x] Decision record: keep or change V1's missing-intake → "no",
       top-3-only evidence, and empty-prediction → low_risk
+      ([ADR 0005](../architecture/decisions/0005-v1-expert-system-port.md))
 - [ ] Port preprocessing, labels, model loading, predictor (with version constants)
 - [ ] Port CF math, evidence, rules, one risk selector (with rule-set version)
 - [ ] V2 matches V1 fixtures, except documented intentional changes
