@@ -502,6 +502,9 @@ Store structured records and relationships in PostgreSQL.
 
 Store lesion images in private object storage.
 
+Provider proposal (PostgreSQL on Cloud SQL, Google Cloud Storage) and how the
+mobile app uses it: [ADR 0002](decisions/0002-postgresql-and-google-cloud-storage.md).
+
 Use:
 
 - Private buckets or containers
