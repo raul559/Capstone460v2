@@ -11,7 +11,8 @@ export default function AppTabs() {
   return (
     <NativeTabs
       backgroundColor={colors.tabBar}
-      indicatorColor={colors.tabBar}
+      // Android draws this as the Material pill behind the selected icon; iOS has no indicator.
+      indicatorColor={colors.tabIndicator}
       iconColor={{ default: colors.tabIcon, selected: colors.tabIconActive }}
       labelStyle={{
         default: { color: colors.tabIcon, fontSize: FontSize.caption },
