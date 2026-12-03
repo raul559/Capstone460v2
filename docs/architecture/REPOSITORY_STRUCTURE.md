@@ -160,6 +160,7 @@ skinai/
 │       │       └── assistant/
 │       ├── migrations/
 │       │   └── versions/
+│       ├── sql/                       # pre-Alembic baseline SQL; run by the first revision
 │       ├── tests/
 │       │   ├── unit/
 │       │   └── integration/
