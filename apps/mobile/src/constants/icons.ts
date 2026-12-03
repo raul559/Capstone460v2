@@ -22,6 +22,7 @@ export const Icons = {
   circleHelp: { sf: 'questionmark.circle', material: 'help' },
   circleUserRound: { sf: 'person.crop.circle', material: 'account_circle' },
   clipboard: { sf: 'list.clipboard', material: 'assignment' },
+  contrast: { sf: 'circle.lefthalf.filled', material: 'contrast' },
   ellipsis: { sf: 'ellipsis', material: 'more_horiz' },
   expand: { sf: 'arrow.up.left.and.arrow.down.right', material: 'open_in_full' },
   fileText: { sf: 'doc.text', material: 'description' },
