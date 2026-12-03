@@ -23,6 +23,7 @@ skinai/
     ├── architecture/
     │   ├── V2_ARCHITECTURE.md
     │   ├── REPOSITORY_STRUCTURE.md
+    │   ├── DATA_MODEL.md
     │   └── decisions/
     ├── v1/
     └── v2/
@@ -37,6 +38,7 @@ Use each document for one purpose:
 - `README.md`: human entry point, development setup, and common commands.
 - `V2_ARCHITECTURE.md`: V2 system design and technology architecture.
 - `REPOSITORY_STRUCTURE.md`: source-code ownership, directory structure, and dependency boundaries.
+- `DATA_MODEL.md`: PostgreSQL schema (tables, constraints, indexes, roles) and its scalability principles; updated with every migration.
 - `IMPLEMENTATION_PLAN.md`: current migration/build sequence and milestone status.
 - `CODING_STANDARDS.md`: project coding rules, check commands, and the review checklist.
 - `docs/architecture/decisions/`: architecture decision records for important choices and reversals.
@@ -213,6 +215,7 @@ skinai/
 │   ├── architecture/
 │   │   ├── V2_ARCHITECTURE.md
 │   │   ├── REPOSITORY_STRUCTURE.md
+│   │   ├── DATA_MODEL.md
 │   │   └── decisions/
 │   ├── v1/
 │   └── v2/
