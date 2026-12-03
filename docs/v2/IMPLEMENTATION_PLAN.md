@@ -154,7 +154,12 @@ flow, not just assemble screens around a working API call.
 
 ## Milestone 5 — Persistence
 
-**Status: not started**
+**Status: in progress.** Schema, accounts and profiles (`/api/v2/me`), the
+private-storage adapter, and the Alembic baseline are in place. The read side
+of saved analyses (history list, detail with an ownership check, signed photo
+link, delete) is being built before Milestone 3's create endpoint, because it
+depends only on the schema and storage; tests create and roll back their own
+rows rather than showing invented results.
 
 Add:
 
