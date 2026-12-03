@@ -92,8 +92,9 @@ processes, and the first FastAPI request.
 
 **Status: in progress.** V1 expert-system reference captured
 (`tests/regression/expert/`: CF math, rules, risk selection, evidence
-mapping, and known V1 behaviors KI-1 to KI-7). Model probability fixtures wait
-for the v4 model.
+mapping, and known V1 behaviors KI-1 to KI-7). Decisions in ADR 0005. CF
+engine ported (`intelligence/expert/`, `cf-rules-v1`). Model probability
+fixtures and the ML port wait for the v4 model.
 
 - [ ] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
 - [ ] Capture V1 regression fixtures before porting:
@@ -102,7 +103,8 @@ for the v4 model.
       top-3-only evidence, and empty-prediction → low_risk
       ([ADR 0005](../architecture/decisions/0005-v1-expert-system-port.md))
 - [ ] Port preprocessing, labels, model loading, predictor (with version constants)
-- [ ] Port CF math, evidence, rules, one risk selector (with rule-set version)
+- [x] Port CF math, evidence, rules, one risk selector (with rule-set version)
+      (`intelligence/expert/`, `cf-rules-v1`; matches the V1 reference)
 - [ ] V2 matches V1 fixtures, except documented intentional changes
 
 Notes: `preprocess_input` is inside the model, so V2 feeds raw 0..255 pixels.
