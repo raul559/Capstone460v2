@@ -31,7 +31,8 @@ const CODE_BY_STATUS: Record<number, ApiErrorCode> = {
 type RequestOptions<T> = {
   method?: 'GET' | 'PUT';
   body?: unknown;
-  accessToken: string;
+  /** Omit only for public endpoints such as the data notice. */
+  accessToken?: string;
   /** Every response is validated at the boundary before the app trusts it. */
   schema: z.ZodType<T>;
 };
@@ -49,7 +50,7 @@ export async function requestV2<T>(
     response = await fetch(`${API_V2_BASE_URL}/api/v2${path}`, {
       method,
       headers: {
-        Authorization: `Bearer ${accessToken}`,
+        ...(accessToken === undefined ? {} : { Authorization: `Bearer ${accessToken}` }),
         ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
