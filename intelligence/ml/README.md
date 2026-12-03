@@ -33,11 +33,11 @@ bytes), `ModelArtifactError` (file missing, altered, or mismatched manifest),
 `ModelOutputError` (not seven finite probabilities summing to 1). Validating
 file type, size, and dimensions before this point is the API's job.
 
-Dependencies: `intelligence/requirements.txt` (NumPy, Pillow; pinned because
-the pixel match depends on Pillow's resize) and
-`intelligence/requirements-inference.txt` (adds TensorFlow 2.20 and Keras 3.13;
-Python 3.12). TensorFlow is imported only by `load_predictor`. How the API
-installs this package is decided in Milestone 3.
+Dependencies: `intelligence/pyproject.toml` (package `skinai-intelligence`).
+NumPy and Pillow are pinned because the pixel match depends on Pillow's
+resize; the `[inference]` extra adds TensorFlow 2.20 and Keras 3.13 (Python
+3.12-3.13). TensorFlow is imported only by `load_predictor`. The API installs
+it with `pip install -e ../../intelligence` (docs/v2/DEVELOPMENT.md).
 
 Verified by `pytest tests/regression` against V1's preprocessed pixels and
 probabilities (`tests/regression/ml/`).

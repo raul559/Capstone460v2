@@ -1,5 +1,0 @@
-# Running the model (models/manifest.json). V1's runtime; Python 3.12.
-# Kept separate so CI need not download TensorFlow.
--r requirements.txt
-tensorflow==2.20.0
-keras==3.13.2

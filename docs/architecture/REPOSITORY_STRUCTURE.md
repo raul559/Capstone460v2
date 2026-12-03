@@ -177,8 +177,7 @@ skinai/
 │       └── pyproject.toml
 │
 ├── intelligence/
-│   ├── requirements.txt            # NumPy, Pillow (pinned for pixel-exact preprocessing)
-│   ├── requirements-inference.txt  # adds TensorFlow/Keras to run the model
+│   ├── pyproject.toml          # package skinai-intelligence; [inference] extra adds TensorFlow
 │   ├── ml/
 │   │   ├── __init__.py
 │   │   ├── predictor.py
