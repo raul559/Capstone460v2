@@ -90,7 +90,10 @@ processes, and the first FastAPI request.
 
 ## Milestone 2 — Intelligence Migration
 
-**Status: not started**
+**Status: in progress.** V1 expert-system reference captured
+(`tests/regression/expert/`: CF math, rules, risk selection, evidence
+mapping, and known V1 behaviors KI-1 to KI-7). Model probability fixtures wait
+for the v4 model.
 
 - [ ] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
 - [ ] Capture V1 regression fixtures before porting:

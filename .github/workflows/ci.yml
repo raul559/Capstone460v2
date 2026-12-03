@@ -38,3 +38,6 @@ jobs:
       - run: ruff format --check .
       - run: pytest
         working-directory: services/api
+      # Cross-system regression tests (tests/README.md). The expert-system
+      # reference runs V1's pure-Python CF code, so it needs no extra packages.
+      - run: pytest tests/regression
