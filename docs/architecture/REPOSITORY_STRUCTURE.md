@@ -117,9 +117,11 @@ skinai/
 │       │   │       ├── analyses.py
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
-│       │   │       └── me.py              # signed-in user's account (GET /me, PUT /me/profile)
+│       │   │       ├── privacy.py         # public data notice (GET /privacy)
+│       │   │       └── me.py              # signed-in user's account (/me, /me/profile, /me/data)
 │       │   ├── schemas/
 │       │   │   ├── me.py
+│       │   │   ├── privacy.py
 │       │   │   ├── analysis.py
 │       │   │   ├── intake.py
 │       │   │   ├── prediction.py
@@ -128,6 +130,8 @@ skinai/
 │       │   │   └── common.py
 │       │   ├── services/
 │       │   │   ├── user_service.py
+│       │   │   ├── privacy_notice.py      # versioned data notice content (sources: ADRs, DATA_MODEL)
+│       │   │   ├── data_inventory_service.py
 │       │   │   ├── analysis_service.py
 │       │   │   ├── report_service.py
 │       │   │   ├── assistant_service.py
@@ -136,6 +140,7 @@ skinai/
 │       │   │   ├── analysis_repository.py
 │       │   │   ├── prediction_repository.py
 │       │   │   ├── user_repository.py
+│       │   │   ├── data_inventory_repository.py
 │       │   │   ├── report_repository.py
 │       │   │   └── conversation_repository.py
 │       │   ├── db/
