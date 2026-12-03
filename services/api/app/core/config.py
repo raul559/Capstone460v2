@@ -8,6 +8,17 @@ _POSTGRES_SCHEMES = ("postgresql://", "postgres://")
 _PSYCOPG_SCHEME = "postgresql+psycopg://"
 
 
+def _to_psycopg_url(secret: SecretStr | None) -> str | None:
+    """Point a plain postgresql:// URL at SQLAlchemy's psycopg 3 driver."""
+    if secret is None:
+        return None
+    url = secret.get_secret_value()
+    for scheme in _POSTGRES_SCHEMES:
+        if url.startswith(scheme):
+            return _PSYCOPG_SCHEME + url.removeprefix(scheme)
+    return url
+
+
 class Settings(BaseSettings):
     """Typed settings, read once from the environment and services/api/.env."""
 
@@ -15,20 +26,24 @@ class Settings(BaseSettings):
 
     # Secret: never logged or returned. None when persistence is not configured.
     database_url: SecretStr | None = None
+    # Secret: the schema-owner login used only by Alembic, never by the running API.
+    migration_database_url: SecretStr | None = None
     supabase_url: str | None = None
     jwt_audience: str = "authenticated"
+    # Secret, server-only (ADR 0002). None until image storage is configured.
+    supabase_service_role_key: SecretStr | None = None
+    supabase_storage_bucket: str = "lesion-images"
+    signed_url_ttl_seconds: int = 600
     # Comma-separated browser origins allowed to call the API (the Expo web preview).
     cors_origins: str = "http://localhost:8081"
 
     @property
     def sqlalchemy_url(self) -> str | None:
-        if self.database_url is None:
-            return None
-        url = self.database_url.get_secret_value()
-        for scheme in _POSTGRES_SCHEMES:
-            if url.startswith(scheme):
-                return _PSYCOPG_SCHEME + url.removeprefix(scheme)
-        return url
+        return _to_psycopg_url(self.database_url)
+
+    @property
+    def migration_sqlalchemy_url(self) -> str | None:
+        return _to_psycopg_url(self.migration_database_url)
 
     @property
     def auth_issuer(self) -> str | None:
