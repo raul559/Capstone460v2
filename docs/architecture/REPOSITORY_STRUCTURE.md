@@ -92,6 +92,7 @@ skinai/
 │   │   │   │   ├── history/
 │   │   │   │   ├── home/
 │   │   │   │   ├── questionnaire/
+│   │   │   │   ├── reminders/          # on-device check-up reminders (no server, no push tokens)
 │   │   │   │   └── assistant/
 │   │   │   ├── hooks/
 │   │   │   ├── providers/
