@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -17,28 +16,16 @@ type AccountRowProps = {
   icon?: IconName;
   /** Leave undefined for options without a backing service: the row is disabled and marked Coming soon. */
   onPress?: () => void;
-  /** Replaces the default chevron on available rows, e.g. a radio indicator. */
-  trailing?: ReactNode;
-  accessibilityRole?: 'button' | 'radio';
-  selected?: boolean;
 };
 
-/** One line of an account list: leading icon, title and subtitle, and a trailing affordance. */
-export function AccountRow({
-  title,
-  subtitle,
-  icon,
-  onPress,
-  trailing,
-  accessibilityRole = 'button',
-  selected,
-}: AccountRowProps) {
+/** One line of an account list: leading icon, title and subtitle, and a chevron or Coming soon badge. */
+export function AccountRow({ title, subtitle, icon, onPress }: AccountRowProps) {
   const isAvailable = onPress !== undefined;
 
   return (
     <Pressable
-      accessibilityRole={accessibilityRole}
-      accessibilityState={{ disabled: !isAvailable, selected }}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !isAvailable }}
       accessibilityHint={isAvailable ? undefined : 'Not available yet'}
       disabled={!isAvailable}
       onPress={onPress}
@@ -59,7 +46,7 @@ export function AccountRow({
         )}
       </View>
 
-      {isAvailable ? (trailing ?? <Icon name="chevronRight" size={CHEVRON_SIZE} />) : <ComingSoonBadge />}
+      {isAvailable ? <Icon name="chevronRight" size={CHEVRON_SIZE} /> : <ComingSoonBadge />}
     </Pressable>
   );
 }
