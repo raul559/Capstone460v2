@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-import { AUTH_VALIDATION, NAME_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@/features/auth/constants';
+import { AUTH_VALIDATION, PASSWORD_MIN_LENGTH } from '@/features/auth/constants';
+import { optionalNameSchema } from '@/utils/profile-name-schema';
 
 // Trim and lower-case before validating, so a trailing space from the keyboard
 // never makes a valid address fail.
@@ -9,12 +10,6 @@ const emailSchema = z
   .trim()
   .toLowerCase()
   .pipe(z.email({ error: AUTH_VALIDATION.invalidEmail }));
-
-const optionalNameSchema = z
-  .string()
-  .trim()
-  .max(NAME_MAX_LENGTH, { error: AUTH_VALIDATION.nameTooLong })
-  .transform((name) => (name === '' ? undefined : name));
 
 export const signInSchema = z.object({
   email: emailSchema,

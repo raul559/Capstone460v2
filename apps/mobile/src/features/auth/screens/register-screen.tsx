@@ -7,7 +7,7 @@ import { PillButton } from '@/components/ui/pill-button';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { ScreenScrollView } from '@/components/ui/screen-scroll-view';
 import { TextLink } from '@/components/ui/text-link';
-import { FormTextField } from '@/features/auth/components/form-text-field';
+import { FormTextField } from '@/components/ui/form-text-field';
 import { AUTH_NOTICE_TITLE, REGISTER_COPY } from '@/features/auth/constants';
 import { useRegisterForm } from '@/features/auth/hooks/use-register-form';
 

@@ -1,5 +1,6 @@
-import { AUTH_VALIDATION, NAME_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '@/features/auth/constants';
+import { AUTH_VALIDATION, PASSWORD_MIN_LENGTH } from '@/features/auth/constants';
 import { registerSchema, signInSchema } from '@/features/auth/schemas';
+import { NAME_MAX_LENGTH, NAME_TOO_LONG_MESSAGE } from '@/utils/profile-name-schema';
 
 const VALID_REGISTRATION = {
   firstName: '',
@@ -53,7 +54,7 @@ describe('registerSchema', () => {
       lastName: 'x'.repeat(NAME_MAX_LENGTH + 1),
     });
 
-    expect(firstError(result)).toBe(AUTH_VALIDATION.nameTooLong);
+    expect(firstError(result)).toBe(NAME_TOO_LONG_MESSAGE);
   });
 
   it('rejects a short password', () => {

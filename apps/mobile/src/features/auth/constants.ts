@@ -3,15 +3,11 @@ import type { AuthErrorCode } from '@/features/auth/types';
 /** Client-side minimum; the identity provider enforces its own policy server-side. */
 export const PASSWORD_MIN_LENGTH = 8;
 
-/** Matches the database limit on app.user_profiles names (DATA_MODEL.md). */
-export const NAME_MAX_LENGTH = 100;
-
 export const AUTH_VALIDATION = {
   invalidEmail: 'Enter a valid email address.',
   passwordRequired: 'Enter your password.',
   passwordTooShort: `Use at least ${PASSWORD_MIN_LENGTH} characters.`,
   passwordsDiffer: 'Passwords do not match.',
-  nameTooLong: `Use at most ${NAME_MAX_LENGTH} characters.`,
 } as const;
 
 /** User-safe messages for every auth failure. Never shows raw provider errors. */
