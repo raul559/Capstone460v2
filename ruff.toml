@@ -47,6 +47,12 @@ max-statements = 25
 "scripts/models/verify_model_artifact.py" = [
     "T201",     # command-line tool reports the result on stdout
 ]
+"scripts/development/**" = [
+    "T201",     # command-line tool reports progress on stdout
+    "S603",     # subprocess runs the repo's own venv Python with fixed arguments
+    "S104",     # 0.0.0.0 only with --phone, for a device on the developer's network
+    "S310",     # urlopen only polls the local API's fixed http://127.0.0.1 health URL
+]
 "scripts/models/dataset/**" = [
     "T201",     # command-line tool reports progress on stdout
     "PLC0415",  # huggingface_hub is optional and imported lazily; tests mock it

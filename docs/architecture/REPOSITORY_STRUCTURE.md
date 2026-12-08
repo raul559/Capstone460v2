@@ -244,7 +244,7 @@ skinai/
 │
 ├── scripts/
 │   ├── setup/
-│   ├── development/
+│   ├── development/            # start_app.py: one command for API + mobile app
 │   ├── testing/
 │   └── models/
 │       └── dataset/            # dataset build scripts and notebooks
