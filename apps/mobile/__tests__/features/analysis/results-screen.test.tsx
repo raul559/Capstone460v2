@@ -42,20 +42,27 @@ async function renderWith(data: AnalysisDetail) {
 
 beforeEach(() => jest.clearAllMocks());
 
-it('shows a completed result with next steps, including the chat with the photo', async () => {
+it('invites questions about a completed result and opens the chat about this analysis', async () => {
   await renderWith(COMPLETED);
 
   expect(screen.getByText('PRIMARY FINDING')).toBeTruthy();
-  await fireEvent.press(screen.getByText('Chat with SkinAI'));
+  expect(screen.getByText('Questions about this result?')).toBeTruthy();
+  await fireEvent.press(screen.getByText('What is melanoma?'));
   expect(router.push).toHaveBeenCalledWith({
     pathname: '/chat',
-    params: { imageUri: 'file:///photo.jpg' },
+    params: { analysisId: ID, imageUri: 'file:///photo.jpg', question: 'What is melanoma?' },
+  });
+
+  await fireEvent.press(screen.getByLabelText('Ask SkinAI'));
+  expect(router.push).toHaveBeenLastCalledWith({
+    pathname: '/chat',
+    params: { analysisId: ID, imageUri: 'file:///photo.jpg' },
   });
   await fireEvent.press(screen.getByText('Analyze another photo'));
   expect(router.navigate).toHaveBeenCalledWith('/scan');
 });
 
-it('shows a failed analysis as a failure: no finding, no chat, try another photo', async () => {
+it('shows a failed analysis as a failure: no finding, no result questions, try another photo', async () => {
   await renderWith({
     ...COMPLETED,
     status: 'failed',
@@ -66,6 +73,10 @@ it('shows a failed analysis as a failure: no finding, no chat, try another photo
 
   expect(screen.getByText("This photo couldn't be analyzed")).toBeTruthy();
   expect(screen.queryByText('PRIMARY FINDING')).toBeNull();
-  expect(screen.queryByText('Chat with SkinAI')).toBeNull();
+  expect(screen.queryByText('Questions about this result?')).toBeNull();
   expect(screen.getByText('Try another photo')).toBeTruthy();
+
+  // The bubble stays, but opens a general chat: a failure is nothing to discuss as a result.
+  await fireEvent.press(screen.getByLabelText('Ask SkinAI'));
+  expect(router.push).toHaveBeenCalledWith({ pathname: '/chat', params: {} });
 });

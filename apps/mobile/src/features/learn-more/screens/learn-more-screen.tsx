@@ -10,6 +10,8 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { PillButton } from '@/components/ui/pill-button';
+import { openChat } from '@/utils/open-chat';
 import { getConditionContent } from '../data/condition-content';
 import { BulletList } from '../components/bullet-list';
 import { Section } from '../components/section';
@@ -89,6 +91,13 @@ export default function LearnMoreScreen() {
                   {condition.whenToSeekCare}
                 </ThemedText>
               </Section>
+
+              <PillButton
+                label={`Ask SkinAI about ${condition.title}`}
+                icon="messageCircle"
+                accessibilityHint="Opens the SkinAI chat about this condition"
+                onPress={() => openChat({ condition: condition.code })}
+              />
             </>
           ) : (
             <View style={styles.header}>

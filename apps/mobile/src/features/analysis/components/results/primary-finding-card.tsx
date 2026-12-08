@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { TextLink } from '@/components/ui/text-link';
 import { FontSize, LineHeight, Radius, Shadows, Spacing, type ThemePalette } from '@/constants/theme';
-import { DEFAULT_PREDICTION_DESCRIPTION, formatConfidencePercent, predictionDescriptions, predictionLabels, riskLabels } from '@/features/analysis/utils/prediction-labels';
+import { DEFAULT_PREDICTION_DESCRIPTION, formatConfidencePercent, predictionDescriptions, predictionLabels, riskLabels } from '@/constants/prediction-labels';
 import { useTheme } from '@/hooks/use-theme';
 import { RiskPill } from '@/features/analysis/components/results/risk-pill';
 import type { DisplayPrediction } from '@/features/analysis/types';

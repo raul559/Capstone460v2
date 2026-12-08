@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Card } from '@/components/ui/card';
 import { FontSize, LineHeight, Spacing, type ThemePalette } from '@/constants/theme';
-import { formatConfidencePercent, predictionLabels } from '@/features/analysis/utils/prediction-labels';
+import { formatConfidencePercent, predictionLabels } from '@/constants/prediction-labels';
 import { useTheme } from '@/hooks/use-theme';
 import type { DisplayPrediction } from '@/features/analysis/types';
 

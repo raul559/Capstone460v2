@@ -18,12 +18,6 @@ export function HomeMethodology() {
         label="Learn about our 2-part methodology"
         onPress={() => router.push('/about')}
       />
-
-      <TextLink
-        label="Ask the SkinAI learning assistant"
-        accessibilityHint="Opens the SkinAI chat"
-        onPress={() => router.push('/chat')}
-      />
     </View>
   );
 }

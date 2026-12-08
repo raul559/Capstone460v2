@@ -6,20 +6,18 @@ import { IconTile } from '@/components/ui/icon-tile';
 import { FontSize, Spacing } from '@/constants/theme';
 
 type ChatSessionCardProps = {
-  /** True when the chat was opened with an uploaded image attached. */
-  hasImage: boolean;
+  /** What this conversation is about, e.g. "Questions about your result". */
+  topic: string;
 };
 
 /** The current chat session: what it is about and that it is in progress. */
-export function ChatSessionCard({ hasImage }: ChatSessionCardProps) {
+export function ChatSessionCard({ topic }: ChatSessionCardProps) {
   return (
     <Card variant="panel" style={styles.card}>
       <IconTile icon="messageCircle" />
 
       <View style={styles.info}>
-        <ThemedText style={styles.title}>
-          {hasImage ? 'Skin image questions' : 'Skin health questions'}
-        </ThemedText>
+        <ThemedText style={styles.title}>{topic}</ThemedText>
         <ThemedText themeColor="textSecondary" style={styles.subtitle}>
           Current conversation
         </ThemedText>

@@ -16,7 +16,7 @@ export default function RegisterScreen() {
   const { control } = form;
 
   return (
-    <ScreenScrollView withBottomInset>
+    <ScreenScrollView withBottomInset showAskButton={false}>
       <ScreenHeader title={REGISTER_COPY.eyebrow} />
       <PageTitle title={REGISTER_COPY.title} description={REGISTER_COPY.description} />
 

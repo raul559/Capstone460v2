@@ -7,16 +7,32 @@ import {
   type Feedback,
 } from '@/features/assistant/utils/chat-messages';
 
-export function useChatMessages(imageUri?: string) {
-  const [message, setMessage] = useState('');
+/**
+ * initialDraft (a suggested question) starts in the message box; the user
+ * sends it. intro is the context's opening message: it may arrive after the
+ * first render (the analysis loads from the server), and it replaces the
+ * opening only while the user has not sent anything yet.
+ */
+export function useChatMessages(imageUri?: string, initialDraft = '', intro?: string) {
+  const [message, setMessage] = useState(initialDraft);
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
-    createInitialMessages(imageUri)
+    createInitialMessages(imageUri, intro)
   );
+  const [openedWith, setOpenedWith] = useState(intro);
+  const [hasSent, setHasSent] = useState(false);
+
+  // Adjusting state while rendering (not in an effect) when the intro arrives,
+  // as React recommends for state derived from changing input.
+  if (intro !== openedWith && !hasSent) {
+    setOpenedWith(intro);
+    setMessages(createInitialMessages(imageUri, intro));
+  }
 
   const sendMessage = (text: string) => {
     const trimmedMessage = text.trim();
 
     if (!trimmedMessage) return;
+    setHasSent(true);
 
     const messageId = Date.now();
 
