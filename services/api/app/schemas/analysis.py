@@ -36,3 +36,27 @@ class AnalysisDetail(BaseModel):
     rule_set_version: str | None
     preprocessing_version: str | None
     predictions: list[Prediction]
+
+
+class AnalysisSummary(BaseModel):
+    """One row of the history list: enough to show it, nothing more."""
+
+    id: uuid.UUID
+    status: AnalysisStatus
+    created_at: datetime
+    completed_at: datetime | None
+    risk_level: RiskLevel | None
+    has_image: bool
+
+
+class AnalysisPage(BaseModel):
+    items: list[AnalysisSummary]
+    # Opaque; pass it back as ?cursor= for the next page. None on the last page.
+    next_cursor: str | None
+
+
+class ImageLink(BaseModel):
+    """A short-lived link to the analysis photo. Do not store or share it."""
+
+    url: str
+    expires_at: datetime

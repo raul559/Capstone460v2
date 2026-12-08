@@ -14,13 +14,23 @@ cd apps/mobile
 npm ci
 ```
 
-API (Python 3.12 or later):
+API (Python 3.12 or 3.13; TensorFlow does not support 3.14 yet). The API
+imports the intelligence package from `intelligence/`, so install both:
 
 ```bash
 cd services/api
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ../../intelligence -e ".[dev]"
+```
+
+To run real analyses, also install TensorFlow and download the model
+(`models/README.md`). Without them the API runs, and `POST /api/v2/analyses`
+answers 503:
+
+```bash
+pip install -e "../../intelligence[inference]"
+gh release download model-resnet50-v4 -D ../../models/artifacts
 ```
 
 Run the API (from `services/api`, with the virtual environment active), then

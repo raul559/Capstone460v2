@@ -1,18 +1,23 @@
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
-from app.core.exceptions import AuthenticationError, ServiceUnavailableError
+from app.core.exceptions import (
+    AuthenticationError,
+    ModelUnavailableError,
+    ServiceUnavailableError,
+)
 from app.core.security import TokenVerifier, jwks_signing_key_resolver
 from app.db.models.user import User
 from app.db.session import get_session
 from app.integrations.storage.image_storage import ImageStorage
 from app.integrations.storage.supabase_storage import SupabaseImageStorage
 from app.services import user_service
+from app.services.analysis_pipeline import ImagePredictor
 
 # auto_error=False: a missing token gets the app's structured 401,
 # not FastAPI's default error.
@@ -76,6 +81,15 @@ def get_image_storage(
     )
 
 
+def get_predictor(request: Request) -> ImagePredictor:
+    """The model loaded once at startup (app.main). Overridden with a fake in tests."""
+    predictor = getattr(request.app.state, "predictor", None)
+    if predictor is None:
+        raise ModelUnavailableError
+    return predictor
+
+
 CurrentUser = Annotated[User, Depends(get_current_user)]
 DbSession = Annotated[Session, Depends(get_session)]
 ImageStore = Annotated[ImageStorage, Depends(get_image_storage)]
+LoadedPredictor = Annotated[ImagePredictor, Depends(get_predictor)]
