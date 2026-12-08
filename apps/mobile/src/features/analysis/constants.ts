@@ -48,3 +48,12 @@ export const REQUIRED_SYMPTOM_LABELS = {
   itching: 'Itching',
   pain: 'Pain or tenderness',
 } as const;
+
+export const RESULT_COPY = {
+  eyebrow: 'YOUR RESULT',
+  title: 'Your analysis',
+  analyzeAnother: 'Analyze another photo',
+  tryAnother: 'Try another photo',
+  chat: 'Chat with SkinAI',
+  savedNote: 'Saved to your history, where you can review or delete it.',
+} as const;

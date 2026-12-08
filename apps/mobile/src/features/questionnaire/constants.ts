@@ -93,9 +93,9 @@ export const QUESTIONNAIRE_COPY = {
   eyebrow: 'QUESTIONNAIRE',
   continueLabel: 'Continue',
   optionalHint: 'Every question is optional. Tap a selected answer again to clear it.',
-  unavailableTitle: 'Questionnaire analysis is not available yet',
+  unavailableTitle: 'Answers here are practice only',
   unavailableBody:
-    'Your answers are not scored, saved, or sent anywhere. They stay on this screen and are cleared when you start over.',
+    'Answers on this tab are not scored, saved, or sent anywhere. To get a result, start an image analysis: after you choose a photo, these same questions are asked and sent with it.',
   startImageAnalysisLabel: 'Start an image analysis',
   startOverLabel: 'Clear answers and start over',
 } as const;

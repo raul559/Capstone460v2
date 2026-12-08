@@ -130,68 +130,29 @@ contract and ML or expert-system regression tests.
 
 ## Manual testing of the analysis flow
 
-The mobile app still calls the V1 Flask backend (`POST /analyze_skin`) until the
-V2 analysis endpoint exists. To test upload and results end to end, run V1
-locally.
-
-### 1. Make the model available
-
-The V1 server loads
-`back-end/src/models/resnet50_skin_disease_finetuned_v4.keras` from the
-repository root. The model is about 200 MB and is not in Git. Link your local
-copy into that path; `*.keras` files are gitignored, so the link cannot be
-committed.
+The app sends analyses to the V2 API (`POST /api/v2/analyses`); V1 is no longer
+needed. Start the API with the model and the app, then sign in:
 
 ```bash
-mkdir -p back-end/src/models
-ln -s /path/to/resnet50_skin_disease_finetuned_v4.keras back-end/src/models/
+python scripts/development/start_app.py --web --model     # browser
+python scripts/development/start_app.py --phone --model   # phone with Expo Go
 ```
 
-### 2. Start the V1 backend on port 3720
-
-The root `.env` sets `PORT=3000` for the V1 Node server, so set `BACKEND_PORT`
-explicitly. The Python environment needs TensorFlow and Flask (the repository's
-root `.venv` has both).
-
-```bash
-cd legacy/v1-flask/src
-BACKEND_PORT=3720 python -m expertSystem.app
-```
-
-The first analysis takes a few seconds while the model loads. MongoDB and
-Gemini are optional; `/analyze_skin` works without them.
-
-### 3. Point the app at the backend
-
-Create `apps/mobile/.env` (gitignored) with the address for your device:
-
-| Running the app on | `EXPO_PUBLIC_API_URL` |
-|---|---|
-| Web browser on the same computer | `http://localhost:3720` |
-| Android emulator | `http://10.0.2.2:3720` (also the default when unset) |
-| Phone with Expo Go on the same Wi-Fi | `http://<computer LAN IP>:3720` |
-
-For a phone, the computer's firewall must allow port 3720.
-
-### 4. Start the app
-
-```bash
-cd apps/mobile
-npx expo start --clear
-```
-
-Restart with `--clear` after changing `.env`, because Expo bakes
-`EXPO_PUBLIC_*` values into the bundle.
+For a phone, set `EXPO_PUBLIC_API_V2_URL=http://<computer LAN IP>:8000` in
+`apps/mobile/.env`, let port 8000 through the computer's firewall, and restart
+Expo with `--clear` (Expo bakes `EXPO_PUBLIC_*` values into the bundle).
 
 ### What to check
 
-- Upload: pick an image, analyze, see the results screen.
-- Camera: open the camera, take a photo, use it, analyze.
-- Errors: stop the backend and analyze; an error message appears and no result
-  is shown.
-- Chat: send a message, use the feedback buttons.
-- Account: switch light, dark, and system themes.
-
-**Known limitation:** V1 has no image quality check, so any image, even a blank
-one, gets a confident prediction. Do not treat results from test images as
-meaningful. The V2 analysis endpoint adds a quality gate.
+- Upload: pick a photo, Continue to questions, answer them, Analyze photo; the
+  result screen opens and the analysis appears in History.
+- Required answers: leave a warning-sign question unanswered; the missing
+  questions are listed and Analyze photo stays disabled.
+- Camera: take a photo, use it, and analyze it the same way.
+- Signed out: Analyze shows "Sign in to analyze a photo".
+- Model unavailable: start without `--model` (or `LOAD_MODEL=false`); Analyze
+  photo says the photo was not analyzed, and no result is shown.
+- Bad photo: a tiny or unreadable image is refused with a message, never a
+  result.
+- Errors: stop the API and analyze; a connection message appears.
+- Chat: from a completed result, open Chat with SkinAI.

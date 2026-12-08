@@ -312,7 +312,7 @@ flowchart TB
     end
 
     subgraph api["src/api"]
-        c1["skin-analysis.ts (built)<br/>base URL from EXPO_PUBLIC_API_URL"]
+        c1["v2-client.ts + analyses.ts (built)<br/>base URL from EXPO_PUBLIC_API_V2_URL"]
     end
 
     upload --> fa
@@ -322,7 +322,7 @@ flowchart TB
     home --> fh
     account --> fac
     fa --> c1
-    c1 -- "today: POST /analyze_skin" --> v1["V1 Flask"]
+    c1 -- "POST /api/v2/analyses" --> v2["V2 FastAPI"]
     c1 -. "Milestone 3: POST /api/v2/analyses" .-> backend["FastAPI"]
 ```
 
@@ -379,7 +379,7 @@ flowchart LR
     m1["M1 Repository foundation<br/>layout (built) docs (built)<br/>FastAPI /api/v2/health (built)<br/>Expo SDK 58 app (built)<br/>tests and CI (built)"]
     m2["M2 Intelligence migration"]
     m3["M3 Analysis API"]
-    m4["M4 Mobile vertical slice<br/>screens built, calling V1<br/>intake form not started"]
+    m4["M4 Mobile vertical slice<br/>photo, intake and result on the V2 API<br/>physical-phone test left"]
     m5["M5 Persistence"]
     m6["M6 Identity and authorization"]
     m7["M7 AI explanation"]
