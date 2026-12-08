@@ -10,17 +10,14 @@ const ICON_SIZE = 14;
 type Props = {
   label: string;
   onPress: () => void;
-  disabled: boolean;
   icon?: IconName;
 };
 
 /** Compact text button for picking an image source ("Photo library", "Take a photo"). */
-export function ImageSourceOption({ label, onPress, disabled, icon }: Props) {
+export function ImageSourceOption({ label, onPress, icon }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
       hitSlop={Spacing.two}
       onPress={onPress}
       style={({ pressed }) => [styles.option, pressed && styles.pressed]}
