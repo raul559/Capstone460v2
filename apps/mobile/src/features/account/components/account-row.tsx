@@ -1,47 +1,83 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useTheme } from '@/hooks/use-theme';
+import { ThemedText } from '@/components/themed-text';
+import { Icon } from '@/components/ui/icon';
+import type { IconName } from '@/constants/icons';
+import { FontSize, LineHeight, Opacity, Spacing } from '@/constants/theme';
+import { ComingSoonBadge } from '@/features/account/components/coming-soon-badge';
+
+const LEADING_ICON_SIZE = 20;
+const CHEVRON_SIZE = 18;
+const ROW_MIN_HEIGHT = 56;
 
 type AccountRowProps = {
   title: string;
-  subtitle: string;
-  onPress: () => void;
+  subtitle?: string;
+  icon?: IconName;
+  /** Leave undefined for options without a backing service: the row is disabled and marked Coming soon. */
+  onPress?: () => void;
 };
 
-export function AccountRow({ title, subtitle, onPress }: AccountRowProps) {
-  const colors = useTheme();
+/** One line of an account list: leading icon, title and subtitle, and a chevron or Coming soon badge. */
+export function AccountRow({ title, subtitle, icon, onPress }: AccountRowProps) {
+  const isAvailable = onPress !== undefined;
 
   return (
     <Pressable
-      style={[styles.row, { borderBottomColor: colors.border }]}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !isAvailable }}
+      accessibilityHint={isAvailable ? undefined : 'Not available yet'}
+      disabled={!isAvailable}
       onPress={onPress}
+      style={({ pressed }) => [
+        styles.row,
+        !isAvailable && styles.unavailable,
+        pressed && styles.pressed,
+      ]}
     >
-      <View style={styles.rowText}>
-        <Text style={[styles.rowTitle, { color: colors.text }]}>{title}</Text>
-        <Text style={[styles.rowSubtitle, { color: colors.textSecondary }]}>
-          {subtitle}
-        </Text>
+      {icon && <Icon name={icon} size={LEADING_ICON_SIZE} />}
+
+      <View style={styles.text}>
+        <ThemedText style={styles.title}>{title}</ThemedText>
+        {subtitle && (
+          <ThemedText themeColor="textSecondary" style={styles.subtitle}>
+            {subtitle}
+          </ThemedText>
+        )}
       </View>
-      <Text style={[styles.chevron, { color: colors.textSecondary }]}>›</Text>
+
+      {isAvailable ? <Icon name="chevronRight" size={CHEVRON_SIZE} /> : <ComingSoonBadge />}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   row: {
-    minHeight: 75,
+    minHeight: ROW_MIN_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 13,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    gap: Spacing.three,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two + Spacing.one,
   },
-  rowText: { flex: 1, paddingRight: 12 },
-  rowTitle: {
-    fontSize: 15,
-    fontWeight: '600',
-    marginBottom: 5,
+  unavailable: {
+    opacity: Opacity.unavailable,
   },
-  rowSubtitle: { fontSize: 12 },
-  chevron: { fontSize: 27, fontWeight: '300' },
+  pressed: {
+    opacity: Opacity.pressed,
+  },
+  text: {
+    flex: 1,
+    gap: Spacing.half,
+  },
+  title: {
+    fontSize: FontSize.button,
+    lineHeight: LineHeight.body,
+    fontWeight: '500',
+  },
+  subtitle: {
+    fontSize: FontSize.small,
+    lineHeight: LineHeight.small,
+    fontWeight: 'normal',
+  },
 });

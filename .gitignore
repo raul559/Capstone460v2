@@ -73,3 +73,8 @@ resnet50_skin_disease_finetuned.keras
 legacy/v1-flask/src/models/resnet50_skin_disease_finetuned_v4.keras
 # Local copies of pinned models (models/manifest.json, models/README.md)
 models/artifacts/
+
+# ----------------------
+# Editor settings (personal; keep out of the shared repo)
+# ----------------------
+.vscode/
