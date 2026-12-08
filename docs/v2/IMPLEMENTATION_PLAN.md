@@ -286,7 +286,8 @@ Polish:
 
 ## Milestone 9 — Hosting
 
-**Status: in progress.** Image and deploy steps written; not deployed yet.
+**Status: in progress.** Deployed 2026-12-08 as `skinai-api` in `us-east5`
+(Supabase is in AWS `us-east-2`); waiting on the phone smoke test.
 Proposed in
 [ADR 0006](../architecture/decisions/0006-hosting-cloud-run-supabase-gemini.md);
 confirm the ADR with the team first. Numbered 9 so earlier references stay
@@ -301,10 +302,11 @@ they are. No change to API behavior.
   (about $10 a month) and, if available, education credits
 - [x] `services/api/Dockerfile`: installs `intelligence/` with `[inference]`,
   copies in the model, and fails the build if its SHA-256 does not match
-  `models/manifest.json` (written; first build on Cloud Build still to run)
-- [ ] Cloud Run service in the region nearest the Supabase project: 1 vCPU,
+  `models/manifest.json` (first built on Cloud Build 2026-12-08)
+- [x] Cloud Run service in the region nearest the Supabase project: 1 vCPU,
   2 GiB, minimum 0 instances (1 on demo days), maximum 2 to 3, 60 s timeout
-- [ ] Secrets in Secret Manager (`DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`);
+- [x] Secrets in Secret Manager (`DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
+  `GEMINI_API_KEY`), readable only by the `skinai-api` service account;
   `MIGRATION_DATABASE_URL` never given to the service
 - [x] Deploy steps and settings documented in `docs/v2/DEVELOPMENT.md`
 - [ ] Hosted smoke test: health check, the model loads (`resnet50-v4`), and one

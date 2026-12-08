@@ -159,7 +159,8 @@ nearest your Supabase project (for example Supabase `us-east-1` → `us-east4`).
 3. Turn on the services and create the image repository:
 
    ```bash
-   gcloud services enable run.googleapis.com cloudbuild.googleapis.com      artifactregistry.googleapis.com secretmanager.googleapis.com
+   gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
+     artifactregistry.googleapis.com secretmanager.googleapis.com
    gcloud artifacts repositories create skinai --repository-format=docker --location=REGION
    ```
 
@@ -173,7 +174,9 @@ nearest your Supabase project (for example Supabase `us-east-1` → `us-east4`).
    ```bash
    gcloud iam service-accounts create skinai-api
    for s in database-url supabase-service-role-key gemini-api-key; do
-     gcloud secrets add-iam-policy-binding $s        --member=serviceAccount:skinai-api@PROJECT_ID.iam.gserviceaccount.com        --role=roles/secretmanager.secretAccessor
+     gcloud secrets add-iam-policy-binding $s \
+       --member=serviceAccount:skinai-api@PROJECT_ID.iam.gserviceaccount.com \
+       --role=roles/secretmanager.secretAccessor
    done
    ```
 
@@ -184,8 +187,15 @@ Run database migrations first, from your computer (`alembic upgrade head` in
 
 ```bash
 IMAGE=REGION-docker.pkg.dev/PROJECT_ID/skinai/api:$(git rev-parse --short HEAD)
-gcloud builds submit --config services/api/cloudbuild.yaml --substitutions=_IMAGE=$IMAGE .
-gcloud run deploy skinai-api --image $IMAGE --region REGION   --service-account skinai-api@PROJECT_ID.iam.gserviceaccount.com   --allow-unauthenticated --cpu 1 --memory 2Gi --cpu-boost   --min-instances 0 --max-instances 3 --timeout 60   --set-env-vars SUPABASE_URL=https://<project-ref>.supabase.co,SUPABASE_STORAGE_BUCKET=lesion-images,LOAD_MODEL=true   --set-secrets DATABASE_URL=database-url:latest,SUPABASE_SERVICE_ROLE_KEY=supabase-service-role-key:latest,GEMINI_API_KEY=gemini-api-key:latest
+gcloud builds submit --config services/api/cloudbuild.yaml \
+  --ignore-file=services/api/cloudbuild.gcloudignore --region=REGION \
+  --substitutions=_IMAGE=$IMAGE .
+gcloud run deploy skinai-api --image $IMAGE --region REGION \
+  --service-account skinai-api@PROJECT_ID.iam.gserviceaccount.com \
+  --allow-unauthenticated --cpu 1 --memory 2Gi --cpu-boost \
+  --min-instances 0 --max-instances 3 --timeout 60 \
+  --set-env-vars SUPABASE_URL=https://<project-ref>.supabase.co,SUPABASE_STORAGE_BUCKET=lesion-images,SIGNED_URL_TTL_SECONDS=600,LOAD_MODEL=true,GEMINI_MODEL=gemini-3.5-flash \
+  --set-secrets DATABASE_URL=database-url:latest,SUPABASE_SERVICE_ROLE_KEY=supabase-service-role-key:latest,GEMINI_API_KEY=gemini-api-key:latest
 ```
 
 `--allow-unauthenticated` is correct: the API checks Supabase sign-in tokens
@@ -193,8 +203,13 @@ itself (ADR 0004), and Cloud Run's own sign-in would block the app.
 
 ### After deploying
 
-- `curl https://<service-url>/api/v2/health` answers `{"status":"ok"}` (the
-  first call after idle waits about 10 to 15 s while the model loads).
+- `curl https://<service-url>/api/v2/health` answers `{"status":"ok"}`. The
+  first call after idle waits for a cold start: about 25 s measured on
+  2026-12-08 (TensorFlow import plus model load).
+- The build uploads only what `services/api/cloudbuild.gcloudignore` allows
+  (about 90 files): never `.env` files, the mobile app, or legacy code.
+- On Windows, keep parentheses out of `gcloud` arguments such as
+  `--description`: `gcloud.cmd` hands them to the command shell, which fails.
 - Point the app at it: `EXPO_PUBLIC_API_V2_URL=https://<service-url>` in
   `apps/mobile/.env`, then restart Expo.
 - Logs: `gcloud run services logs read skinai-api --region REGION`.
