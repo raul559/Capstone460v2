@@ -47,9 +47,9 @@ Active V2 development belongs in:
 
 The following directories contain SkinAI V1 and are retained for migration, behavioral reference, and regression analysis:
 
-- `apps/web-v1/`
 - `legacy/v1-node/`
 - `legacy/v1-flask/`
+- `legacy/v1-web/`
 - `docs/v1/`
 
 Treat V1 directories as read-only unless a task explicitly requires a V1 correction.
@@ -231,8 +231,7 @@ skinai/
 ├── CLAUDE.md
 ├── README.md
 ├── apps/
-│   ├── mobile/
-│   └── web-v1/
+│   └── mobile/
 ├── services/
 │   └── api/
 ├── intelligence/
@@ -240,7 +239,8 @@ skinai/
 │   └── expert/
 ├── legacy/
 │   ├── v1-node/
-│   └── v1-flask/
+│   ├── v1-flask/
+│   └── v1-web/
 ├── tests/
 │   ├── contract/
 │   └── regression/

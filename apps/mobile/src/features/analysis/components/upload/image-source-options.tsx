@@ -1,8 +1,13 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
+import { IconTile } from '@/components/ui/icon-tile';
+import { FontSize, LineHeight, Spacing, type ThemePalette } from '@/constants/theme';
+import { ImageSourceOption } from '@/features/analysis/components/upload/image-source-option';
 import { useTheme } from '@/hooks/use-theme';
+
+const UPLOAD_TILE_SIZE = 52;
+const DIVIDER_HEIGHT = 14;
 
 type Props = {
   isAnalyzing: boolean;
@@ -10,51 +15,36 @@ type Props = {
   onOpenCamera: () => void;
 };
 
-export function ImageSourceOptions({
-  isAnalyzing,
-  onChooseImage,
-  onOpenCamera,
-}: Props) {
+export function ImageSourceOptions({ isAnalyzing, onChooseImage, onOpenCamera }: Props) {
   const styles = createStyles(useTheme());
 
   return (
     <>
-      <View style={styles.uploadIcon}>
-        <ThemedText style={styles.uploadIconText}>
-          ▧
-        </ThemedText>
+      <View style={styles.uploadTile}>
+        <IconTile icon="imagePlus" size={UPLOAD_TILE_SIZE} />
       </View>
 
-      <ThemedText style={styles.cardTitle}>
-        Choose an image
-      </ThemedText>
+      <ThemedText style={styles.title}>Choose an image</ThemedText>
 
-      <ThemedText style={styles.cardDescription}>
+      <ThemedText themeColor="textSecondary" style={styles.caption}>
         JPG or PNG · Up to 10 MB
       </ThemedText>
 
-      <View style={styles.selectionButtons}>
-        <Pressable
-          accessibilityRole="button"
+      <View style={styles.sourceRow}>
+        <ImageSourceOption
+          label="Photo library"
+          disabled={isAnalyzing}
           onPress={onChooseImage}
-          disabled={isAnalyzing}
-          style={styles.selectionOption}
-        >
-          <ThemedText style={styles.optionText}>
-            ▣ Photo library
-          </ThemedText>
-        </Pressable>
+        />
 
-        <Pressable
-          accessibilityRole="button"
-          onPress={onOpenCamera}
+        <View style={styles.divider} />
+
+        <ImageSourceOption
+          label="Take a photo"
+          icon="camera"
           disabled={isAnalyzing}
-          style={styles.selectionOption}
-        >
-          <ThemedText style={styles.optionText}>
-            ◉ Take a photo
-          </ThemedText>
-        </Pressable>
+          onPress={onOpenCamera}
+        />
       </View>
     </>
   );
@@ -62,45 +52,31 @@ export function ImageSourceOptions({
 
 function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
-    uploadIcon: {
-      width: 52,
-      height: 52,
-      borderRadius: 16,
-      backgroundColor: colors.backgroundSelected,
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginBottom: 12,
+    uploadTile: {
+      marginBottom: Spacing.two,
     },
-    uploadIconText: {
-      fontSize: 29,
-      color: colors.accent,
-    },
-    cardTitle: {
-      color: colors.text,
-      fontSize: 18,
+    title: {
+      fontSize: FontSize.heading,
+      lineHeight: FontSize.heading * 1.2,
       fontWeight: 'bold',
-      marginBottom: 10,
     },
-    cardDescription: {
-      color: colors.textSecondary,
-      fontSize: 12,
-      marginBottom: 14,
+    caption: {
+      fontSize: FontSize.small,
+      lineHeight: LineHeight.small,
+      fontWeight: 'normal',
       textAlign: 'center',
     },
-    selectionButtons: {
+    sourceRow: {
       flexDirection: 'row',
+      alignItems: 'center',
       justifyContent: 'center',
       flexWrap: 'wrap',
-      gap: 20,
+      gap: Spacing.three,
     },
-    selectionOption: {
-      paddingVertical: 8,
-      paddingHorizontal: 4,
-    },
-    optionText: {
-      color: colors.textSecondary,
-      fontSize: 12,
-      fontWeight: 'bold',
+    divider: {
+      width: StyleSheet.hairlineWidth,
+      height: DIVIDER_HEIGHT,
+      backgroundColor: colors.textSecondary,
     },
   });
 }

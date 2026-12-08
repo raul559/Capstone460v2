@@ -1,49 +1,30 @@
-
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
-import { Colors } from '@/constants/theme';
+import { APP_TABS } from '@/constants/app-tabs';
+import { Icons } from '@/constants/icons';
+import { FontSize } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
+  const colors = useTheme();
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}
+      backgroundColor={colors.tabBar}
+      // Android draws this as the Material pill behind the selected icon; iOS has no indicator.
+      indicatorColor={colors.tabIndicator}
+      iconColor={{ default: colors.tabIcon, selected: colors.tabIconActive }}
+      labelStyle={{
+        default: { color: colors.tabIcon, fontSize: FontSize.caption },
+        selected: { color: colors.tabIconActive, fontWeight: 'bold' },
+      }}
     >
-      {/* Home tab */}
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          sf="house"
-          md="home"
-          src={require('@/assets/images/tabIcons/home.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-
-      {/* Chat tab */}
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Chat</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          sf="bubble.left.and.bubble.right"
-          md="forum"
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-
-      {/* Account tab */}
-      <NativeTabs.Trigger name="account">
-        <NativeTabs.Trigger.Label>Account</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          sf="person.crop.circle"
-          md="account_circle"
-        />
-      </NativeTabs.Trigger>
+      {APP_TABS.map((tab) => (
+        <NativeTabs.Trigger key={tab.name} name={tab.name}>
+          <NativeTabs.Trigger.Label>{tab.label}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf={Icons[tab.icon].sf} md={Icons[tab.icon].material} />
+        </NativeTabs.Trigger>
+      ))}
     </NativeTabs>
   );
 }

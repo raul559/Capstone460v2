@@ -1,11 +1,8 @@
-import { StyleSheet, View } from 'react-native';
-
 import { AnalyzedImageCard } from '@/features/analysis/components/results/analyzed-image-card';
 import { ClinicalNoticeCard } from '@/features/analysis/components/results/clinical-notice-card';
 import { OtherPredictionsCard } from '@/features/analysis/components/results/other-predictions-card';
 import { PrimaryFindingCard } from '@/features/analysis/components/results/primary-finding-card';
 import { ResultActions } from '@/features/analysis/components/results/result-actions';
-import { ResultHeader } from '@/features/analysis/components/results/result-header';
 import type { SkinAnalysisResult } from '@/types/skin-analysis';
 
 type Props = {
@@ -13,12 +10,12 @@ type Props = {
   imageUri: string;
 };
 
+/** The result sections, in order. The screen provides the frame and spacing. */
 export function SkinAnalysisResults({ result, imageUri }: Props) {
   const [primary, ...otherPredictions] = result.top_predictions;
 
   return (
-    <View style={styles.container}>
-      <ResultHeader />
+    <>
       <AnalyzedImageCard imageUri={imageUri} />
 
       {primary && (
@@ -32,12 +29,6 @@ export function SkinAnalysisResults({ result, imageUri }: Props) {
       )}
 
       <ResultActions imageUri={imageUri} />
-    </View>
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    marginTop: 24,
-  },
-});
