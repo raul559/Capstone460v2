@@ -114,6 +114,27 @@ describe('createAnalysis', () => {
     expect(form.has('image')).toBe(true);
   });
 
+  it('on web, attaches the photo as a real file instead of an object', async () => {
+    const { Platform } = jest.requireActual<typeof import('react-native')>('react-native');
+    const original = Platform.OS;
+    Platform.OS = 'web';
+    const photoBlob = new Blob(['jpeg-bytes'], { type: 'image/jpeg' });
+    fetchMock
+      .mockResolvedValueOnce({ blob: async () => photoBlob })
+      .mockResolvedValueOnce({ ok: true, status: 201, json: async () => completed });
+
+    try {
+      await createAnalysis('token', photo, intake, 'key-1');
+    } finally {
+      Platform.OS = original;
+    }
+
+    expect(fetchMock.mock.calls[0][0]).toBe(photo.uri);
+    const image = (lastRequest().init.body as FormData).get('image');
+    expect(image).toBeInstanceOf(Blob);
+    expect((image as File).name).toBe('skin-image.jpg');
+  });
+
   it.each([
     [422, 'invalid_image', 'invalid_image'],
     [422, 'validation_error', 'validation_error'],

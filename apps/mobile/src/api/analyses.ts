@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { z } from 'zod';
 
 import { ANALYSIS_REQUEST_TIMEOUT_MS } from '@/api/config';
@@ -110,15 +111,14 @@ export function deleteAnalysis(accessToken: string, id: string): Promise<undefin
  * failed). Reuse the same idempotencyKey when retrying one submission so the
  * server returns the existing analysis instead of creating a second one.
  */
-export function createAnalysis(
+export async function createAnalysis(
   accessToken: string,
   photo: AnalysisPhoto,
   intake: AnalysisIntake,
   idempotencyKey: string,
 ): Promise<AnalysisDetail> {
   const form = new FormData();
-  // React Native reads { uri, name, type } as a file part; the DOM type does not know this shape.
-  form.append('image', photo as unknown as Blob);
+  await appendPhoto(form, photo);
   for (const [field, value] of Object.entries(intake)) {
     if (value !== undefined) form.append(field, value);
   }
@@ -130,4 +130,20 @@ export function createAnalysis(
     schema: detailSchema,
     timeoutMs: ANALYSIS_REQUEST_TIMEOUT_MS,
   });
+}
+
+/**
+ * iOS and Android read { uri, name, type } as a file part. A browser's FormData
+ * would send that object as the text "[object Object]" (the server then answers
+ * 422 for a missing image), so on web the photo's blob: or data: URI is read
+ * into a real Blob first. The URI is always local, never a remote address.
+ */
+async function appendPhoto(form: FormData, photo: AnalysisPhoto): Promise<void> {
+  if (Platform.OS !== 'web') {
+    // The DOM FormData type does not know React Native's file-part shape.
+    form.append('image', photo as unknown as Blob);
+    return;
+  }
+  const blob = await (await fetch(photo.uri)).blob();
+  form.append('image', new Blob([blob], { type: blob.type || photo.type }), photo.name);
 }
