@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     # Secret, server-only (ADR 0003). None: the assistant answers 503.
     gemini_api_key: SecretStr | None = None
     # Change in .env when Google retires or replaces the model.
-    gemini_model: str = "gemini-3.8-flash"
+    gemini_model: str = "gemini-3.5-flash"
     assistant_timeout_seconds: float = 20.0
 
     @property
