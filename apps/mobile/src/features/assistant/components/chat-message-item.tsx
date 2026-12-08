@@ -1,10 +1,16 @@
 import { Image, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
+import { IconTile } from '@/components/ui/icon-tile';
+import { FontSize, LineHeight, Radius, Shadows, Spacing, type ThemePalette } from '@/constants/theme';
 import { ChatFeedbackButtons } from '@/features/assistant/components/chat-feedback-buttons';
 import type { ChatMessage, Feedback } from '@/features/assistant/utils/chat-messages';
 import { useTheme } from '@/hooks/use-theme';
+
+const AVATAR_SIZE = 28;
+const ATTACHED_IMAGE_WIDTH = 210;
+const ATTACHED_IMAGE_HEIGHT = 165;
+const BUBBLE_TAIL_RADIUS = 4;
 
 type ChatMessageItemProps = {
   message: ChatMessage;
@@ -12,25 +18,16 @@ type ChatMessageItemProps = {
 };
 
 export function ChatMessageItem({ message, onFeedback }: ChatMessageItemProps) {
-  const styles = createChatMessageItemStyles(useTheme());
+  const colors = useTheme();
+  const styles = createStyles(colors);
   const isUser = message.sender === 'user';
-  const isAssistant = message.sender === 'assistant';
 
   return (
-    <View style={[styles.messageRow, isUser && styles.userMessageRow]}>
-      {isAssistant && (
-        <View style={styles.smallLogo}>
-          <ThemedText style={styles.smallLogoText}>S</ThemedText>
-        </View>
-      )}
+    <View style={[styles.row, isUser && styles.userRow]}>
+      {!isUser && <IconTile icon="scan" size={AVATAR_SIZE} />}
 
-      <View style={[styles.messageGroup, isUser && styles.userMessageGroup]}>
-        <View
-          style={[
-            styles.messageBubble,
-            isUser ? styles.userBubble : styles.assistantBubble,
-          ]}
-        >
+      <View style={[styles.group, isUser && styles.userGroup]}>
+        <View style={[styles.bubble, isUser ? styles.userBubble : styles.assistantBubble]}>
           {message.imageUri && (
             <Image
               source={{ uri: message.imageUri }}
@@ -40,14 +37,10 @@ export function ChatMessageItem({ message, onFeedback }: ChatMessageItemProps) {
             />
           )}
 
-          <ThemedText
-            style={[styles.messageText, isUser && styles.userMessageText]}
-          >
-            {message.text}
-          </ThemedText>
+          <ThemedText style={[styles.text, isUser && styles.userText]}>{message.text}</ThemedText>
         </View>
 
-        {isAssistant && (
+        {!isUser && (
           <ChatFeedbackButtons
             selected={message.feedback}
             onSelect={(feedback) => onFeedback(message.id, feedback)}
@@ -58,62 +51,50 @@ export function ChatMessageItem({ message, onFeedback }: ChatMessageItemProps) {
   );
 }
 
-function createChatMessageItemStyles(colors: ThemePalette) {
+function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
-    messageRow: {
+    row: {
       flexDirection: 'row',
-      alignItems: 'flex-end',
-      gap: 8,
+      alignItems: 'flex-start',
+      gap: Spacing.two,
     },
-    userMessageRow: {
+    userRow: {
       justifyContent: 'flex-end',
     },
-    smallLogo: {
-      width: 27,
-      height: 27,
-      borderRadius: 14,
-      backgroundColor: colors.accent,
-      alignItems: 'center',
-      justifyContent: 'center',
+    group: {
+      maxWidth: '84%',
+      gap: Spacing.two,
     },
-    smallLogoText: {
-      color: colors.white,
-      fontSize: 14,
-      fontWeight: '700',
-    },
-    messageGroup: {
-      maxWidth: '86%',
-      gap: 7,
-    },
-    userMessageGroup: {
+    userGroup: {
       alignItems: 'flex-end',
     },
-    messageBubble: {
-      padding: 13,
-      borderRadius: 15,
-      gap: 9,
+    bubble: {
+      padding: Spacing.three - Spacing.one,
+      borderRadius: Radius.card,
+      gap: Spacing.two,
+      boxShadow: Shadows.card,
     },
     assistantBubble: {
       backgroundColor: colors.backgroundElement,
-      borderBottomLeftRadius: 4,
+      borderTopLeftRadius: BUBBLE_TAIL_RADIUS,
     },
     userBubble: {
       backgroundColor: colors.accent,
-      borderBottomRightRadius: 4,
+      borderTopRightRadius: BUBBLE_TAIL_RADIUS,
     },
     attachedImage: {
-      width: 210,
-      height: 165,
-      borderRadius: 10,
+      width: ATTACHED_IMAGE_WIDTH,
+      height: ATTACHED_IMAGE_HEIGHT,
+      borderRadius: Radius.control,
       backgroundColor: colors.backgroundSelected,
     },
-    messageText: {
-      color: colors.text,
-      fontSize: 13,
-      lineHeight: 20,
+    text: {
+      fontSize: FontSize.body,
+      lineHeight: LineHeight.body,
+      fontWeight: 'normal',
     },
-    userMessageText: {
-      color: colors.white,
+    userText: {
+      color: colors.onAccent,
     },
   });
 }

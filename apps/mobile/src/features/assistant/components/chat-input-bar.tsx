@@ -1,8 +1,13 @@
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
+import { Icon } from '@/components/ui/icon';
+import { FontSize, Layout, Opacity, Radius, Shadows, Spacing, type ThemePalette } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+
+const MAX_MESSAGE_LENGTH = 1000;
+const MAX_INPUT_HEIGHT = 90;
+const SEND_ICON_SIZE = 18;
 
 type ChatInputBarProps = {
   value: string;
@@ -12,97 +17,92 @@ type ChatInputBarProps = {
 
 export function ChatInputBar({ value, onChangeText, onSend }: ChatInputBarProps) {
   const colors = useTheme();
-  const styles = createChatInputBarStyles(colors);
+  const styles = createStyles(colors);
   const isEmpty = !value.trim();
 
   return (
-    <View style={styles.inputSection}>
-      <View style={styles.inputContainer}>
+    <View style={styles.section}>
+      <View style={styles.field}>
         <TextInput
           value={value}
           onChangeText={onChangeText}
           placeholder="Ask SkinAI a question..."
           placeholderTextColor={colors.textSecondary}
-          style={styles.textInput}
+          accessibilityLabel="Message to SkinAI"
+          style={styles.input}
           multiline
-          maxLength={1000}
+          maxLength={MAX_MESSAGE_LENGTH}
         />
 
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Send message"
+          accessibilityState={{ disabled: isEmpty }}
           disabled={isEmpty}
           onPress={() => onSend(value)}
           style={({ pressed }) => [
             styles.sendButton,
-            isEmpty && styles.sendButtonDisabled,
-            pressed && styles.buttonPressed,
+            isEmpty && styles.disabled,
+            pressed && styles.pressed,
           ]}
         >
-          <ThemedText style={styles.sendButtonText}>↑</ThemedText>
+          <Icon name="arrowUp" size={SEND_ICON_SIZE} color={colors.onAccent} />
         </Pressable>
       </View>
 
-      <ThemedText style={styles.disclaimer}>
-        AI can make mistakes. Never rely on it for medical decisions.
+      <ThemedText themeColor="textSecondary" style={styles.disclaimer}>
+        The assistant explains general information only. It does not assess risk or diagnose.
       </ThemedText>
     </View>
   );
 }
 
-function createChatInputBarStyles(colors: ThemePalette) {
+function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
-    inputSection: {
-      paddingHorizontal: 13,
-      paddingTop: 11,
-      paddingBottom: 9,
-      backgroundColor: colors.backgroundElement,
-      borderTopWidth: 1,
-      borderTopColor: colors.border,
+    section: {
+      paddingHorizontal: Layout.screenPadding,
+      paddingTop: Spacing.two,
+      paddingBottom: Spacing.three,
+      gap: Spacing.two,
+      backgroundColor: colors.background,
     },
-    inputContainer: {
+    field: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.background,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: 14,
-      paddingHorizontal: 12,
-      paddingVertical: 5,
-      gap: 8,
+      gap: Spacing.two,
+      backgroundColor: colors.backgroundElement,
+      borderRadius: Radius.panel,
+      paddingLeft: Layout.cardPadding,
+      paddingRight: Spacing.one + Spacing.half,
+      paddingVertical: Spacing.one + Spacing.half,
+      boxShadow: Shadows.card,
     },
-    textInput: {
+    input: {
       flex: 1,
       color: colors.text,
-      fontSize: 13,
-      maxHeight: 90,
-      minHeight: 40,
-      paddingVertical: 8,
+      fontSize: FontSize.body,
+      maxHeight: MAX_INPUT_HEIGHT,
+      paddingVertical: Spacing.two,
     },
     sendButton: {
-      width: 36,
-      height: 36,
-      borderRadius: 18,
+      width: Layout.iconButton,
+      height: Layout.iconButton,
+      borderRadius: Radius.control,
       backgroundColor: colors.accent,
       alignItems: 'center',
       justifyContent: 'center',
     },
-    sendButtonDisabled: {
-      opacity: 0.4,
+    disabled: {
+      opacity: Opacity.disabled,
     },
-    sendButtonText: {
-      color: colors.white,
-      fontSize: 23,
-      fontWeight: '700',
-    },
-    buttonPressed: {
-      opacity: 0.7,
+    pressed: {
+      opacity: Opacity.pressed,
     },
     disclaimer: {
-      color: colors.textSecondary,
-      fontSize: 9,
+      fontSize: FontSize.caption,
+      lineHeight: FontSize.caption * 1.2,
+      fontWeight: 'normal',
       textAlign: 'center',
-      marginTop: 8,
     },
   });
 }

@@ -32,6 +32,8 @@ export function ScreenScrollView({
         style={styles.scroll}
         contentContainerStyle={[styles.content, { gap }, contentContainerStyle]}
         showsVerticalScrollIndicator={false}
+        // Lets a tap on a button register while the keyboard is open, instead of only dismissing it.
+        keyboardShouldPersistTaps="handled"
       >
         {children}
       </ScrollView>
