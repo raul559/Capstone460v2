@@ -1,7 +1,16 @@
 # services/api
 
-FastAPI backend for SkinAI V2. Today it serves `GET /api/v2/health`; the
-analysis endpoint (Milestone 3) and persistence (Milestone 5) come next.
+FastAPI backend for SkinAI V2. Today it serves:
+
+| Endpoint | Auth | Purpose |
+|---|---|---|
+| `GET /api/v2/health` | None | Liveness check |
+| `GET /api/v2/me` | Bearer token | The signed-in user's account, created on first call |
+| `PUT /api/v2/me/profile` | Bearer token | Replace the user's optional first and last name |
+
+Tokens are Supabase Auth access tokens, verified against the project's public
+keys (ADR 0004). Errors use one shape: `{"error": {"code": ..., "message": ...}}`.
+The analysis endpoint (Milestone 3) comes next.
 
 ## Layout
 

@@ -117,8 +117,9 @@ skinai/
 │       │   │       ├── analyses.py
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
-│       │   │       └── users.py
+│       │   │       └── me.py              # signed-in user's account (GET /me, PUT /me/profile)
 │       │   ├── schemas/
+│       │   │   ├── me.py
 │       │   │   ├── analysis.py
 │       │   │   ├── intake.py
 │       │   │   ├── prediction.py
@@ -126,6 +127,7 @@ skinai/
 │       │   │   ├── conversation.py
 │       │   │   └── common.py
 │       │   ├── services/
+│       │   │   ├── user_service.py
 │       │   │   ├── analysis_service.py
 │       │   │   ├── report_service.py
 │       │   │   ├── assistant_service.py
@@ -141,6 +143,7 @@ skinai/
 │       │   │   ├── session.py
 │       │   │   └── models/
 │       │   │       ├── user.py
+│       │   │       ├── user_profile.py
 │       │   │       ├── analysis.py
 │       │   │       ├── intake.py
 │       │   │       ├── prediction.py
