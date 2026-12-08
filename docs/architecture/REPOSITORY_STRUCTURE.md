@@ -117,7 +117,7 @@ skinai/
 │       │   │   ├── dependencies.py
 │       │   │   └── routes/
 │       │   │       ├── health.py
-│       │   │       ├── analyses.py
+│       │   │       ├── analyses.py        # saved analyses, owner-scoped (list, detail, image link, delete)
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
 │       │   │       ├── privacy.py         # public data notice (GET /privacy)
@@ -180,6 +180,7 @@ skinai/
 │       └── pyproject.toml
 │
 ├── intelligence/
+│   ├── pyproject.toml          # package skinai-intelligence; [inference] extra adds TensorFlow
 │   ├── ml/
 │   │   ├── __init__.py
 │   │   ├── predictor.py
@@ -201,6 +202,7 @@ skinai/
 ├── models/
 │   ├── README.md
 │   ├── manifest.json
+│   ├── artifacts/              # Git-ignored local copy of the pinned model file
 │   └── datasets/
 │       └── skinai-master/      # dataset summaries and checksums, no row-level data
 │
@@ -634,8 +636,10 @@ Create deeper directories when the corresponding functionality is implemented.
 
 Exception: the persistence and storage packages in `services/api/app/`
 (`core/`, `db/`, `db/models/`, `repositories/`, `services/`, `integrations/`,
-`integrations/storage/`) exist early as docstring-only placeholders, so their
-boundaries are fixed before Milestone 5. See
+`integrations/storage/`) were created early so their boundaries were fixed
+before Milestone 5. `integrations/storage/` now holds the `ImageStorage`
+interface and its Supabase adapter; `migrations/` and `alembic.ini` hold the
+Alembic baseline. See
 [ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 ---

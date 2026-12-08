@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skinai-intelligence"
+version = "0.1.0"
+description = "SkinAI V2 image preprocessing, model inference, and certainty-factor expert system"
+requires-python = ">=3.12,<3.14"  # TensorFlow 2.20 supports up to Python 3.13
+dependencies = [
+    # Pinned to V1's versions: a different Pillow can resize differently and
+    # break the pixel-exact match with tests/regression/ml (preproc-v1).
+    "numpy==2.3.4",
+    "pillow==12.0.0",
+]
+
+[project.optional-dependencies]
+# Running the model (models/manifest.json). Kept optional so CI and the API's
+# unit tests need not download TensorFlow.
+inference = [
+    "tensorflow==2.20.0",
+    "keras==3.13.2",
+]
+
+# This file sits inside the package it builds, so the package root is ".".
+[tool.setuptools]
+package-dir = { "intelligence" = "." }
+packages = ["intelligence", "intelligence.ml", "intelligence.expert"]
