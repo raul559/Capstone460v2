@@ -1,11 +1,24 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import analyses, health, me, privacy
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
+from app.services.model_loading import load_predictor_at_startup
 
-app = FastAPI(title="SkinAI API")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    # Loaded once and shared by every request; get_predictor reads it and
+    # answers 503 model_unavailable while it is None.
+    app.state.predictor = load_predictor_at_startup(get_settings())
+    yield
+
+
+app = FastAPI(title="SkinAI API", lifespan=lifespan)
 
 # Only the Expo web preview needs CORS; native apps do not send an Origin header.
 app.add_middleware(

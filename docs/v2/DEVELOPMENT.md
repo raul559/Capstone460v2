@@ -16,6 +16,7 @@ python scripts/development/start_app.py           # Expo menu: w (web), a, i, or
 python scripts/development/start_app.py --web     # open the web preview directly
 python scripts/development/start_app.py --phone   # Expo Go on a phone on the same Wi-Fi
 python scripts/development/start_app.py --api-only
+python scripts/development/start_app.py --model   # also install TensorFlow to run real analyses
 ```
 
 - Dependencies are reinstalled only when `pyproject.toml` (API, intelligence)
@@ -50,13 +51,19 @@ pip install -e ../../intelligence -e ".[dev]"
 ```
 
 To run real analyses, also install TensorFlow and download the model
-(`models/README.md`). Without them the API runs, and `POST /api/v2/analyses`
-answers 503:
+(`models/README.md`), or use `start_app.py --model`, which does the install and
+tells you the download command if the file is missing:
 
 ```bash
 pip install -e "../../intelligence[inference]"
 gh release download model-resnet50-v4 -D ../../models/artifacts
 ```
+
+The API verifies the model's checksum and loads it once at startup (about 8 s).
+If TensorFlow or the file is missing, or the checksum does not match, the
+server log says why and the API still starts: accounts, history and the privacy
+notice work, and `POST /api/v2/analyses` answers 503 `model_unavailable`. Set
+`LOAD_MODEL=false` in `services/api/.env` to skip loading for a faster start.
 
 Run the API (from `services/api`, with the virtual environment active), then
 open `http://localhost:8000/api/v2/health`:

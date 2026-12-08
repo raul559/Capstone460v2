@@ -7,6 +7,7 @@ when something is missing.
 """
 
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -76,7 +77,8 @@ def is_current(stamp: Path, value: str) -> bool:
     return stamp.exists() and stamp.read_text() == value
 
 
-def ensure_api_environment() -> None:
+def ensure_api_environment(with_model: bool) -> None:
+    """with_model adds TensorFlow (about 500 MB) so the API can run analyses."""
     if not venv_python().exists():
         if sys.version_info[:2] not in SUPPORTED_PYTHON:
             found = sys.version.split()[0]
@@ -85,17 +87,32 @@ def ensure_api_environment() -> None:
         venv.create(VENV_DIR, with_pip=True)
 
     stamp = VENV_DIR / ".skinai-install-stamp"
+    extras = "[inference]" if with_model else ""
     current = fingerprint(
         API_DIR / "pyproject.toml", INTELLIGENCE_DIR / "pyproject.toml"
     )
+    current += extras
     if is_current(stamp, current):
         return
-    say("API dependencies changed; installing (first run takes a minute)")
+    say("API dependencies changed; installing (first run takes a few minutes)")
     install = [str(venv_python()), "-m", "pip", "install", "-q"]
-    install += ["-e", str(INTELLIGENCE_DIR), "-e", f"{API_DIR}[dev]"]
+    install += ["-e", f"{INTELLIGENCE_DIR}{extras}", "-e", f"{API_DIR}[dev]"]
     if subprocess.run(install, check=False, cwd=API_DIR).returncode != 0:
         fail("pip install failed; see the output above.")
     stamp.write_text(current)
+
+
+def ensure_model_file() -> None:
+    """Stop with the download command when the pinned model file is missing."""
+    manifest = json.loads((REPO_ROOT / "models" / "manifest.json").read_text())
+    artifact = manifest["artifact"]
+    if (REPO_ROOT / artifact["local_path"]).exists():
+        return
+    fail(
+        "The model file is missing. Download it (217 MB), then run again:\n"
+        f"  gh release download {artifact['release_tag']} -D models/artifacts\n"
+        f"  or: {artifact['download_url']}"
+    )
 
 
 def ensure_mobile_environment() -> None:

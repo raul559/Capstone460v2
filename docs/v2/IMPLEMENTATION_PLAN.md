@@ -14,20 +14,20 @@ student understanding, testability, and V1 behavioral reference.
 SkinAI V1 is complete and retained as reference under `legacy/v1-flask/`,
 `legacy/v1-node/`, and `legacy/v1-web/`.
 
-V2 development is beginning. Milestone 1 is partially complete:
+As of 2026-12-08:
 
-- Done: V2 repository structure, V1 imported as legacy reference, `CLAUDE.md`,
-  `docs/architecture/V2_ARCHITECTURE.md`, `docs/architecture/REPOSITORY_STRUCTURE.md`.
-- Done: `apps/mobile/` is an Expo + TypeScript app (Expo Router) with upload,
-  camera, results, chat, and account screens. Its analysis request still calls
-  the V1 Flask endpoint `POST /analyze_skin`; the base URL comes from
-  `EXPO_PUBLIC_API_URL`.
-- Done: `services/api/` FastAPI app with `GET /api/v2/health` and a pytest test.
-- Done: test infrastructure (Jest with `jest-expo` for mobile, pytest for the
-  API) and CI running lint, type checks, and tests on every pull request. See
-  `docs/v2/DEVELOPMENT.md`.
-- Not started: V2 analysis endpoint (Milestone 3), so manual end-to-end testing
-  uses the V1 backend.
+- Milestone 1 is complete. Milestones 2 and 3 are implemented and wait on the
+  student walkthrough. Milestones 5 and 6 are in progress; 7 and 8 have not
+  started.
+- API: accounts (`/me`), privacy notice, saved-analysis history, detail,
+  photo link and delete, and `POST /api/v2/analyses` with the real model.
+- Mobile: sign-in, account screens (personal details, password, reminders,
+  data and privacy, history). The analyze flow still calls the V1 Flask
+  endpoint `POST /analyze_skin` (`EXPO_PUBLIC_API_URL`); switching it to
+  `POST /api/v2/analyses` with the intake form is Milestone 4.
+- `python scripts/development/start_app.py` starts the API and the app
+  (`docs/v2/DEVELOPMENT.md`). CI runs lint, type checks, and tests on every
+  pull request.
 
 V1 provides reusable implementations for:
 
@@ -128,7 +128,20 @@ math, and rule evaluation — rather than having it ported wholesale.
 
 ## Milestone 3 — Analysis API
 
-**Status: not started**
+**Status: implementation done (2026-12-08); student walkthrough pending.**
+`POST /api/v2/analyses` validates the upload and intake, runs preproc-v1, the
+pinned resnet50-v4 model and cf-rules-v1, and saves a traceable result (#57).
+The model is verified and loaded once at startup; if it cannot load, the API
+still starts and analyses answer 503 `model_unavailable`. The definition of
+done is covered by `services/api/tests/integration/test_real_model_analysis.py`
+(V1's `Mild_Mel.jpg` through the HTTP route with the real model; skips without
+TensorFlow and the model file).
+
+- [x] Upload validation and intake contract
+- [x] Pipeline: preprocessing, inference, expert-system evaluation
+- [x] Route with idempotency, saving, and failure codes
+- [x] Load the model at startup; 503 when unavailable
+- [x] Real model end to end in a test
 
 Implement `POST /api/v2/analyses`.
 
@@ -203,7 +216,8 @@ the Milestone 3 analysis endpoints.
 - [x] Select the managed identity provider (ADR 0004)
 - [x] Mobile account creation, sign-in, sign-out, and encrypted session storage
 - [x] API token verification and `GET /api/v2/me` (find-or-create user, save profile names)
-- [ ] Ownership checks and the "user A cannot read user B's analysis" test
+- [x] Ownership checks and the "user A cannot read user B's analysis" test
+  (`services/api/tests/integration/test_analysis_ownership.py`)
 
 Implement server-side:
 
