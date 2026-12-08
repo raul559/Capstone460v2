@@ -1,0 +1,668 @@
+{
+  "description": "V1 model pipeline outputs on V1's test images",
+  "model_version": "resnet50-v4",
+  "model_sha256": "09ec2efb6d41c3dff034ac2c3b864792bca4ee638ced1ab303bef132b40999a4",
+  "classes": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11",
+    "tensorflow": "2.20.0",
+    "keras": "3.13.2",
+    "numpy": "2.3.4",
+    "pillow": "12.0.0"
+  },
+  "images": [
+    {
+      "file": "Mild_Akiec.jpg",
+      "file_sha256": "8edd2e2e43e7d5952a09f6a0be9e26126d8f252fbc8cbc1612bdd505b3040df7",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          232,
+          217
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "1546176acb6db5706a61dcf8881cd0e3438dcad616bdd64e5524dc833cfaae95",
+        "mean": 160.7567596435547
+      },
+      "probabilities": [
+        0.4634934365749359,
+        0.3670041859149933,
+        0.12911809980869293,
+        0.0007500820211134851,
+        0.00682489387691021,
+        0.031226294115185738,
+        0.00158306781668216
+      ],
+      "v1_top_k": [
+        {
+          "label": "akiec",
+          "prob": 0.4634934365749359
+        },
+        {
+          "label": "bcc",
+          "prob": 0.3670041859149933
+        },
+        {
+          "label": "bkl",
+          "prob": 0.12911809980869293
+        }
+      ]
+    },
+    {
+      "file": "Mild_Bcc.jpg",
+      "file_sha256": "73b36e9892168a0d2ff6428647d12a4221822246e7f5a6d21fef5d32d440945d",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          275,
+          183
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "5466c815c993313a0c0c936646dad110a5d30155891f73a21e67ee7ee6cbc035",
+        "mean": 165.3163604736328
+      },
+      "probabilities": [
+        0.0004069276328664273,
+        0.0010459191398695111,
+        0.0007639632094651461,
+        0.0001535859191790223,
+        0.0015927021158859134,
+        0.9957494735717773,
+        0.0002873864723369479
+      ],
+      "v1_top_k": [
+        {
+          "label": "nv",
+          "prob": 0.9957494735717773
+        },
+        {
+          "label": "mel",
+          "prob": 0.0015927021158859134
+        },
+        {
+          "label": "bcc",
+          "prob": 0.0010459191398695111
+        }
+      ]
+    },
+    {
+      "file": "Mild_Bkl.jpg",
+      "file_sha256": "c563d05d305216e5633e30b85745f9a925f43aff62d3969d2d01b23b00ae2b54",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          259,
+          194
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "a5603f81032468edfad7a58f045f69acc38b4daad7d09fe74ea721f8e4aa7466",
+        "mean": 115.1958999633789
+      },
+      "probabilities": [
+        0.0028579887002706528,
+        0.00025865001953206956,
+        0.11088452488183975,
+        0.003660034853965044,
+        0.6550614237785339,
+        0.225667804479599,
+        0.0016096107428893447
+      ],
+      "v1_top_k": [
+        {
+          "label": "mel",
+          "prob": 0.6550614237785339
+        },
+        {
+          "label": "nv",
+          "prob": 0.225667804479599
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11088452488183975
+        }
+      ]
+    },
+    {
+      "file": "Mild_Df.jpg",
+      "file_sha256": "4315bf8c2b61606e772f5ed877019dd192c82f814be75251bfd2be535c13efb0",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          314,
+          161
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "2174ccce171afedbe3c7c225df255a047ce474f71ff228dc159ce42abf93a2cc",
+        "mean": 133.75872802734375
+      },
+      "probabilities": [
+        2.736054011620581e-05,
+        2.665271495061461e-05,
+        0.0009828724432736635,
+        0.7689570188522339,
+        0.0016996802296489477,
+        0.22725936770439148,
+        0.0010470133274793625
+      ],
+      "v1_top_k": [
+        {
+          "label": "df",
+          "prob": 0.7689570188522339
+        },
+        {
+          "label": "nv",
+          "prob": 0.22725936770439148
+        },
+        {
+          "label": "mel",
+          "prob": 0.0016996802296489477
+        }
+      ]
+    },
+    {
+      "file": "Mild_Mel.jpg",
+      "file_sha256": "a4e9f5388380aef7f929bd00766f45fff972594d873ce6522fd2a48e3059e1e3",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          312,
+          162
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "f3a2993b5dcd319632fb62143e399b60b52a51b528ba41533e4f513f60f25f53",
+        "mean": 143.6588592529297
+      },
+      "probabilities": [
+        0.023020414635539055,
+        0.00871705450117588,
+        0.005767737049609423,
+        0.006228942424058914,
+        0.10638412833213806,
+        0.8475797772407532,
+        0.0023018652573227882
+      ],
+      "v1_top_k": [
+        {
+          "label": "nv",
+          "prob": 0.8475797772407532
+        },
+        {
+          "label": "mel",
+          "prob": 0.10638412833213806
+        },
+        {
+          "label": "akiec",
+          "prob": 0.023020414635539055
+        }
+      ]
+    },
+    {
+      "file": "Mild_NV.jpg",
+      "file_sha256": "3b767421c6569604fea53b0cfa128783eb0da9b1320bad33d509ef35b348d80a",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          283,
+          178
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "35b017c834b1b413c3e4f4723dbed5668086e908dc2868bee2a454d764f960bf",
+        "mean": 132.10833740234375
+      },
+      "probabilities": [
+        0.0004088127752766013,
+        7.889005064498633e-05,
+        0.00012454672832973301,
+        2.9179650482547004e-06,
+        0.007443625014275312,
+        0.9919066429138184,
+        3.452787495916709e-05
+      ],
+      "v1_top_k": [
+        {
+          "label": "nv",
+          "prob": 0.9919066429138184
+        },
+        {
+          "label": "mel",
+          "prob": 0.007443625014275312
+        },
+        {
+          "label": "akiec",
+          "prob": 0.0004088127752766013
+        }
+      ]
+    },
+    {
+      "file": "Mild_Vasc.jpg",
+      "file_sha256": "ce63153935dcca41e813d4ab5f59db5e74ef95ccacf36fa5bbce5118393ff05f",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          259,
+          194
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "1ede35435503b665c1e8a95aad1a127444c8db7e728c7925dacace2dc119b813",
+        "mean": 128.23118591308594
+      },
+      "probabilities": [
+        0.001273952890187502,
+        0.024778062477707863,
+        0.0016808753134682775,
+        0.0012544699711725116,
+        0.5180206894874573,
+        0.26338991522789,
+        0.18960198760032654
+      ],
+      "v1_top_k": [
+        {
+          "label": "mel",
+          "prob": 0.5180206894874573
+        },
+        {
+          "label": "nv",
+          "prob": 0.26338991522789
+        },
+        {
+          "label": "vasc",
+          "prob": 0.18960198760032654
+        }
+      ]
+    },
+    {
+      "file": "Severe_Akiec.jpg",
+      "file_sha256": "de4a6eb272205eea913841f16a9b568336030c6808984912ca42ba2ebabe4520",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          260,
+          194
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "f4379d44ef7623db700866232688b3822df2b12250e4a9459a8ba5f8d2a71f98",
+        "mean": 117.43295288085938
+      },
+      "probabilities": [
+        0.28402507305145264,
+        0.38799259066581726,
+        0.02554274909198284,
+        0.0006627535913139582,
+        0.040770795196294785,
+        0.260662704706192,
+        0.0003432599769439548
+      ],
+      "v1_top_k": [
+        {
+          "label": "bcc",
+          "prob": 0.38799259066581726
+        },
+        {
+          "label": "akiec",
+          "prob": 0.28402507305145264
+        },
+        {
+          "label": "nv",
+          "prob": 0.260662704706192
+        }
+      ]
+    },
+    {
+      "file": "Severe_Bcc.jpg",
+      "file_sha256": "47c1b3010026fd3089f688e08e9d4d4458129957c54effca4e498cb74c7c7062",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          259,
+          194
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "c8fd4adc13753b35cddffacbdcd6c31e54a788f795a84a700a08e195c4f3abb5",
+        "mean": 118.29522705078125
+      },
+      "probabilities": [
+        0.0023322354536503553,
+        0.27933269739151,
+        0.00012371350021567196,
+        7.440407898684498e-06,
+        0.628832221031189,
+        0.022643141448497772,
+        0.0667286217212677
+      ],
+      "v1_top_k": [
+        {
+          "label": "mel",
+          "prob": 0.628832221031189
+        },
+        {
+          "label": "bcc",
+          "prob": 0.27933269739151
+        },
+        {
+          "label": "vasc",
+          "prob": 0.0667286217212677
+        }
+      ]
+    },
+    {
+      "file": "Severe_Bkl.jpg",
+      "file_sha256": "d3d198d559f5e689ea3a27d4eb0ebd6f3b9093408d310481968546eaec3c2a41",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          275,
+          183
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "5bde900773685cdaf627d95e1b4e9450c939f4a57b4f166019dde7de0e168ff3",
+        "mean": 138.86790466308594
+      },
+      "probabilities": [
+        1.3519920685212128e-05,
+        3.3734202133928193e-06,
+        0.14064152538776398,
+        3.183052513122675e-06,
+        0.004514723084867001,
+        0.8548227548599243,
+        9.967760661311331e-07
+      ],
+      "v1_top_k": [
+        {
+          "label": "nv",
+          "prob": 0.8548227548599243
+        },
+        {
+          "label": "bkl",
+          "prob": 0.14064152538776398
+        },
+        {
+          "label": "mel",
+          "prob": 0.004514723084867001
+        }
+      ]
+    },
+    {
+      "file": "Severe_Df.jpg",
+      "file_sha256": "13a46fc208286e63ef4a494947d3ae00aed5026082aa8b08608d50e0bed91381",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          259,
+          194
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "1a9e6e3bf0f4841b44776b74d6c8bf94b1ff7305e7eec9258fc8d91db70a7d6c",
+        "mean": 190.57485961914062
+      },
+      "probabilities": [
+        0.001961689442396164,
+        0.00542546808719635,
+        0.004168955609202385,
+        0.7969794273376465,
+        0.1729288101196289,
+        0.01816401071846485,
+        0.00037156944745220244
+      ],
+      "v1_top_k": [
+        {
+          "label": "df",
+          "prob": 0.7969794273376465
+        },
+        {
+          "label": "mel",
+          "prob": 0.1729288101196289
+        },
+        {
+          "label": "nv",
+          "prob": 0.01816401071846485
+        }
+      ]
+    },
+    {
+      "file": "Severe_Mel.jpg",
+      "file_sha256": "5f4b2490314734707b985f57d0495449460c13c497bf5c9ada2af8dbb7a0312c",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          300,
+          168
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "27be33e750aead459ed526b75bc6e29ad31fe027bba306328cd8caf5e0469aea",
+        "mean": 144.6258544921875
+      },
+      "probabilities": [
+        1.3575518096331507e-06,
+        3.504026381051517e-06,
+        1.1948734481848078e-06,
+        7.4237636908947024e-06,
+        0.6440624594688416,
+        0.01452375203371048,
+        0.3414003551006317
+      ],
+      "v1_top_k": [
+        {
+          "label": "mel",
+          "prob": 0.6440624594688416
+        },
+        {
+          "label": "vasc",
+          "prob": 0.3414003551006317
+        },
+        {
+          "label": "nv",
+          "prob": 0.01452375203371048
+        }
+      ]
+    },
+    {
+      "file": "Severe_NV.jpg",
+      "file_sha256": "2aa608ae8e4a4ed8a02c58c76b2a8feb37740c67fc38f802eaa19a0d9ea58cde",
+      "source": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          259,
+          194
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "844faa94b23d248e8e83de366f7d5fe3e6f2793ed9fc760e91fc26ce45c9f76b",
+        "mean": 110.98542785644531
+      },
+      "probabilities": [
+        0.012137345038354397,
+        0.0018352150218561292,
+        0.0010102596133947372,
+        0.00010808564547915012,
+        0.07268627732992172,
+        0.9119901657104492,
+        0.00023262777540367097
+      ],
+      "v1_top_k": [
+        {
+          "label": "nv",
+          "prob": 0.9119901657104492
+        },
+        {
+          "label": "mel",
+          "prob": 0.07268627732992172
+        },
+        {
+          "label": "akiec",
+          "prob": 0.012137345038354397
+        }
+      ]
+    },
+    {
+      "file": "Severe_Vasc.png",
+      "file_sha256": "afcfdf44fc97ebedf55b0f1bcc912063a4ecbfe990015d47d332dc5790996dfa",
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          202,
+          292
+        ],
+        "exif_orientation": null
+      },
+      "v1_preprocessed": {
+        "shape": [
+          224,
+          224,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "1eb54b438aeb9ec155d476c8ff333beccb69e91195ccc25872ec1b7c490a291d",
+        "mean": 121.94527435302734
+      },
+      "probabilities": [
+        0.0010853951098397374,
+        5.911033440497704e-06,
+        8.337291546922643e-06,
+        8.611959856352769e-06,
+        0.018622230738401413,
+        0.9753257632255554,
+        0.004943707026541233
+      ],
+      "v1_top_k": [
+        {
+          "label": "nv",
+          "prob": 0.9753257632255554
+        },
+        {
+          "label": "mel",
+          "prob": 0.018622230738401413
+        },
+        {
+          "label": "vasc",
+          "prob": 0.004943707026541233
+        }
+      ]
+    }
+  ]
+}
