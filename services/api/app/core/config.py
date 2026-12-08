@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     # Load the pinned model at startup. Set LOAD_MODEL=false for a faster start
     # when not working on analyses; POST /analyses then answers 503.
     load_model: bool = True
+    # Secret, server-only (ADR 0003). None: the assistant answers 503.
+    gemini_api_key: SecretStr | None = None
+    # Change in .env when Google retires or replaces the model.
+    gemini_model: str = "gemini-3.8-flash"
+    assistant_timeout_seconds: float = 20.0
 
     @property
     def sqlalchemy_url(self) -> str | None:

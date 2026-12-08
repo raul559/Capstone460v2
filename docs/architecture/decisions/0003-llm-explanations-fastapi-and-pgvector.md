@@ -2,8 +2,9 @@
 
 File: `docs/architecture/decisions/0003-llm-explanations-fastapi-and-pgvector.md`
 
-- **Status:** Proposed direction for Milestone 7 (AI Explanation). Nothing is
-  built yet; confirm or revise this ADR when Milestone 7 starts.
+- **Status:** Accepted for development by the student lead on 2026-12-08, as
+  "A without D" first (see "First step" below). D (pgvector grounding) and
+  stored explanations remain proposed.
 - **Date:** 2026-12-03
 - **Builds on:** [ADR 0002](0002-supabase-postgresql-and-storage.md) (Supabase
   behind the API) and [`DATA_MODEL.md`](../DATA_MODEL.md).
@@ -72,6 +73,30 @@ AnalysisService ──> deterministic risk result (stored, immutable)
 | Retrieval query (pgvector similarity search) | A repository in `services/api/app/repositories/` |
 | Tables | `explanations`, `conversations`, `conversation_messages`, and, if grounding is used, `knowledge_passages` with a `vector` column (`DATA_MODEL.md`, later milestones) |
 | Passage loading (embed and insert curated content) | A script under `scripts/`, run when content changes |
+
+## First step (2026-12-08)
+
+Built for the demo: option **A without D**, which the table below already
+allows.
+
+- `POST /api/v2/assistant/messages` (`services/api/app/api/routes/assistant.py`)
+  calls `AssistantService` (`app/services/assistant_service.py`), which builds
+  the context from the analysis loaded under the caller's account, or from a
+  condition code, never from client-supplied results.
+- The rules and context wording live in `app/services/assistant_prompt.py`,
+  versioned as `assistant-v1`. Every reply returns its provider, model, and
+  prompt version.
+- The Gemini adapter (`app/integrations/assistant/gemini.py`) calls the REST
+  `generateContent` endpoint through httpx; no SDK. The model is a setting
+  (`GEMINI_MODEL`, default `gemini-3.8-flash`).
+- **Nothing is stored.** Rule 3 (store explanations) is deferred: chat
+  messages are health information, and storing additional health information
+  needs explicit approval (`CLAUDE.md`). Logs carry provider, model, prompt
+  version, and timing, never message text.
+- Safety checks: unit tests prove the context comes from the server and that
+  failures are safe; `tests/integration/test_real_assistant.py` sends attempts
+  to change the risk or get a diagnosis to the real model (skipped without a
+  key).
 
 ## Why not the others
 

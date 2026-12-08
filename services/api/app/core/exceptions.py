@@ -30,6 +30,13 @@ class ModelUnavailableError(ServiceUnavailableError):
     message = "Photo analysis is temporarily unavailable. Please try again later."
 
 
+class AssistantUnavailableError(ServiceUnavailableError):
+    # Not configured, or the provider failed or timed out. The saved result is
+    # unaffected; only the explanation is missing.
+    code = "assistant_unavailable"
+    message = "The SkinAI assistant is temporarily unavailable. Please try again soon."
+
+
 class AnalysisNotFoundError(AppError):
     # Also used for another user's analysis: 404, not 403, so the response
     # never confirms that someone else's record exists.

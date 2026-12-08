@@ -17,8 +17,8 @@ SkinAI V1 is complete and retained as reference under `legacy/v1-flask/`,
 As of 2026-12-08:
 
 - Milestone 1 is complete. Milestones 2 and 3 are implemented and wait on the
-  student walkthrough. Milestones 5 and 6 are in progress; 7 and 8 have not
-  started.
+  student walkthrough. Milestones 4, 5, 6 and 7 are in progress; 8 and 9 have
+  not started.
 - API: accounts (`/me`), privacy notice, saved-analysis history, detail,
   photo link and delete, and `POST /api/v2/analyses` with the real model.
 - Mobile: sign-in, account screens (personal details, password, reminders,
@@ -240,7 +240,19 @@ Definition of Done: User A cannot access User B's analysis.
 
 ## Milestone 7 — AI Explanation
 
-**Status: not started**
+**Status: in progress (started 2026-12-08).** The API side is built as ADR
+0003's first step (Gemini from `AssistantService`, no grounding, nothing
+stored). The app still shows placeholder replies until it calls the endpoint.
+
+- [x] `AssistantService`, Gemini adapter, and `POST /api/v2/assistant/messages`;
+  context built from the saved result under the caller's account
+- [x] Versioned rules (`assistant-v1`): explain, never change the result or
+  diagnose; traceable replies (provider, model, prompt version)
+- [x] Safe failures: 503 `assistant_unavailable`, fixed reply when the provider
+  declines; live safety test against the real model
+- [ ] Mobile chat calls the endpoint (typing, error, and retry states)
+- [ ] Decide whether to store explanations (needs approval: health information)
+  and whether grounding with pgvector is needed
 
 Add `AssistantService`.
 

@@ -13,6 +13,7 @@ FastAPI backend for SkinAI V2. Today it serves:
 | `GET /api/v2/analyses/{id}` | Bearer token | One of the user's own analyses with its predictions. Missing, deleted, and other users' analyses all return the same 404 |
 | `GET /api/v2/analyses/{id}/image` | Bearer token | A signed photo link that expires after `SIGNED_URL_TTL_SECONDS`, issued only after the ownership check |
 | `DELETE /api/v2/analyses/{id}` | Bearer token | Soft-delete (gone from history at once) and remove the photo; rows purged within 30 days (D5) |
+| `POST /api/v2/assistant/messages` | Bearer token | JSON: `message` (1-1000 chars), optional `history` (up to 12 earlier `user`/`assistant` turns), and at most one of `analysis_id` or `condition` (a class code). The server loads the analysis under the caller's account (404 for others'), gives Gemini the saved result as fixed context, and returns `reply` with `provider`, `model`, and `prompt_version`. Explains, never changes the result; nothing is stored. 503 `assistant_unavailable` without `GEMINI_API_KEY` or when the provider fails |
 | `GET /api/v2/privacy` | None | Versioned plain-language data notice (`services/privacy_notice.py`; update its version with any wording change) |
 
 Tokens are Supabase Auth access tokens, verified against the project's public

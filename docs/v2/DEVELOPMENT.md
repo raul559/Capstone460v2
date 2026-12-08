@@ -112,6 +112,30 @@ They run as `skinai_migrator`, the schema owner, through
 Free projects pause after a period of inactivity; open the dashboard to wake
 the project before a demo.
 
+## SkinAI assistant (Gemini)
+
+The chat's answers come from `POST /api/v2/assistant/messages`, which calls
+Gemini (ADR 0003). To turn it on, add your key to `services/api/.env`, which
+Git ignores. Never paste it anywhere else:
+
+```bash
+GEMINI_API_KEY=your-key
+# GEMINI_MODEL=gemini-3.8-flash   # change when Google replaces the model
+```
+
+Use a key from a Google Cloud project **with billing enabled** (the paid tier):
+on the free tier, prompts may be used to improve Google's products. Without a
+key, everything else works and the assistant answers 503.
+
+Before a demo, and after any change to `app/services/assistant_prompt.py`, run
+the live safety test. It asks the real model to change a result or give a
+diagnosis and fails if it agrees:
+
+```bash
+cd services/api
+pytest tests/integration/test_real_assistant.py -v
+```
+
 ## Automated tests
 
 | What | Command | Where tests live |

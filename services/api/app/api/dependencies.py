@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.core.exceptions import (
+    AssistantUnavailableError,
     AuthenticationError,
     ModelUnavailableError,
     ServiceUnavailableError,
@@ -14,6 +15,8 @@ from app.core.exceptions import (
 from app.core.security import TokenVerifier, jwks_signing_key_resolver
 from app.db.models.user import User
 from app.db.session import get_session
+from app.integrations.assistant.assistant_model import AssistantModel
+from app.integrations.assistant.gemini import GeminiAssistantModel
 from app.integrations.storage.image_storage import ImageStorage
 from app.integrations.storage.supabase_storage import SupabaseImageStorage
 from app.services import user_service
@@ -87,6 +90,27 @@ def get_predictor(request: Request) -> ImagePredictor:
     if predictor is None:
         raise ModelUnavailableError
     return predictor
+
+
+@lru_cache
+def _gemini_model(
+    api_key: str, model: str, timeout_seconds: float
+) -> GeminiAssistantModel:
+    # One adapter (and HTTP connection pool) per configuration, reused across requests.
+    return GeminiAssistantModel(api_key, model, timeout_seconds)
+
+
+def get_assistant_model(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> AssistantModel:
+    """The language model behind the assistant. Overridden with a fake in tests."""
+    key = settings.gemini_api_key
+    secret = key.get_secret_value() if key is not None else ""
+    if not secret:
+        raise AssistantUnavailableError
+    return _gemini_model(
+        secret, settings.gemini_model, settings.assistant_timeout_seconds
+    )
 
 
 CurrentUser = Annotated[User, Depends(get_current_user)]

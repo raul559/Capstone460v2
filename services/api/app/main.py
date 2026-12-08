@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import analyses, health, me, privacy
+from app.api.routes import analyses, assistant, health, me, privacy
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
 from app.services.model_loading import load_predictor_at_startup
@@ -33,3 +33,4 @@ app.include_router(health.router, prefix="/api/v2")
 app.include_router(me.router, prefix="/api/v2")
 app.include_router(privacy.router, prefix="/api/v2")
 app.include_router(analyses.router, prefix="/api/v2")
+app.include_router(assistant.router, prefix="/api/v2")
