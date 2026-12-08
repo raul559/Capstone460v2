@@ -8,6 +8,9 @@ const CODE_BY_PROVIDER_CODE: Record<string, AuthErrorCode> = {
   email_exists: 'email_in_use',
   weak_password: 'weak_password',
   email_not_confirmed: 'email_confirmation_required',
+  same_password: 'same_password',
+  reauthentication_needed: 'reauthentication_needed',
+  session_not_found: 'not_signed_in',
 };
 
 /**
