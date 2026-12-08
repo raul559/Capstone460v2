@@ -23,6 +23,7 @@ skinai/
     ├── architecture/
     │   ├── V2_ARCHITECTURE.md
     │   ├── REPOSITORY_STRUCTURE.md
+    │   ├── DATA_MODEL.md
     │   └── decisions/
     ├── v1/
     └── v2/
@@ -37,6 +38,7 @@ Use each document for one purpose:
 - `README.md`: human entry point, development setup, and common commands.
 - `V2_ARCHITECTURE.md`: V2 system design and technology architecture.
 - `REPOSITORY_STRUCTURE.md`: source-code ownership, directory structure, and dependency boundaries.
+- `DATA_MODEL.md`: PostgreSQL schema (tables, constraints, indexes, roles) and its scalability principles; updated with every migration.
 - `IMPLEMENTATION_PLAN.md`: current migration/build sequence and milestone status.
 - `CODING_STANDARDS.md`: project coding rules, check commands, and the review checklist.
 - `docs/architecture/decisions/`: architecture decision records for important choices and reversals.
@@ -59,56 +61,53 @@ skinai/
 ├── .env.example
 │
 ├── apps/
-│   ├── mobile/
-│   │   ├── src/
-│   │   │   ├── app/                   # Expo Router routes (src-relative root, see tsconfig "@/*")
-│   │   │   │   ├── _layout.tsx
-│   │   │   │   ├── (auth)/
-│   │   │   │   │   ├── _layout.tsx
-│   │   │   │   │   ├── login.tsx
-│   │   │   │   │   └── register.tsx
-│   │   │   │   ├── (tabs)/
-│   │   │   │   │   ├── _layout.tsx
-│   │   │   │   │   ├── index.tsx
-│   │   │   │   │   ├── questionnaire.tsx
-│   │   │   │   │   ├── scan.tsx
-│   │   │   │   │   ├── history.tsx
-│   │   │   │   │   └── profile.tsx
-│   │   │   │   ├── about.tsx
-│   │   │   │   ├── chat.tsx
-│   │   │   │   └── analysis/
-│   │   │   │       ├── new.tsx
-│   │   │   │       └── [analysisId].tsx
-│   │   │   ├── api/
-│   │   │   ├── components/
-│   │   │   │   └── ui/                # shared, feature-agnostic building blocks
-│   │   │   ├── features/
-│   │   │   │   ├── about/
-│   │   │   │   ├── account/
-│   │   │   │   ├── auth/
-│   │   │   │   ├── camera/
-│   │   │   │   ├── intake/
-│   │   │   │   ├── analysis/
-│   │   │   │   ├── history/
-│   │   │   │   ├── home/
-│   │   │   │   ├── questionnaire/
-│   │   │   │   └── assistant/
-│   │   │   ├── hooks/
-│   │   │   ├── providers/
-│   │   │   ├── schemas/
-│   │   │   ├── types/
-│   │   │   ├── constants/
-│   │   │   └── utils/
-│   │   ├── assets/
-│   │   ├── __tests__/
-│   │   ├── app.json
-│   │   ├── eas.json
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   │
-│   └── web-v1/
-│       ├── README.md
-│       └── ...
+│   └── mobile/
+│       ├── src/
+│       │   ├── app/                   # Expo Router routes (src-relative root, see tsconfig "@/*")
+│       │   │   ├── _layout.tsx
+│       │   │   ├── (auth)/
+│       │   │   │   ├── _layout.tsx
+│       │   │   │   ├── login.tsx
+│       │   │   │   └── register.tsx
+│       │   │   ├── (tabs)/
+│       │   │   │   ├── _layout.tsx
+│       │   │   │   ├── index.tsx
+│       │   │   │   ├── questionnaire.tsx
+│       │   │   │   ├── scan.tsx
+│       │   │   │   ├── history.tsx
+│       │   │   │   └── profile.tsx
+│       │   │   ├── about.tsx
+│       │   │   ├── chat.tsx
+│       │   │   └── analysis/
+│       │   │       ├── new.tsx
+│       │   │       └── [analysisId].tsx
+│       │   ├── api/
+│       │   ├── components/
+│       │   │   └── ui/                # shared, feature-agnostic building blocks
+│       │   ├── features/
+│       │   │   ├── about/
+│       │   │   ├── account/
+│       │   │   ├── auth/
+│       │   │   ├── camera/
+│       │   │   ├── intake/
+│       │   │   ├── analysis/
+│       │   │   ├── history/
+│       │   │   ├── home/
+│       │   │   ├── learn-more/
+│       │   │   ├── questionnaire/
+│       │   │   └── assistant/
+│       │   ├── hooks/
+│       │   ├── providers/
+│       │   ├── schemas/
+│       │   ├── types/
+│       │   ├── constants/
+│       │   └── utils/
+│       ├── assets/
+│       ├── __tests__/
+│       ├── app.json
+│       ├── eas.json
+│       ├── package.json
+│       └── tsconfig.json
 │
 ├── services/
 │   └── api/
@@ -121,8 +120,9 @@ skinai/
 │       │   │       ├── analyses.py
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
-│       │   │       └── users.py
+│       │   │       └── me.py              # signed-in user's account (GET /me, PUT /me/profile)
 │       │   ├── schemas/
+│       │   │   ├── me.py
 │       │   │   ├── analysis.py
 │       │   │   ├── intake.py
 │       │   │   ├── prediction.py
@@ -130,6 +130,7 @@ skinai/
 │       │   │   ├── conversation.py
 │       │   │   └── common.py
 │       │   ├── services/
+│       │   │   ├── user_service.py
 │       │   │   ├── analysis_service.py
 │       │   │   ├── report_service.py
 │       │   │   ├── assistant_service.py
@@ -145,6 +146,7 @@ skinai/
 │       │   │   ├── session.py
 │       │   │   └── models/
 │       │   │       ├── user.py
+│       │   │       ├── user_profile.py
 │       │   │       ├── analysis.py
 │       │   │       ├── intake.py
 │       │   │       ├── prediction.py
@@ -164,6 +166,7 @@ skinai/
 │       │       └── assistant/
 │       ├── migrations/
 │       │   └── versions/
+│       ├── sql/                       # pre-Alembic baseline SQL; run by the first revision
 │       ├── tests/
 │       │   ├── unit/
 │       │   └── integration/
@@ -201,8 +204,10 @@ skinai/
 │   ├── v1-node/
 │   │   ├── README.md
 │   │   └── ...
-│   └── v1-flask/
-│       ├── README.md
+│   ├── v1-flask/
+│   │   ├── README.md
+│   │   └── ...
+│   └── v1-web/
 │       └── ...
 │
 ├── tests/
@@ -219,6 +224,7 @@ skinai/
 │   ├── architecture/
 │   │   ├── V2_ARCHITECTURE.md
 │   │   ├── REPOSITORY_STRUCTURE.md
+│   │   ├── DATA_MODEL.md
 │   │   └── decisions/
 │   ├── v1/
 │   └── v2/
@@ -325,20 +331,6 @@ Contains the centralized client for communicating with `/api/v2`. Individual fea
 
 ---
 
-## `apps/web-v1/`
-
-The original V1 React web application.
-
-Purpose:
-
-- Migration reference
-- Behavioral comparison
-- Historical implementation
-
-Do not add V2 features here.
-
----
-
 ## `services/api/`
 
 The active FastAPI application and external backend boundary.
@@ -427,12 +419,13 @@ Do not store large trained model binaries in ordinary Git history. The actual ar
 
 ## `legacy/`
 
-Historical V1 server implementations.
+All V1 code: one place for everything that is not V2.
 
-- `legacy/v1-node/`: original Node/Express server.
+- `legacy/v1-node/`: original Node/Express server; serves the built V1 web app.
 - `legacy/v1-flask/`: original Flask/Python backend and related implementation.
+- `legacy/v1-web/`: original React/Vite web application.
 
-These directories exist so V2 behavior can be checked against V1 during migration. Treat them as read-only unless a task explicitly targets V1.
+These directories exist so V2 behavior can be checked against V1 during migration (behavioral comparison, historical reference). Treat them as read-only unless a task explicitly targets V1, and do not add V2 features here.
 
 Each legacy directory should contain a README stating that V2 work belongs elsewhere.
 
@@ -580,7 +573,7 @@ Use this decision rule:
 
 **V1 historical implementation?**
 
-`apps/web-v1/` or `legacy/`
+`legacy/`
 
 **Cross-system verification?**
 
@@ -607,8 +600,7 @@ skinai/
 ├── CLAUDE.md
 ├── README.md
 ├── apps/
-│   ├── mobile/
-│   └── web-v1/
+│   └── mobile/
 ├── services/
 │   └── api/
 ├── intelligence/
@@ -616,7 +608,8 @@ skinai/
 │   └── expert/
 ├── legacy/
 │   ├── v1-node/
-│   └── v1-flask/
+│   ├── v1-flask/
+│   └── v1-web/
 ├── tests/
 │   └── regression/
 ├── docs/
@@ -633,6 +626,12 @@ skinai/
 ```
 
 Create deeper directories when the corresponding functionality is implemented.
+
+Exception: the persistence and storage packages in `services/api/app/`
+(`core/`, `db/`, `db/models/`, `repositories/`, `services/`, `integrations/`,
+`integrations/storage/`) exist early as docstring-only placeholders, so their
+boundaries are fixed before Milestone 5. See
+[ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 ---
 
