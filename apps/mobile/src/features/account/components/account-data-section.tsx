@@ -3,14 +3,15 @@ import { router } from 'expo-router';
 import { AccountListCard } from '@/features/account/components/account-list-card';
 import { AccountRow } from '@/features/account/components/account-row';
 
-/** Saved sessions, the data notice, and the About page. History is not available yet. */
+/** Saved analyses, the data notice, and the About page. */
 export function AccountDataSection() {
   return (
     <AccountListCard title="DATA & SESSIONS">
       <AccountRow
         icon="history"
         title="History & images"
-        subtitle="Review or delete saved sessions"
+        subtitle="Review or delete saved analyses"
+        onPress={() => router.push('/history')}
       />
       <AccountRow
         icon="fileText"
