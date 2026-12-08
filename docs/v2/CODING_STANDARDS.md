@@ -21,7 +21,7 @@ locally before pushing.
 | Python lint and format | `ruff check .` and `ruff format --check .` at the repo root | `ruff.toml` |
 | API tests | `pytest` in `services/api` | `services/api/pyproject.toml` |
 
-Ruff and pytest come from the API virtualenv (`pip install -e ".[dev]"`). Setup and
+Ruff and pytest come from the API virtualenv (`pip install -e ../../intelligence -e ".[dev]"`). Setup and
 manual testing steps are in [`DEVELOPMENT.md`](DEVELOPMENT.md).
 
 ## Rules

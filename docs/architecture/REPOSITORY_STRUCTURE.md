@@ -180,6 +180,7 @@ skinai/
 │       └── pyproject.toml
 │
 ├── intelligence/
+│   ├── pyproject.toml          # package skinai-intelligence; [inference] extra adds TensorFlow
 │   ├── ml/
 │   │   ├── __init__.py
 │   │   ├── predictor.py
@@ -201,6 +202,7 @@ skinai/
 ├── models/
 │   ├── README.md
 │   ├── manifest.json
+│   ├── artifacts/              # Git-ignored local copy of the pinned model file
 │   └── datasets/
 │       └── skinai-master/      # dataset summaries and checksums, no row-level data
 │

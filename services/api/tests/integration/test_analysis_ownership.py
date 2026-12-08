@@ -7,8 +7,6 @@ no invented result is ever visible to the app.
 
 import hashlib
 import uuid
-from collections.abc import Iterator
-from types import SimpleNamespace
 
 import pytest
 from sqlalchemy import text
@@ -16,33 +14,13 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.exceptions import AnalysisNotFoundError
-from app.db.session import get_engine
 from app.services import analysis_service
 from tests.fakes.image_storage import FakeImageStorage
+from tests.integration.conftest import insert_user
 
 pytestmark = pytest.mark.skipif(
     get_settings().database_url is None, reason="DATABASE_URL is not configured"
 )
-
-
-@pytest.fixture
-def session() -> Iterator[Session]:
-    with get_engine().connect() as connection:
-        transaction = connection.begin()
-        session = Session(bind=connection, join_transaction_mode="create_savepoint")
-        try:
-            yield session
-        finally:
-            session.close()
-            transaction.rollback()
-
-
-def insert_user(session: Session) -> SimpleNamespace:
-    user_id = session.execute(
-        text("insert into app.users (identity_subject) values (:s) returning id"),
-        {"s": f"test-{uuid.uuid4()}"},
-    ).scalar_one()
-    return SimpleNamespace(id=user_id)
 
 
 def insert_completed_analysis(

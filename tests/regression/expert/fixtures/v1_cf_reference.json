@@ -1,0 +1,4234 @@
+{
+  "source": "legacy/v1-flask/src (certainty_factors, skinai_analyzer, expert_pipeline)",
+  "rules": [
+    {
+      "id": "R_MEL_RAPID",
+      "premises": [
+        "img_mel",
+        "rapid_change"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.85,
+      "conclusion": "high_risk_flag"
+    },
+    {
+      "id": "R_MEL_BLEED",
+      "premises": [
+        "img_mel",
+        "bleeding"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.9,
+      "conclusion": "high_risk_flag"
+    },
+    {
+      "id": "R_MEL_ALONE",
+      "premises": [
+        "img_mel"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.75,
+      "conclusion": "high_risk_flag"
+    },
+    {
+      "id": "R_BCC_AKIEC",
+      "premises": [
+        "img_bcc",
+        "img_akiec"
+      ],
+      "operator": "OR",
+      "rule_cf": 0.65,
+      "conclusion": "moderate_risk_flag"
+    },
+    {
+      "id": "R_BCC_ALONE",
+      "premises": [
+        "img_bcc"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.6,
+      "conclusion": "moderate_risk_flag"
+    },
+    {
+      "id": "R_AKIEC_ALONE",
+      "premises": [
+        "img_akiec"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.58,
+      "conclusion": "moderate_risk_flag"
+    },
+    {
+      "id": "R_NV_RAPID",
+      "premises": [
+        "img_nv",
+        "rapid_change"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.55,
+      "conclusion": "moderate_risk_flag"
+    },
+    {
+      "id": "R_NV_BLEED",
+      "premises": [
+        "img_nv",
+        "bleeding"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.65,
+      "conclusion": "moderate_risk_flag"
+    },
+    {
+      "id": "R_NV_STABLE",
+      "premises": [
+        "img_nv"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.6,
+      "conclusion": "low_risk_flag"
+    },
+    {
+      "id": "R_BKL_ALONE",
+      "premises": [
+        "img_bkl"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.65,
+      "conclusion": "low_risk_flag"
+    },
+    {
+      "id": "R_VASC_ALONE",
+      "premises": [
+        "img_vasc"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.7,
+      "conclusion": "low_risk_flag"
+    },
+    {
+      "id": "R_DF_ALONE",
+      "premises": [
+        "img_df"
+      ],
+      "operator": "AND",
+      "rule_cf": 0.75,
+      "conclusion": "low_risk_flag"
+    },
+    {
+      "id": "R_NEEDS_REVIEW",
+      "premises": [
+        "high_risk_flag",
+        "moderate_risk_flag"
+      ],
+      "operator": "OR",
+      "rule_cf": 0.75,
+      "conclusion": "needs_clinician_review"
+    }
+  ],
+  "cf_math": {
+    "combine": [
+      {
+        "a": 0.5,
+        "b": 0.5,
+        "result": 0.75
+      },
+      {
+        "a": -0.5,
+        "b": -0.5,
+        "result": -0.75
+      },
+      {
+        "a": 0.6,
+        "b": -0.4,
+        "result": 0.33333333333333326
+      },
+      {
+        "a": -0.6,
+        "b": 0.4,
+        "result": -0.33333333333333326
+      },
+      {
+        "a": 1.0,
+        "b": -1.0,
+        "result": 0.0
+      },
+      {
+        "a": 0.0,
+        "b": 0.0,
+        "result": 0.0
+      },
+      {
+        "a": 0.3,
+        "b": 0.0,
+        "result": 0.3
+      },
+      {
+        "a": 1.0,
+        "b": 0.5,
+        "result": 1.0
+      },
+      {
+        "a": -1.0,
+        "b": -0.5,
+        "result": -1.0
+      },
+      {
+        "a": 0.9,
+        "b": -0.9,
+        "result": 0.0
+      }
+    ],
+    "and": [
+      {
+        "cfs": [],
+        "result": 0.0
+      },
+      {
+        "cfs": [
+          0.2,
+          0.7
+        ],
+        "result": 0.2
+      },
+      {
+        "cfs": [
+          -0.3,
+          0.4
+        ],
+        "result": -0.3
+      }
+    ],
+    "or": [
+      {
+        "cfs": [],
+        "result": 0.0
+      },
+      {
+        "cfs": [
+          0.2,
+          0.7
+        ],
+        "result": 0.7
+      },
+      {
+        "cfs": [
+          -0.3,
+          0.4
+        ],
+        "result": 0.4
+      }
+    ],
+    "apply_rule": [
+      {
+        "evidence": 0.62,
+        "rule_cf": 0.85,
+        "result": 0.527
+      },
+      {
+        "evidence": -0.5,
+        "rule_cf": 0.5,
+        "result": -0.25
+      },
+      {
+        "evidence": 1.0,
+        "rule_cf": 1.0,
+        "result": 1.0
+      },
+      {
+        "evidence": 0.4,
+        "rule_cf": 1.2,
+        "raises": "ValueError"
+      }
+    ],
+    "clamp": [
+      {
+        "x": -1.5,
+        "result": -1.0
+      },
+      {
+        "x": -1.0,
+        "result": -1.0
+      },
+      {
+        "x": 0.25,
+        "result": 0.25
+      },
+      {
+        "x": 1.7,
+        "result": 1.0
+      }
+    ]
+  },
+  "analyzer_cases": [
+    {
+      "name": "v1_demo_rapid_itch",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "itching": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.746945,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.14850000000000002,
+          "needs_clinician_review": 0.5602087499999999,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.746945
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.746945,
+            "contrib_cf": 0.5602087499999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5602087499999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "mel90_with_nv_bkl",
+      "known_issue": "KI-2",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.9
+        },
+        {
+          "label": "nv",
+          "prob": 0.06
+        },
+        {
+          "label": "bkl",
+          "prob": 0.04
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.675,
+          "img_bkl": 0.04,
+          "img_mel": 0.9,
+          "img_nv": 0.06,
+          "itching": 0.0,
+          "low_risk_flag": 0.061064,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.5062500000000001,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.9,
+            "contrib_cf": 0.675,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.675
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.06,
+            "contrib_cf": 0.036,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.036
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.04,
+            "contrib_cf": 0.026000000000000002,
+            "previous_conclusion_cf": 0.036,
+            "new_conclusion_cf": 0.061064
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.675,
+            "contrib_cf": 0.5062500000000001,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5062500000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "mel90_with_bkl_df",
+      "known_issue": "KI-2",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.9
+        },
+        {
+          "label": "bkl",
+          "prob": 0.06
+        },
+        {
+          "label": "df",
+          "prob": 0.04
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.675,
+          "img_bkl": 0.06,
+          "img_df": 0.04,
+          "img_mel": 0.9,
+          "itching": 0.0,
+          "low_risk_flag": 0.06783,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.9,
+            "contrib_cf": 0.675,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.675
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.06,
+            "contrib_cf": 0.039,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.039
+          },
+          {
+            "rule_id": "R_DF_ALONE",
+            "premise_cf": 0.04,
+            "contrib_cf": 0.03,
+            "previous_conclusion_cf": 0.039,
+            "new_conclusion_cf": 0.06783
+          }
+        ]
+      }
+    },
+    {
+      "name": "mel05_third_nv_dominant",
+      "known_issue": "KI-1",
+      "topk": [
+        {
+          "label": "nv",
+          "prob": 0.8
+        },
+        {
+          "label": "bkl",
+          "prob": 0.15
+        },
+        {
+          "label": "mel",
+          "prob": 0.05
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.037500000000000006,
+          "img_bkl": 0.15,
+          "img_mel": 0.05,
+          "img_nv": 0.8,
+          "itching": 0.0,
+          "low_risk_flag": 0.5307,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.028125000000000004,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.05,
+            "contrib_cf": 0.037500000000000006,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.037500000000000006
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.8,
+            "contrib_cf": 0.48,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.48
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.15,
+            "contrib_cf": 0.0975,
+            "previous_conclusion_cf": 0.48,
+            "new_conclusion_cf": 0.5307
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.037500000000000006,
+            "contrib_cf": 0.028125000000000004,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.028125000000000004
+          }
+        ]
+      }
+    },
+    {
+      "name": "benign_no_mel",
+      "topk": [
+        {
+          "label": "nv",
+          "prob": 0.8
+        },
+        {
+          "label": "bkl",
+          "prob": 0.15
+        },
+        {
+          "label": "df",
+          "prob": 0.05
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_bkl": 0.15,
+          "img_df": 0.05,
+          "img_nv": 0.8,
+          "itching": 0.0,
+          "low_risk_flag": 0.54829875,
+          "moderate_risk_flag": 0.0,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.8,
+            "contrib_cf": 0.48,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.48
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.15,
+            "contrib_cf": 0.0975,
+            "previous_conclusion_cf": 0.48,
+            "new_conclusion_cf": 0.5307
+          },
+          {
+            "rule_id": "R_DF_ALONE",
+            "premise_cf": 0.05,
+            "contrib_cf": 0.037500000000000006,
+            "previous_conclusion_cf": 0.5307,
+            "new_conclusion_cf": 0.54829875
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty_predictions",
+      "known_issue": "KI-3",
+      "topk": [],
+      "intake": {},
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "itching": 0.0,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": []
+      }
+    },
+    {
+      "name": "empty_predictions_bleeding",
+      "known_issue": "KI-3",
+      "topk": [],
+      "intake": {
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "itching": 0.0,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": []
+      }
+    },
+    {
+      "name": "bcc_akiec_nv",
+      "topk": [
+        {
+          "label": "bcc",
+          "prob": 0.4
+        },
+        {
+          "label": "akiec",
+          "prob": 0.35
+        },
+        {
+          "label": "nv",
+          "prob": 0.25
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "moderate_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_akiec": 0.35,
+          "img_bcc": 0.4,
+          "img_nv": 0.25,
+          "itching": 0.0,
+          "low_risk_flag": 0.15,
+          "moderate_risk_flag": 0.5517672,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.4,
+            "contrib_cf": 0.26,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.26
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.4,
+            "contrib_cf": 0.24,
+            "previous_conclusion_cf": 0.26,
+            "new_conclusion_cf": 0.4376
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.35,
+            "contrib_cf": 0.20299999999999999,
+            "previous_conclusion_cf": 0.4376,
+            "new_conclusion_cf": 0.5517672
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.5517672,
+            "new_conclusion_cf": 0.5517672
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.5517672,
+            "new_conclusion_cf": 0.5517672
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.25,
+            "contrib_cf": 0.15,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.15
+          }
+        ]
+      }
+    },
+    {
+      "name": "bcc_without_akiec_or_rule",
+      "known_issue": "KI-4",
+      "topk": [
+        {
+          "label": "bcc",
+          "prob": 0.4
+        },
+        {
+          "label": "nv",
+          "prob": 0.35
+        },
+        {
+          "label": "bkl",
+          "prob": 0.25
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_bcc": 0.4,
+          "img_bkl": 0.25,
+          "img_nv": 0.35,
+          "itching": 0.0,
+          "low_risk_flag": 0.338375,
+          "moderate_risk_flag": 0.24,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.4,
+            "contrib_cf": 0.24,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.24
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.24,
+            "new_conclusion_cf": 0.24
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.24,
+            "new_conclusion_cf": 0.24
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.35,
+            "contrib_cf": 0.21,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.21
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.25,
+            "contrib_cf": 0.1625,
+            "previous_conclusion_cf": 0.21,
+            "new_conclusion_cf": 0.338375
+          }
+        ]
+      }
+    },
+    {
+      "name": "flat_uncertain",
+      "known_issue": "KI-5",
+      "topk": [
+        {
+          "label": "nv",
+          "prob": 0.34
+        },
+        {
+          "label": "bkl",
+          "prob": 0.33
+        },
+        {
+          "label": "df",
+          "prob": 0.33
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_bkl": 0.33,
+          "img_df": 0.33,
+          "img_nv": 0.34,
+          "itching": 0.0,
+          "low_risk_flag": 0.529493355,
+          "moderate_risk_flag": 0.0,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.34,
+            "contrib_cf": 0.20400000000000001,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.20400000000000001
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.33,
+            "contrib_cf": 0.21450000000000002,
+            "previous_conclusion_cf": 0.20400000000000001,
+            "new_conclusion_cf": 0.374742
+          },
+          {
+            "rule_id": "R_DF_ALONE",
+            "premise_cf": 0.33,
+            "contrib_cf": 0.2475,
+            "previous_conclusion_cf": 0.374742,
+            "new_conclusion_cf": 0.529493355
+          }
+        ]
+      }
+    },
+    {
+      "name": "review_threshold_below",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.888
+        },
+        {
+          "label": "nv",
+          "prob": 0.07
+        },
+        {
+          "label": "bkl",
+          "prob": 0.042
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.666,
+          "img_bkl": 0.042,
+          "img_mel": 0.888,
+          "img_nv": 0.07,
+          "itching": 0.0,
+          "low_risk_flag": 0.0681534,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.49950000000000006,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.888,
+            "contrib_cf": 0.666,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.666
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.07,
+            "contrib_cf": 0.042,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.042
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.042,
+            "contrib_cf": 0.0273,
+            "previous_conclusion_cf": 0.042,
+            "new_conclusion_cf": 0.0681534
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.666,
+            "contrib_cf": 0.49950000000000006,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.49950000000000006
+          }
+        ]
+      }
+    },
+    {
+      "name": "review_threshold_above",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.89
+        },
+        {
+          "label": "nv",
+          "prob": 0.07
+        },
+        {
+          "label": "bkl",
+          "prob": 0.04
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.6675,
+          "img_bkl": 0.04,
+          "img_mel": 0.89,
+          "img_nv": 0.07,
+          "itching": 0.0,
+          "low_risk_flag": 0.066908,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.500625,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.89,
+            "contrib_cf": 0.6675,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.6675
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.07,
+            "contrib_cf": 0.042,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.042
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.04,
+            "contrib_cf": 0.026000000000000002,
+            "previous_conclusion_cf": 0.042,
+            "new_conclusion_cf": 0.066908
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.6675,
+            "contrib_cf": 0.500625,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.500625
+          }
+        ]
+      }
+    },
+    {
+      "name": "label_outside_seven_classes_ignored",
+      "topk": [
+        {
+          "label": "scc",
+          "prob": 0.7
+        },
+        {
+          "label": "nv",
+          "prob": 0.2
+        },
+        {
+          "label": "bkl",
+          "prob": 0.1
+        }
+      ],
+      "intake": {},
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_bkl": 0.1,
+          "img_nv": 0.2,
+          "img_scc": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.1772,
+          "moderate_risk_flag": 0.0,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.12,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.12
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.065,
+            "previous_conclusion_cf": 0.12,
+            "new_conclusion_cf": 0.1772
+          }
+        ]
+      }
+    },
+    {
+      "name": "symptoms_only_with_benign_image",
+      "known_issue": "KI-6",
+      "topk": [
+        {
+          "label": "bkl",
+          "prob": 0.6
+        },
+        {
+          "label": "df",
+          "prob": 0.25
+        },
+        {
+          "label": "vasc",
+          "prob": 0.15
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "img_bkl": 0.6,
+          "img_df": 0.25,
+          "img_vasc": 0.15,
+          "itching": 0.0,
+          "low_risk_flag": 0.556415625,
+          "pain": 0.4,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.39,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.39
+          },
+          {
+            "rule_id": "R_VASC_ALONE",
+            "premise_cf": 0.15,
+            "contrib_cf": 0.105,
+            "previous_conclusion_cf": 0.39,
+            "new_conclusion_cf": 0.45405
+          },
+          {
+            "rule_id": "R_DF_ALONE",
+            "premise_cf": 0.25,
+            "contrib_cf": 0.1875,
+            "previous_conclusion_cf": 0.45405,
+            "new_conclusion_cf": 0.556415625
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_akiec_quiet",
+      "topk": [
+        {
+          "label": "akiec",
+          "prob": 0.7
+        },
+        {
+          "label": "bcc",
+          "prob": 0.2
+        },
+        {
+          "label": "bkl",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false
+      },
+      "v1": {
+        "primary_result": "moderate_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_akiec": 0.7,
+          "img_bcc": 0.2,
+          "img_bkl": 0.1,
+          "itching": 0.0,
+          "low_risk_flag": 0.065,
+          "moderate_risk_flag": 0.7151175999999999,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.45499999999999996,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.45499999999999996
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.12,
+            "previous_conclusion_cf": 0.45499999999999996,
+            "new_conclusion_cf": 0.5204
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.40599999999999997,
+            "previous_conclusion_cf": 0.5204,
+            "new_conclusion_cf": 0.7151175999999999
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.065,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.065
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_akiec_alarm",
+      "topk": [
+        {
+          "label": "akiec",
+          "prob": 0.7
+        },
+        {
+          "label": "bcc",
+          "prob": 0.2
+        },
+        {
+          "label": "bkl",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "moderate_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "img_akiec": 0.7,
+          "img_bcc": 0.2,
+          "img_bkl": 0.1,
+          "itching": 0.0,
+          "low_risk_flag": 0.065,
+          "moderate_risk_flag": 0.7151175999999999,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.45499999999999996,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.45499999999999996
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.12,
+            "previous_conclusion_cf": 0.45499999999999996,
+            "new_conclusion_cf": 0.5204
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.40599999999999997,
+            "previous_conclusion_cf": 0.5204,
+            "new_conclusion_cf": 0.7151175999999999
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.065,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.065
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_bcc_quiet",
+      "topk": [
+        {
+          "label": "bcc",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bkl",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false
+      },
+      "v1": {
+        "primary_result": "moderate_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_akiec": 0.2,
+          "img_bcc": 0.7,
+          "img_bkl": 0.1,
+          "itching": 0.0,
+          "low_risk_flag": 0.065,
+          "moderate_risk_flag": 0.7205676,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.45499999999999996,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.45499999999999996
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.42,
+            "previous_conclusion_cf": 0.45499999999999996,
+            "new_conclusion_cf": 0.6839
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.6839,
+            "new_conclusion_cf": 0.7205676
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.065,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.065
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_bcc_alarm",
+      "topk": [
+        {
+          "label": "bcc",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bkl",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "moderate_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "img_akiec": 0.2,
+          "img_bcc": 0.7,
+          "img_bkl": 0.1,
+          "itching": 0.0,
+          "low_risk_flag": 0.065,
+          "moderate_risk_flag": 0.7205676,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.45499999999999996,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.45499999999999996
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.42,
+            "previous_conclusion_cf": 0.45499999999999996,
+            "new_conclusion_cf": 0.6839
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.6839,
+            "new_conclusion_cf": 0.7205676
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.065,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.065
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_bkl_quiet",
+      "topk": [
+        {
+          "label": "bkl",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_bkl": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.45499999999999996,
+          "moderate_risk_flag": 0.2770648,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.45499999999999996,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.45499999999999996
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_bkl_alarm",
+      "topk": [
+        {
+          "label": "bkl",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_bkl": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.45499999999999996,
+          "moderate_risk_flag": 0.2770648,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.45499999999999996,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.45499999999999996
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_df_quiet",
+      "topk": [
+        {
+          "label": "df",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_df": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.5249999999999999,
+          "moderate_risk_flag": 0.2770648,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_DF_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.5249999999999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5249999999999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_df_alarm",
+      "topk": [
+        {
+          "label": "df",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_df": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.5249999999999999,
+          "moderate_risk_flag": 0.2770648,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_DF_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.5249999999999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5249999999999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_mel_quiet",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false
+      },
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.5249999999999999,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_mel": 0.7,
+          "itching": 0.0,
+          "moderate_risk_flag": 0.2770648,
+          "needs_clinician_review": 0.39374999999999993,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.5249999999999999,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.5249999999999999
+          },
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.5249999999999999,
+            "contrib_cf": 0.39374999999999993,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.39374999999999993
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_mel_alarm",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.9115074999999999,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_mel": 0.7,
+          "itching": 0.0,
+          "moderate_risk_flag": 0.2770648,
+          "needs_clinician_review": 0.6836306249999999,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.595,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.595
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.595,
+            "new_conclusion_cf": 0.8137
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.5249999999999999,
+            "previous_conclusion_cf": 0.8137,
+            "new_conclusion_cf": 0.9115074999999999
+          },
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.9115074999999999,
+            "contrib_cf": 0.6836306249999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.6836306249999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_nv_quiet",
+      "topk": [
+        {
+          "label": "nv",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_nv": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.42,
+          "moderate_risk_flag": 0.2770648,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.2770648,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.2770648,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.42,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_nv_alarm",
+      "topk": [
+        {
+          "label": "nv",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "moderate_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_nv": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.42,
+          "moderate_risk_flag": 0.72879085972,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.385,
+            "previous_conclusion_cf": 0.2770648,
+            "new_conclusion_cf": 0.555394852
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.39,
+            "previous_conclusion_cf": 0.555394852,
+            "new_conclusion_cf": 0.72879085972
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.42,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_vasc_quiet",
+      "topk": [
+        {
+          "label": "vasc",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_vasc": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.48999999999999994,
+          "moderate_risk_flag": 0.2770648,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_VASC_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.48999999999999994,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.48999999999999994
+          }
+        ]
+      }
+    },
+    {
+      "name": "top_vasc_alarm",
+      "topk": [
+        {
+          "label": "vasc",
+          "prob": 0.7
+        },
+        {
+          "label": "akiec",
+          "prob": 0.2
+        },
+        {
+          "label": "bcc",
+          "prob": 0.1
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true
+      },
+      "v1": {
+        "primary_result": "low_risk",
+        "facts": {
+          "bleeding": 0.6,
+          "img_akiec": 0.2,
+          "img_bcc": 0.1,
+          "img_vasc": 0.7,
+          "itching": 0.0,
+          "low_risk_flag": 0.48999999999999994,
+          "moderate_risk_flag": 0.2770648,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_BCC_AKIEC",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.13,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.13
+          },
+          {
+            "rule_id": "R_BCC_ALONE",
+            "premise_cf": 0.1,
+            "contrib_cf": 0.06,
+            "previous_conclusion_cf": 0.13,
+            "new_conclusion_cf": 0.1822
+          },
+          {
+            "rule_id": "R_AKIEC_ALONE",
+            "premise_cf": 0.2,
+            "contrib_cf": 0.11599999999999999,
+            "previous_conclusion_cf": 0.1822,
+            "new_conclusion_cf": 0.2770648
+          },
+          {
+            "rule_id": "R_VASC_ALONE",
+            "premise_cf": 0.7,
+            "contrib_cf": 0.48999999999999994,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.48999999999999994
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_none",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false,
+        "itching": false,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.46499999999999997,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.34875,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.46499999999999997
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.46499999999999997,
+            "contrib_cf": 0.34875,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.34875
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false,
+        "itching": false,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.46499999999999997,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.34875,
+          "pain": 0.4,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.46499999999999997
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.46499999999999997,
+            "contrib_cf": 0.34875,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.34875
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_itching",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false,
+        "itching": true,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.46499999999999997,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.34875,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.46499999999999997
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.46499999999999997,
+            "contrib_cf": 0.34875,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.34875
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_itching_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": false,
+        "itching": true,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.46499999999999997,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.34875,
+          "pain": 0.4,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.46499999999999997
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.46499999999999997,
+            "contrib_cf": 0.34875,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.34875
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_bleeding",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": true,
+        "itching": false,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.7539,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.17550000000000002,
+          "needs_clinician_review": 0.5654250000000001,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.54
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.54,
+            "new_conclusion_cf": 0.7539
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.17550000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.7539,
+            "contrib_cf": 0.5654250000000001,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5654250000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_bleeding_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": true,
+        "itching": false,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.7539,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.17550000000000002,
+          "needs_clinician_review": 0.5654250000000001,
+          "pain": 0.4,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.54
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.54,
+            "new_conclusion_cf": 0.7539
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.17550000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.7539,
+            "contrib_cf": 0.5654250000000001,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5654250000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_bleeding_itching",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": true,
+        "itching": true,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.7539,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.17550000000000002,
+          "needs_clinician_review": 0.5654250000000001,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.54
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.54,
+            "new_conclusion_cf": 0.7539
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.17550000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.7539,
+            "contrib_cf": 0.5654250000000001,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5654250000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_bleeding_itching_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": false,
+        "bleeding": true,
+        "itching": true,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.7539,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.17550000000000002,
+          "needs_clinician_review": 0.5654250000000001,
+          "pain": 0.4,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.54
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.54,
+            "new_conclusion_cf": 0.7539
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.17550000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.7539,
+            "contrib_cf": 0.5654250000000001,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5654250000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": false,
+        "itching": false,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.746945,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.14850000000000002,
+          "needs_clinician_review": 0.5602087499999999,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.746945
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.746945,
+            "contrib_cf": 0.5602087499999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5602087499999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": false,
+        "itching": false,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.746945,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.14850000000000002,
+          "needs_clinician_review": 0.5602087499999999,
+          "pain": 0.4,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.746945
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.746945,
+            "contrib_cf": 0.5602087499999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5602087499999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change_itching",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": false,
+        "itching": true,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.746945,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.14850000000000002,
+          "needs_clinician_review": 0.5602087499999999,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.746945
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.746945,
+            "contrib_cf": 0.5602087499999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5602087499999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change_itching_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": false,
+        "itching": true,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.746945,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.14850000000000002,
+          "needs_clinician_review": 0.5602087499999999,
+          "pain": 0.4,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.746945
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.746945,
+            "contrib_cf": 0.5602087499999999,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5602087499999999
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change_bleeding",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true,
+        "itching": false,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.8835947,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.29793825,
+          "needs_clinician_review": 0.662696025,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.78242
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.78242,
+            "new_conclusion_cf": 0.8835947
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.29793825
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.8835947,
+            "contrib_cf": 0.662696025,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.662696025
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change_bleeding_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true,
+        "itching": false,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.8835947,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.29793825,
+          "needs_clinician_review": 0.662696025,
+          "pain": 0.4,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.78242
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.78242,
+            "new_conclusion_cf": 0.8835947
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.29793825
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.8835947,
+            "contrib_cf": 0.662696025,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.662696025
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change_bleeding_itching",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true,
+        "itching": true,
+        "pain": false
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.8835947,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.29793825,
+          "needs_clinician_review": 0.662696025,
+          "pain": 0.0,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.78242
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.78242,
+            "new_conclusion_cf": 0.8835947
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.29793825
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.8835947,
+            "contrib_cf": 0.662696025,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.662696025
+          }
+        ]
+      }
+    },
+    {
+      "name": "demo_symptoms_rapid_change_bleeding_itching_pain",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "intake": {
+        "rapid_change": true,
+        "bleeding": true,
+        "itching": true,
+        "pain": true
+      },
+      "v1": {
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.8835947,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.29793825,
+          "needs_clinician_review": 0.662696025,
+          "pain": 0.4,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.78242
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.78242,
+            "new_conclusion_cf": 0.8835947
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.29793825
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.8835947,
+            "contrib_cf": 0.662696025,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.662696025
+          }
+        ]
+      }
+    }
+  ],
+  "pipeline_cases": [
+    {
+      "name": "form_strings_truthy",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "chat_flags": {
+        "rapid_change": "true",
+        "bleeding": "yes",
+        "itching": "on",
+        "pain": "1"
+      },
+      "v1": {
+        "intake": {
+          "rapid_change": true,
+          "bleeding": true,
+          "itching": true,
+          "pain": true
+        },
+        "topk": [
+          {
+            "label": "mel",
+            "prob": 0.62
+          },
+          {
+            "label": "nv",
+            "prob": 0.27
+          },
+          {
+            "label": "bkl",
+            "prob": 0.11
+          }
+        ],
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.6,
+          "high_risk_flag": 0.8835947,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.3,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.29793825,
+          "needs_clinician_review": 0.662696025,
+          "pain": 0.4,
+          "rapid_change": 0.7
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.527,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.527
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.6,
+            "contrib_cf": 0.54,
+            "previous_conclusion_cf": 0.527,
+            "new_conclusion_cf": 0.78242
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.78242,
+            "new_conclusion_cf": 0.8835947
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.14850000000000002,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.14850000000000002
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.17550000000000002,
+            "previous_conclusion_cf": 0.14850000000000002,
+            "new_conclusion_cf": 0.29793825
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.8835947,
+            "contrib_cf": 0.662696025,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.662696025
+          }
+        ]
+      }
+    },
+    {
+      "name": "form_strings_falsy",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "chat_flags": {
+        "rapid_change": "false",
+        "bleeding": "",
+        "itching": "no",
+        "pain": null
+      },
+      "v1": {
+        "intake": {
+          "rapid_change": false,
+          "bleeding": false,
+          "itching": false,
+          "pain": false
+        },
+        "topk": [
+          {
+            "label": "mel",
+            "prob": 0.62
+          },
+          {
+            "label": "nv",
+            "prob": 0.27
+          },
+          {
+            "label": "bkl",
+            "prob": 0.11
+          }
+        ],
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.46499999999999997,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.34875,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.46499999999999997
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.46499999999999997,
+            "contrib_cf": 0.34875,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.34875
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_flags_become_false",
+      "known_issue": "KI-7",
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 0.62
+        },
+        {
+          "label": "nv",
+          "prob": 0.27
+        },
+        {
+          "label": "bkl",
+          "prob": 0.11
+        }
+      ],
+      "chat_flags": {},
+      "v1": {
+        "intake": {
+          "rapid_change": false,
+          "bleeding": false,
+          "itching": false,
+          "pain": false
+        },
+        "topk": [
+          {
+            "label": "mel",
+            "prob": 0.62
+          },
+          {
+            "label": "nv",
+            "prob": 0.27
+          },
+          {
+            "label": "bkl",
+            "prob": 0.11
+          }
+        ],
+        "primary_result": "high_risk",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.46499999999999997,
+          "img_bkl": 0.11,
+          "img_mel": 0.62,
+          "img_nv": 0.27,
+          "itching": 0.0,
+          "low_risk_flag": 0.221917,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.34875,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 0.62,
+            "contrib_cf": 0.46499999999999997,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.46499999999999997
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.27,
+            "contrib_cf": 0.162,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.162
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.11,
+            "contrib_cf": 0.07150000000000001,
+            "previous_conclusion_cf": 0.162,
+            "new_conclusion_cf": 0.221917
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.46499999999999997,
+            "contrib_cf": 0.34875,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.34875
+          }
+        ]
+      }
+    },
+    {
+      "name": "out_of_range_probabilities_clamped",
+      "chat_flags": {},
+      "topk": [
+        {
+          "label": "mel",
+          "prob": 1.2
+        },
+        {
+          "label": "nv",
+          "prob": -0.1
+        },
+        {
+          "label": "bkl",
+          "prob": 0.3
+        }
+      ],
+      "v1": {
+        "intake": {
+          "rapid_change": false,
+          "bleeding": false,
+          "itching": false,
+          "pain": false
+        },
+        "topk": [
+          {
+            "label": "mel",
+            "prob": 1.0
+          },
+          {
+            "label": "nv",
+            "prob": 0.0
+          },
+          {
+            "label": "bkl",
+            "prob": 0.3
+          }
+        ],
+        "primary_result": "clinician_review",
+        "facts": {
+          "bleeding": 0.0,
+          "high_risk_flag": 0.75,
+          "img_bkl": 0.3,
+          "img_mel": 1.0,
+          "img_nv": 0.0,
+          "itching": 0.0,
+          "low_risk_flag": 0.195,
+          "moderate_risk_flag": 0.0,
+          "needs_clinician_review": 0.5625,
+          "pain": 0.0,
+          "rapid_change": 0.0
+        },
+        "trace": [
+          {
+            "rule_id": "R_MEL_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_MEL_ALONE",
+            "premise_cf": 1.0,
+            "contrib_cf": 0.75,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.75
+          },
+          {
+            "rule_id": "R_NV_RAPID",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_BLEED",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_NV_STABLE",
+            "premise_cf": 0.0,
+            "contrib_cf": 0.0,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.0
+          },
+          {
+            "rule_id": "R_BKL_ALONE",
+            "premise_cf": 0.3,
+            "contrib_cf": 0.195,
+            "previous_conclusion_cf": 0.0,
+            "new_conclusion_cf": 0.195
+          },
+          {
+            "rule_id": "R_NEEDS_REVIEW",
+            "premise_cf": 0.75,
+            "contrib_cf": 0.5625,
+            "previous_conclusion_cf": null,
+            "new_conclusion_cf": 0.5625
+          }
+        ]
+      }
+    }
+  ]
+}
