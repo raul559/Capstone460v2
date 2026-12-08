@@ -12,7 +12,20 @@ export type ChatMessage = {
 export const ASSISTANT_REPLY =
   'Thanks for your message! The SkinAI chat service is not connected yet. Once backend integration is complete, you will be able to receive personalized educational responses.';
 
-export function createInitialMessages(imageUri?: string): ChatMessage[] {
+/**
+ * The opening messages. With an intro (the conversation's context), the
+ * assistant opens with it instead of the generic greeting.
+ */
+export function createInitialMessages(imageUri?: string, intro?: string): ChatMessage[] {
+  if (intro) {
+    return [
+      ...(imageUri
+        ? [{ id: 1, sender: 'user' as const, text: 'I would like to ask about this result.', imageUri }]
+        : []),
+      { id: 2, sender: 'assistant', text: intro },
+    ];
+  }
+
   if (imageUri) {
     return [
       {

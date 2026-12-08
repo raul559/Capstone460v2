@@ -11,9 +11,12 @@ import { SuggestionChip } from '@/components/ui/suggestion-chip';
 import { Layout, Spacing, type ThemePalette } from '@/constants/theme';
 import { ChatInputBar } from '@/features/assistant/components/chat-input-bar';
 import { ChatMessageItem } from '@/features/assistant/components/chat-message-item';
+import { ChatContextCard } from '@/features/assistant/components/chat-context-card';
 import { ChatSessionCard } from '@/features/assistant/components/chat-session-card';
 import { SUGGESTED_QUESTION } from '@/features/assistant/constants';
+import { useChatContext } from '@/features/assistant/hooks/use-chat-context';
 import { useChatMessages } from '@/features/assistant/hooks/use-chat-messages';
+import { contextIntro, contextTopic } from '@/features/assistant/utils/chat-context';
 import { useTheme } from '@/hooks/use-theme';
 
 const IOS_KEYBOARD_OFFSET = 10;
@@ -23,14 +26,16 @@ export default function ChatScreen() {
   const params = useLocalSearchParams<{
     imageUri?: string;
     analysisId?: string;
+    condition?: string;
     question?: string;
   }>();
   const imageUri = typeof params.imageUri === 'string' ? params.imageUri : undefined;
-  const aboutAnalysis = typeof params.analysisId === 'string';
+  const chat = useChatContext(params.analysisId, params.condition);
 
   const { message, setMessage, messages, sendMessage, updateFeedback } = useChatMessages(
     imageUri,
     typeof params.question === 'string' ? params.question : '',
+    chat.context ? contextIntro(chat.context) : undefined,
   );
 
   return (
@@ -67,7 +72,8 @@ export default function ChatScreen() {
           </NoticeCard>
 
           <SectionLabel label="Current session" />
-          <ChatSessionCard topic={chatTopic(aboutAnalysis, Boolean(imageUri))} />
+          <ChatSessionCard topic={contextTopic(chat.context, Boolean(imageUri))} />
+          <ChatContextCard context={chat.context} isLoading={chat.isLoading} failed={chat.failed} />
 
           <SectionLabel label="Conversation" />
           {messages.map((item) => (
@@ -88,11 +94,6 @@ export default function ChatScreen() {
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
-}
-
-function chatTopic(aboutAnalysis: boolean, hasImage: boolean) {
-  if (aboutAnalysis) return 'Questions about your result';
-  return hasImage ? 'Skin image questions' : 'Skin health questions';
 }
 
 function createStyles(colors: ThemePalette) {

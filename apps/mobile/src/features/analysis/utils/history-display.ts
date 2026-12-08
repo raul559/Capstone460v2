@@ -1,6 +1,6 @@
 import type { ApiErrorCode } from '@/api/v2-client';
 import type { AnalysisDetail, AnalysisSummary } from '@/api/analyses';
-import { riskLabels } from '@/features/analysis/utils/prediction-labels';
+import { riskLabels } from '@/constants/prediction-labels';
 import type { DisplayPrediction } from '@/features/analysis/types';
 
 export type AnalysisOutcome =

@@ -11,6 +11,8 @@ export type ChatLaunchParams = {
   imageUri?: string;
   /** The saved analysis the conversation is about. */
   analysisId?: string;
+  /** A skin condition to talk about (a class code such as "mel"), e.g. from Learn More. */
+  condition?: string;
   /** A suggested question, put in the message box for the user to send. */
   question?: string;
 };

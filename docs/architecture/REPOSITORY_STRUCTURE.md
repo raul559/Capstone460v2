@@ -299,7 +299,7 @@ that changes it lands.
 | `results.tsx` | result of the analysis just submitted, read back from the API | `analysis/[analysisId].tsx` | could merge with the saved-analysis screen, which shows the same data |
 | `analysis/[analysisId].tsx` | one saved analysis from the API: result, signed photo, delete | `analysis/[analysisId].tsx` | built (Milestone 5 read side) |
 | `history.tsx` | saved-analyses list, opened from Account > History & images | `(tabs)/history.tsx` | moving it to a tab is an open navigation decision; until then the list lives in `features/analysis/` to reuse the result cards |
-| `chat.tsx` | assistant chat, a modal opened by the floating "Ask SkinAI" bubble on every `ScreenScrollView` screen (`src/components/ask-skinai-button.tsx`, `src/utils/open-chat.ts`) and by a result's suggested questions, which pass the `analysisId` | `chat.tsx` | unchanged; connected to the API in Milestone 7 |
+| `chat.tsx` | assistant chat, a modal opened by the floating "Ask SkinAI" bubble on every `ScreenScrollView` screen (`src/components/ask-skinai-button.tsx`, `src/utils/open-chat.ts`) by a result's suggested questions (`analysisId`), and by Learn More (`condition`). The chat loads that analysis from the API, pins it, and opens with a fixed explanation of it | `chat.tsx` | unchanged; connected to the API in Milestone 7 |
 | `about.tsx` | about SkinAI and the 2-part methodology | `about.tsx` | unchanged |
 | `(tabs)/account.tsx` | account and theme | `(tabs)/profile.tsx` | when sign-in exists (Milestone 6) |
 | `(auth)/login.tsx`, `(auth)/register.tsx` | sign in and create account | `(auth)/` | built (Milestone 6) |

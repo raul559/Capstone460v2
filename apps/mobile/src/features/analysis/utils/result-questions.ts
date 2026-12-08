@@ -1,4 +1,4 @@
-import { predictionLabels } from '@/features/analysis/utils/prediction-labels';
+import { predictionLabels } from '@/constants/prediction-labels';
 
 /**
  * Suggested questions for a completed result. They ask the assistant to
