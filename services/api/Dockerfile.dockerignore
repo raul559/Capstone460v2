@@ -1,0 +1,18 @@
+# Build context for services/api/Dockerfile (built from the repo root). BuildKit
+# reads this file instead of the root .dockerignore, which the V1 images use.
+# Allow-list: send only what the API image needs, never .env files or the
+# mobile app, legacy code, or datasets.
+*
+!intelligence/
+!models/manifest.json
+!scripts/models/
+!services/api/
+
+**/.env
+**/.env.*
+**/.venv/
+**/__pycache__/
+**/*.egg-info/
+**/.pytest_cache/
+**/.ruff_cache/
+services/api/tests/

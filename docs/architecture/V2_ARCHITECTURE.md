@@ -534,6 +534,16 @@ Use SecureStore for small secrets and tokens. Do not use ordinary unencrypted st
 
 ---
 
+## Hosting
+
+The API, with the model and expert system, runs as one container; Supabase
+holds the database, photos, and sign-in; Gemini is called from the API. The
+proposed host is Google Cloud Run (1 vCPU, 2 GiB, scale to zero) in the region
+nearest Supabase: see [ADR 0006](decisions/0006-hosting-cloud-run-supabase-gemini.md)
+and Milestone 9 in [`IMPLEMENTATION_PLAN.md`](../v2/IMPLEMENTATION_PLAN.md).
+
+---
+
 ## Synchronous vs. Asynchronous Inference
 
 ### Initial V2
