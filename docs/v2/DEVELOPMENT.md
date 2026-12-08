@@ -5,6 +5,31 @@
 How to install, run, and test V2 locally. Coding rules and the list of required
 checks live in [`CODING_STANDARDS.md`](CODING_STANDARDS.md).
 
+## Start everything with one command
+
+After the one-time setup below (Node 22, Python 3.12 or 3.13, and both `.env`
+files), one command installs whatever changed, checks the database, starts the
+API, and starts the Expo dev server:
+
+```bash
+python scripts/development/start_app.py           # Expo menu: w (web), a, i, or scan the QR code
+python scripts/development/start_app.py --web     # open the web preview directly
+python scripts/development/start_app.py --phone   # Expo Go on a phone on the same Wi-Fi
+python scripts/development/start_app.py --api-only
+```
+
+- Dependencies are reinstalled only when `pyproject.toml` (API, intelligence)
+  or `package-lock.json` change, so pulling a merge that adds a package no
+  longer leaves the API unable to start.
+- The database check uses the API's own settings and fails within about 10 s
+  with a clear message (never the password) if `DATABASE_URL` is wrong or the
+  Supabase project is paused.
+- `--phone` listens on the network and points the app at this computer's IP for
+  that run only; `apps/mobile/.env` is not changed.
+- API output goes to `services/api/.venv/api-dev.log`. Ctrl+C stops both.
+
+The manual steps below are what the script runs.
+
 ## Install
 
 Mobile app (Node 22):

@@ -62,8 +62,11 @@ melanoma (mel), melanocytic nevi (nv), and vascular lesions (vasc).
 
 ## Getting started
 
-- **V2 (mobile app and API):** setup, tests, and manual testing in
-  [`docs/v2/DEVELOPMENT.md`](docs/v2/DEVELOPMENT.md).
+- **V2 (mobile app and API):** after the one-time `.env` setup in
+  [`docs/v2/DEVELOPMENT.md`](docs/v2/DEVELOPMENT.md), start everything with
+  `python scripts/development/start_app.py` (add `--web` for the browser
+  preview or `--phone` for a device on Wi-Fi). Tests and manual testing are
+  in the same guide.
 - **V1 (legacy web app):** [`docs/v1/RUN.md`](docs/v1/RUN.md).
 
 ## Contributing
