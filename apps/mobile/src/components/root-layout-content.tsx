@@ -18,7 +18,6 @@ export function RootLayoutContent() {
       <AnimatedSplashOverlay />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="upload" />
       </Stack>
     </NavigationThemeProvider>
   );

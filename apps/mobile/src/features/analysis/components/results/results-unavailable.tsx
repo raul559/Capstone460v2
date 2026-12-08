@@ -1,46 +1,32 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { useTheme } from '@/hooks/use-theme';
+import { Card } from '@/components/ui/card';
+import { FontSize, LineHeight } from '@/constants/theme';
 
+/** Shown when the stored result is missing, e.g. after a reload, so nothing looks like a result. */
 export function ResultsUnavailable() {
-  const colors = useTheme();
-
   return (
-    <View
-      style={[
-        styles.errorContainer,
-        { backgroundColor: colors.backgroundElement },
-      ]}
-    >
-      <ThemedText
-        style={[styles.errorTitle, { color: colors.text }]}
-      >
+    <Card variant="panel">
+      <ThemedText accessibilityRole="header" style={styles.title}>
         Results unavailable
       </ThemedText>
-      <ThemedText
-        style={[
-          styles.errorMessage,
-          { color: colors.textSecondary },
-        ]}
-      >
+      <ThemedText themeColor="textSecondary" style={styles.message}>
         We couldn&apos;t load your analysis. Please try again.
       </ThemedText>
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  errorContainer: {
-    padding: 20,
-    borderRadius: 16,
-    gap: 10,
+  title: {
+    fontSize: FontSize.heading,
+    lineHeight: FontSize.heading * 1.2,
+    fontWeight: 'bold',
   },
-  errorTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-  },
-  errorMessage: {
-    fontSize: 14,
+  message: {
+    fontSize: FontSize.body,
+    lineHeight: LineHeight.body,
+    fontWeight: 'normal',
   },
 });

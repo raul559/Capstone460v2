@@ -3,7 +3,7 @@
 target-version = "py312"
 line-length = 88
 extend-exclude = [
-    "legacy", "apps", "docs", "scripts/fix_upload.py",
+    "legacy", "apps", "docs",
     # Exploratory dataset notebooks; the reusable logic belongs in .py scripts.
     "scripts/models/dataset/*.ipynb",
 ]
