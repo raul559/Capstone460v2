@@ -25,3 +25,26 @@ export const HISTORY_COPY = {
   deleteFailed: "Couldn't delete it right now. Please try again.",
   notFound: 'This analysis is no longer available. It may have been deleted.',
 } as const;
+
+export const INTAKE_COPY = {
+  hint: 'The four warning-sign questions are required. Everything else is optional; tap a selected answer again to clear it.',
+  missingTitle: 'A few answers are still needed',
+  missingBody: 'Answer these before analyzing, choosing "Not sure" if you don\'t know:',
+  submit: 'Analyze photo',
+  submitting: 'Analyzing photo…',
+  failedTitle: "Couldn't analyze the photo",
+  noPhotoTitle: 'No photo selected',
+  noPhotoBody: 'Choose or take a photo first, then answer the questions.',
+  choosePhoto: 'Choose a photo',
+  signedOutTitle: 'Sign in to analyze a photo',
+  signedOutBody: 'Each analysis is saved to your account so you can review or delete it later, so analyzing needs you to be signed in.',
+  signIn: 'Sign in',
+} as const;
+
+/** Short names for the required symptom questions, shown when one is unanswered. */
+export const REQUIRED_SYMPTOM_LABELS = {
+  rapid_change: 'Recent change in size, shape, or color',
+  bleeding: 'Bleeding or crusting',
+  itching: 'Itching',
+  pain: 'Pain or tenderness',
+} as const;

@@ -157,7 +157,17 @@ layer, and response boundaries connect.
 
 ## Milestone 4 — Mobile Vertical Slice
 
-**Status: not started**
+**Status: in progress (started 2026-12-08).** Analyze now requires sign-in and
+runs photo → intake questions (`src/app/intake.tsx`, reusing the questionnaire)
+→ `POST /api/v2/analyses` → the saved-analysis screen. Remaining: a dedicated
+result screen for new analyses, removing the V1 client, and the physical-phone
+test.
+
+- [x] API client upload with idempotency and typed errors (`createAnalysis`)
+- [x] Intake step after the photo; the four symptoms required, nothing assumed
+- [x] Submission, loading and error states; signed-out and no-photo states
+- [ ] Result screen for a new analysis; remove the V1 client and results store
+- [ ] End to end on a physical iPhone and Android phone
 
 Build:
 

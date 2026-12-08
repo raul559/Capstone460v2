@@ -8,11 +8,10 @@ const PREVIEW_HEIGHT = 190;
 
 type Props = {
   imageUri: string;
-  isAnalyzing: boolean;
   onChooseImage: () => void;
 };
 
-export function SelectedImagePreview({ imageUri, isAnalyzing, onChooseImage }: Props) {
+export function SelectedImagePreview({ imageUri, onChooseImage }: Props) {
   return (
     <>
       <Image
@@ -31,7 +30,6 @@ export function SelectedImagePreview({ imageUri, isAnalyzing, onChooseImage }: P
       <ImageSourceOption
         label="Choose another image"
         icon="image"
-        disabled={isAnalyzing}
         onPress={onChooseImage}
       />
     </>

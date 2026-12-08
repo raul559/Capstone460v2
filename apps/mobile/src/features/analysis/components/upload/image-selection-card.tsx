@@ -7,13 +7,12 @@ import { useTheme } from '@/hooks/use-theme';
 
 type Props = {
   imageUri: string | null;
-  isAnalyzing: boolean;
   onChooseImage: () => void;
   onOpenCamera: () => void;
 };
 
 /** Dashed drop zone that shows the source options, or the preview once an image is chosen. */
-export function ImageSelectionCard({ imageUri, isAnalyzing, onChooseImage, onOpenCamera }: Props) {
+export function ImageSelectionCard({ imageUri, onChooseImage, onOpenCamera }: Props) {
   const styles = createStyles(useTheme());
 
   return (
@@ -21,12 +20,10 @@ export function ImageSelectionCard({ imageUri, isAnalyzing, onChooseImage, onOpe
       {imageUri ? (
         <SelectedImagePreview
           imageUri={imageUri}
-          isAnalyzing={isAnalyzing}
           onChooseImage={onChooseImage}
         />
       ) : (
         <ImageSourceOptions
-          isAnalyzing={isAnalyzing}
           onChooseImage={onChooseImage}
           onOpenCamera={onOpenCamera}
         />

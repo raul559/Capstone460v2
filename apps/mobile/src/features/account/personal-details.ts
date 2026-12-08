@@ -33,6 +33,11 @@ export const PROFILE_ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   bad_request: 'Something went wrong. Please try again.',
   not_found: 'Your account could not be found. Sign in again.',
   service_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',
+  // Photo-upload codes never come from the profile endpoints.
+  image_too_large: 'Something went wrong. Please try again.',
+  unsupported_image_type: 'Something went wrong. Please try again.',
+  invalid_image: 'Something went wrong. Please try again.',
+  model_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',
   timeout: 'That took too long. Check your connection and try again.',
   network: "Couldn't reach SkinAI. Check your connection and try again.",
   invalid_response: 'Something went wrong. Please try again.',

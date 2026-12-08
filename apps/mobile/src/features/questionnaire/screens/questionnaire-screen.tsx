@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -12,10 +13,28 @@ import { QuestionnaireComplete } from '@/features/questionnaire/components/quest
 import { QuestionnaireProgress } from '@/features/questionnaire/components/questionnaire-progress';
 import { QUESTIONNAIRE_COPY } from '@/features/questionnaire/constants';
 import { useQuestionnaireFlow } from '@/features/questionnaire/hooks/use-questionnaire-flow';
+import type { QuestionnaireAnswers } from '@/features/questionnaire/types';
 import { countAnswered } from '@/features/questionnaire/utils/questionnaire-reducer';
 
-/** Three-step guided questionnaire. Collects answers in memory only; nothing is scored. */
-export default function QuestionnaireScreen() {
+type QuestionnaireScreenProps = {
+  /** Replaces the default "how to answer" hint, e.g. when some answers are required. */
+  hint?: string;
+  /** Leaves the flow from its first step (the tab has nowhere to go back to). */
+  onExit?: () => void;
+  /** Replaces the default end of the last step; receives the current answers. */
+  renderFinish?: (answers: QuestionnaireAnswers) => ReactNode;
+};
+
+/**
+ * Three-step guided questionnaire. Collects answers in memory only. On its
+ * own (the tab) nothing is scored or sent; the analysis intake route reuses it
+ * and submits the answers with the photo through renderFinish.
+ */
+export default function QuestionnaireScreen({
+  hint = QUESTIONNAIRE_COPY.optionalHint,
+  onExit,
+  renderFinish,
+}: QuestionnaireScreenProps = {}) {
   const flow = useQuestionnaireFlow();
   const questionIds = flow.step.questions.map((question) => question.id);
 
@@ -24,7 +43,7 @@ export default function QuestionnaireScreen() {
     <ScreenScrollView key={flow.stepIndex}>
       <ScreenHeader
         title={QUESTIONNAIRE_COPY.eyebrow}
-        onBack={flow.isFirstStep ? undefined : flow.goBack}
+        onBack={flow.isFirstStep ? onExit : flow.goBack}
       />
 
       <QuestionnaireProgress
@@ -37,7 +56,7 @@ export default function QuestionnaireScreen() {
       <PageTitle title={flow.step.title} description={flow.step.description} />
 
       <ThemedText themeColor="textSecondary" style={styles.hint}>
-        {QUESTIONNAIRE_COPY.optionalHint}
+        {hint}
       </ThemedText>
 
       {flow.step.questions.map((question) => (
@@ -50,7 +69,7 @@ export default function QuestionnaireScreen() {
       ))}
 
       {flow.isLastStep ? (
-        <QuestionnaireComplete onStartOver={flow.reset} />
+        (renderFinish?.(flow.answers) ?? <QuestionnaireComplete onStartOver={flow.reset} />)
       ) : (
         <PillButton label={QUESTIONNAIRE_COPY.continueLabel} icon="arrowRight" onPress={flow.goNext} />
       )}
