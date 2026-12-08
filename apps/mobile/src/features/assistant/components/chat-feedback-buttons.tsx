@@ -1,76 +1,82 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
+import { Icon } from '@/components/ui/icon';
+import type { IconName } from '@/constants/icons';
+import { Opacity, Radius, Spacing, type ThemePalette } from '@/constants/theme';
 import type { Feedback } from '@/features/assistant/utils/chat-messages';
 import { useTheme } from '@/hooks/use-theme';
+
+const FEEDBACK_ICON_SIZE = 14;
+const FEEDBACK_BUTTON_SIZE = 28;
 
 type ChatFeedbackButtonsProps = {
   selected?: Feedback;
   onSelect: (feedback: Feedback) => void;
 };
 
-const FEEDBACK_OPTIONS = [
-  {
-    value: 'up',
-    accessibilityLabel: 'Helpful response',
-    // eslint-disable-next-line no-restricted-syntax -- TODO: replace emoji with an icon
-    symbol: '👍',
-  },
-  {
-    value: 'down',
-    accessibilityLabel: 'Unhelpful response',
-    // eslint-disable-next-line no-restricted-syntax -- TODO: replace emoji with an icon
-    symbol: '👎',
-  },
-] as const;
+const FEEDBACK_OPTIONS: readonly {
+  value: Exclude<Feedback, null>;
+  accessibilityLabel: string;
+  icon: IconName;
+}[] = [
+  { value: 'up', accessibilityLabel: 'Helpful response', icon: 'thumbsUp' },
+  { value: 'down', accessibilityLabel: 'Unhelpful response', icon: 'thumbsDown' },
+];
 
-export function ChatFeedbackButtons({
-  selected,
-  onSelect,
-}: ChatFeedbackButtonsProps) {
-  const styles = createChatFeedbackButtonsStyles(useTheme());
+export function ChatFeedbackButtons({ selected, onSelect }: ChatFeedbackButtonsProps) {
+  const colors = useTheme();
+  const styles = createStyles(colors);
 
   return (
-    <View style={styles.feedbackRow}>
-      {FEEDBACK_OPTIONS.map((option) => (
-        <Pressable
-          key={option.value}
-          accessibilityRole="button"
-          accessibilityLabel={option.accessibilityLabel}
-          accessibilityState={{
-            selected: selected === option.value,
-          }}
-          onPress={() => onSelect(option.value)}
-          style={[
-            styles.feedbackButton,
-            selected === option.value && styles.feedbackSelected,
-          ]}
-        >
-          <ThemedText style={styles.feedbackText}>{option.symbol}</ThemedText>
-        </Pressable>
-      ))}
+    <View style={styles.row}>
+      {FEEDBACK_OPTIONS.map((option) => {
+        const isSelected = selected === option.value;
+
+        return (
+          <Pressable
+            key={option.value}
+            accessibilityRole="button"
+            accessibilityLabel={option.accessibilityLabel}
+            accessibilityState={{ selected: isSelected }}
+            hitSlop={6}
+            onPress={() => onSelect(option.value)}
+            style={({ pressed }) => [
+              styles.button,
+              isSelected && styles.selected,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Icon
+              name={option.icon}
+              size={FEEDBACK_ICON_SIZE}
+              color={isSelected ? colors.onAccent : colors.textSecondary}
+            />
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 
-function createChatFeedbackButtonsStyles(colors: ThemePalette) {
+function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
-    feedbackRow: {
+    row: {
       flexDirection: 'row',
-      gap: 8,
+      gap: Spacing.two,
     },
-    feedbackButton: {
-      paddingHorizontal: 9,
-      paddingVertical: 5,
-      borderRadius: 9,
+    button: {
+      width: FEEDBACK_BUTTON_SIZE,
+      height: FEEDBACK_BUTTON_SIZE,
+      borderRadius: Radius.brand,
+      alignItems: 'center',
+      justifyContent: 'center',
       backgroundColor: colors.backgroundElement,
     },
-    feedbackSelected: {
-      backgroundColor: colors.backgroundSelected,
+    selected: {
+      backgroundColor: colors.accent,
     },
-    feedbackText: {
-      fontSize: 13,
+    pressed: {
+      opacity: Opacity.pressed,
     },
   });
 }
