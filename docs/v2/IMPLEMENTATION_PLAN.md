@@ -66,22 +66,22 @@ The following are **not** required for the first vertical slice:
 
 ## Milestone 1 — Repository Foundation
 
-**Status: in progress**
+**Status: complete (2026-12-03)**
 
 - [x] Create V2 repository structure
 - [x] Import V1 as legacy/reference code
 - [x] Add CLAUDE.md
 - [x] Add architecture documentation
-- [ ] Configure Python environment
+- [x] Configure Python environment (Python 3.12 venv; `pip install -e ".[dev]"`)
 - [x] Initialize Expo TypeScript application (pre-existing)
-- [ ] Initialize FastAPI application
+- [x] Initialize FastAPI application
 - [x] Configure test infrastructure (Jest with jest-expo for mobile, pytest for the API)
 
 Definition of Done:
 
-- [ ] Expo application runs/
-- [ ] FastAPI starts locally
-- [ ] FastAPI health endpoint responds
+- [x] Expo application runs
+- [x] FastAPI starts locally
+- [x] FastAPI health endpoint responds (`GET /api/v2/health`)
 - [x] V1 remains unchanged
 - [x] unit test commands run successfully (`npm test`, `pytest`)
 
@@ -90,16 +90,29 @@ processes, and the first FastAPI request.
 
 ## Milestone 2 — Intelligence Migration
 
-**Status: not started**
+**Status: implementation done; student walkthrough pending.** V2's expert
+system (`intelligence/expert/`, `cf-rules-v1`) and ML pipeline
+(`intelligence/ml/`, `preproc-v1`, model `resnet50-v4` pinned in
+`models/manifest.json`) match the V1 references in `tests/regression/`, except
+the intentional changes in ADR 0005. Per the Capstone Acceptance Gate, the
+milestone closes when the student can explain and reconstruct the
+behavior-sensitive core (see Student focus).
 
-- [ ] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
-- [ ] Capture V1 regression fixtures before porting:
+- [x] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
+      (`resnet50-v4`; file kept out of Git, on GitHub release `model-resnet50-v4`)
+- [x] Capture V1 regression fixtures before porting:
       CF math, rules + risk selection, and the model's 7 probabilities on test images
-- [ ] Decision record: keep or change V1's missing-intake → "no",
+      (`tests/regression/expert/`, `tests/regression/ml/`)
+- [x] Decision record: keep or change V1's missing-intake → "no",
       top-3-only evidence, and empty-prediction → low_risk
-- [ ] Port preprocessing, labels, model loading, predictor (with version constants)
-- [ ] Port CF math, evidence, rules, one risk selector (with rule-set version)
-- [ ] V2 matches V1 fixtures, except documented intentional changes
+      ([ADR 0005](../architecture/decisions/0005-v1-expert-system-port.md))
+- [x] Port preprocessing, labels, model loading, predictor (with version constants)
+      (`intelligence/ml/`, `preproc-v1`, `resnet50-v4`)
+- [x] Port CF math, evidence, rules, one risk selector (with rule-set version)
+      (`intelligence/expert/`, `cf-rules-v1`; matches the V1 reference)
+- [x] V2 matches V1 fixtures, except documented intentional changes
+      (preprocessing pixel-exact on 14 images, probabilities within 1e-5, CF
+      results exact; changes listed in ADR 0005, each with its own test)
 
 Notes: `preprocess_input` is inside the model, so V2 feeds raw 0..255 pixels.
 The CF engine is the only part that decides risk; chat blending and the ABCDE
