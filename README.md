@@ -35,10 +35,22 @@ with diagrams in
 [`V2_ARCHITECTURE_DIAGRAMS.md`](docs/architecture/V2_ARCHITECTURE_DIAGRAMS.md)
 and two pictures: the overview,
 [`V2_TECHNICAL_ARCHITECTURE.svg`](docs/architecture/V2_TECHNICAL_ARCHITECTURE.svg),
-and where each part is hosted,
-[`V2_DEPLOYMENT.svg`](docs/architecture/V2_DEPLOYMENT.svg).
+where each part is hosted,
+[`V2_DEPLOYMENT.svg`](docs/architecture/V2_DEPLOYMENT.svg), and a UML class
+diagram of the API, [`V2_API_UML.svg`](docs/architecture/V2_API_UML.svg).
 
 ![SkinAI V2 technical architecture](docs/architecture/V2_TECHNICAL_ARCHITECTURE.svg)
+
+## Limitations
+
+- The model is the V1 ResNet50, trained on HAM10000's seven classes; it has not
+  been clinically validated, and results are screening support, not diagnosis.
+- The assistant explains a saved result; it never sets or changes the risk
+  level, and conversations are not stored.
+- Deleted analyses disappear from the app at once, but the 30-day purge job
+  that removes their rows is not built yet (Milestone 5).
+- One region, scaling to zero: the first request after idle waits about 25 s.
+- Physical-phone testing (Milestones 4 and 9) is still open.
 
 ## Repository layout
 

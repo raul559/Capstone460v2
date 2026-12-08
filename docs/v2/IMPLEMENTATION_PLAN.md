@@ -219,6 +219,17 @@ The package skeleton and `services/api/.env.example` are already in place.
 Definition of Done: completed analyses can be retrieved after application
 restart.
 
+Open item (found 2026-12-08): **the 30-day purge job is not built.** The
+privacy notice (`services/privacy_notice.py`, `PURGE_WITHIN_DAYS = 30`) and
+`GET /api/v2/me/data` tell users that deleted analyses are removed within 30
+days, and `analysis_service.delete_analysis` leaves a failed photo removal for
+that job to retry. Until the job exists, soft-deleted rows stay in the
+database. Either build the job (a scheduled task that hard-deletes rows past
+30 days and retries leftover photo keys) or change the notice wording before
+real users; the notice change needs the same review as any privacy wording.
+
+- [ ] Purge job for soft-deleted analyses (DATA_MODEL.md D5)
+
 ## Milestone 6 — Identity and Authorization
 
 **Status: in progress (started early).** Provider chosen: Supabase Auth

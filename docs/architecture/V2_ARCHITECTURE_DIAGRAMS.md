@@ -10,8 +10,9 @@ file should be fixed. Folder paths follow
 Diagrams are [Mermaid](https://mermaid.js.org/) and render on GitHub and in most
 Markdown previewers. Two drawn pictures sit beside this file:
 [`V2_TECHNICAL_ARCHITECTURE.svg`](V2_TECHNICAL_ARCHITECTURE.svg) (one-page
-overview) and [`V2_DEPLOYMENT.svg`](V2_DEPLOYMENT.svg) (where each part is
-hosted). Update them with the Mermaid versions.
+overview), [`V2_DEPLOYMENT.svg`](V2_DEPLOYMENT.svg) (where each part is
+hosted), and [`V2_API_UML.svg`](V2_API_UML.svg) (UML class diagram of the API
+and `intelligence/`). Update them with the Mermaid versions.
 
 **Legend used in several diagrams**
 

@@ -239,6 +239,7 @@ skinai/
 │   │   ├── V2_ARCHITECTURE_DIAGRAMS.md   # Mermaid diagrams (companion to the brief)
 │   │   ├── V2_TECHNICAL_ARCHITECTURE.svg # one-page overview picture
 │   │   ├── V2_DEPLOYMENT.svg             # where each part is hosted (ADR 0006)
+│   │   ├── V2_API_UML.svg                # UML class diagram of the API and intelligence/
 │   │   ├── REPOSITORY_STRUCTURE.md
 │   │   ├── DATA_MODEL.md
 │   │   └── decisions/
