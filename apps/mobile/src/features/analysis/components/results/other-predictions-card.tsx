@@ -5,10 +5,10 @@ import { Card } from '@/components/ui/card';
 import { FontSize, LineHeight, Spacing, type ThemePalette } from '@/constants/theme';
 import { formatConfidencePercent, predictionLabels } from '@/features/analysis/utils/prediction-labels';
 import { useTheme } from '@/hooks/use-theme';
-import type { SkinPrediction } from '@/types/skin-analysis';
+import type { DisplayPrediction } from '@/features/analysis/types';
 
 type Props = {
-  predictions: SkinPrediction[];
+  predictions: DisplayPrediction[];
 };
 
 /** The remaining top predictions, so the primary finding is not read as certain. */

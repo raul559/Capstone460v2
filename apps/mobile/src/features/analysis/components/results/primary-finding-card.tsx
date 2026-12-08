@@ -7,13 +7,13 @@ import { FontSize, LineHeight, Radius, Shadows, Spacing, type ThemePalette } fro
 import { DEFAULT_PREDICTION_DESCRIPTION, formatConfidencePercent, predictionDescriptions, predictionLabels, riskLabels } from '@/features/analysis/utils/prediction-labels';
 import { useTheme } from '@/hooks/use-theme';
 import { RiskPill } from '@/features/analysis/components/results/risk-pill';
-import type { SkinPrediction } from '@/types/skin-analysis';
+import type { DisplayPrediction } from '@/features/analysis/types';
 
 const FINDING_TITLE_SIZE = 22;
 const CODE_BADGE_RADIUS = 6;
 
 type Props = {
-  prediction: SkinPrediction;
+  prediction: DisplayPrediction;
   riskScore: string;
 };
 

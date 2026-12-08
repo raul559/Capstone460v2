@@ -1,7 +1,7 @@
 import type { ApiErrorCode } from '@/api/v2-client';
 import type { AnalysisDetail, AnalysisSummary } from '@/api/analyses';
 import { riskLabels } from '@/features/analysis/utils/prediction-labels';
-import type { SkinPrediction } from '@/types/skin-analysis';
+import type { DisplayPrediction } from '@/features/analysis/types';
 
 export type AnalysisOutcome =
   | { kind: 'result'; riskLevel: string; label: string }
@@ -32,7 +32,7 @@ export function formatAnalysisDate(iso: string, locale?: string): string {
 }
 
 /** Saved predictions in the shape the existing result cards render. */
-export function toDisplayPredictions(detail: AnalysisDetail): SkinPrediction[] {
+export function toDisplayPredictions(detail: AnalysisDetail): DisplayPrediction[] {
   return [...detail.predictions]
     .sort((a, b) => a.rank - b.rank)
     .map((prediction) => ({ label: prediction.label, confidence: prediction.probability }));

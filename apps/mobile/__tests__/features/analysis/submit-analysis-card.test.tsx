@@ -27,7 +27,7 @@ async function renderCard(props: Partial<Parameters<typeof SubmitAnalysisCard>[0
 it('submits when the required answers are present', async () => {
   const onSubmit = await renderCard();
 
-  fireEvent.press(screen.getByText('Analyze photo'));
+  await fireEvent.press(screen.getByText('Analyze photo'));
 
   expect(onSubmit).toHaveBeenCalledTimes(1);
 });
@@ -37,7 +37,7 @@ it('names the missing required answers and does not submit', async () => {
 
   expect(screen.getByText('A few answers are still needed')).toBeTruthy();
   expect(screen.getByText(/Itching/)).toBeTruthy();
-  fireEvent.press(screen.getByText('Analyze photo'));
+  await fireEvent.press(screen.getByText('Analyze photo'));
   expect(onSubmit).not.toHaveBeenCalled();
 });
 

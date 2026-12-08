@@ -4,34 +4,34 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { PillButton } from '@/components/ui/pill-button';
 import { TextLink } from '@/components/ui/text-link';
-import { FontSize, LineHeight, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
+import { RESULT_COPY as COPY } from '@/features/analysis/constants';
 
 type Props = {
-  imageUri: string;
+  completed: boolean;
+  /** The local photo, shown in the chat; absent when the result was opened without it. */
+  imageUri?: string;
 };
 
-/** Next steps after a result: the questionnaire call to action and the chat link. */
-export function ResultActions({ imageUri }: Props) {
+/** Next steps after a new analysis. The chat is offered only for a completed result. */
+export function ResultActions({ completed, imageUri }: Props) {
   return (
     <View style={styles.container}>
-      <ThemedText themeColor="textSecondary" style={styles.prompt}>
-        Boost confidence: Complete the 1-minute symptom check to corroborate this photo scan
-      </ThemedText>
+      <ThemedText themeColor="textSecondary">{COPY.savedNote}</ThemedText>
 
       <PillButton
-        label="Begin your questionnaire"
-        icon="squareQuestion"
-        accessibilityHint="Opens the symptom questionnaire"
-        onPress={() => router.navigate('/questionnaire')}
+        label={completed ? COPY.analyzeAnother : COPY.tryAnother}
+        icon="image"
+        onPress={() => router.navigate('/scan')}
       />
 
-      <TextLink
-        label="Chat with SkinAI"
-        accessibilityHint="Opens the SkinAI learning assistant"
-        onPress={() =>
-          router.push({ pathname: '/chat', params: { imageUri } })
-        }
-      />
+      {completed ? (
+        <TextLink
+          label={COPY.chat}
+          accessibilityHint="Opens the SkinAI learning assistant"
+          onPress={() => router.push({ pathname: '/chat', params: { imageUri } })}
+        />
+      ) : null}
     </View>
   );
 }
@@ -39,11 +39,5 @@ export function ResultActions({ imageUri }: Props) {
 const styles = StyleSheet.create({
   container: {
     gap: Spacing.three,
-  },
-  prompt: {
-    fontSize: FontSize.label,
-    lineHeight: LineHeight.small,
-    fontWeight: 'bold',
-    textAlign: 'center',
   },
 });

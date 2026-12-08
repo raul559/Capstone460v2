@@ -293,9 +293,10 @@ that changes it lands.
 | Current route | Screen | Target route | When it changes |
 |---|---|---|---|
 | `(tabs)/index.tsx` | home | `(tabs)/index.tsx` | unchanged |
-| `(tabs)/questionnaire.tsx` | guided questionnaire (answers kept in memory only, not scored) | `(tabs)/questionnaire.tsx` | unchanged; answers feed `intake/` when expert-system evidence mapping lands (Milestone 4) |
-| `(tabs)/scan.tsx`, `camera.tsx` | pick or capture a photo | `(tabs)/scan.tsx`, `analysis/new.tsx` | when the intake form is added (Milestone 4) |
-| `results.tsx` | result of the last analysis (V1 flow, in memory) | `analysis/[analysisId].tsx` | when the create endpoint saves results (Milestones 3 and 5) |
+| `(tabs)/questionnaire.tsx` | guided questionnaire for practice (answers kept in memory only, not scored or sent) | `(tabs)/questionnaire.tsx` | unchanged; `intake.tsx` reuses its screen for real analyses |
+| `(tabs)/scan.tsx`, `camera.tsx` | pick or capture a photo, then continue to `intake.tsx` | `(tabs)/scan.tsx`, `analysis/new.tsx` | an open naming decision; the flow already works |
+| `intake.tsx` | the questionnaire, then upload to `POST /api/v2/analyses` (signed in only) | `analysis/new.tsx` | with the rename above |
+| `results.tsx` | result of the analysis just submitted, read back from the API | `analysis/[analysisId].tsx` | could merge with the saved-analysis screen, which shows the same data |
 | `analysis/[analysisId].tsx` | one saved analysis from the API: result, signed photo, delete | `analysis/[analysisId].tsx` | built (Milestone 5 read side) |
 | `history.tsx` | saved-analyses list, opened from Account > History & images | `(tabs)/history.tsx` | moving it to a tab is an open navigation decision; until then the list lives in `features/analysis/` to reuse the result cards |
 | `chat.tsx` | assistant chat (stack screen, opened from Home and Results) | `chat.tsx` | unchanged; connected to the API in Milestone 7 |

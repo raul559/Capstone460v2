@@ -9,7 +9,9 @@ export const ANALYSIS_ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   unsupported_image_type: 'This photo type is not supported. Use a JPG or PNG photo.',
   invalid_image:
     "This photo couldn't be read, or it is too small. Choose a clear JPG or PNG photo.",
-  validation_error: 'Some answers could not be accepted. Check them and try again.',
+  // The app checks every answer before sending, so a rejected request is not
+  // something the user can fix by changing answers; say so neutrally.
+  validation_error: GENERIC,
   model_unavailable:
     'Photo analysis is temporarily unavailable. Your photo was not analyzed; please try again later.',
   service_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',

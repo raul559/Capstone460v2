@@ -22,9 +22,9 @@ As of 2026-12-08:
 - API: accounts (`/me`), privacy notice, saved-analysis history, detail,
   photo link and delete, and `POST /api/v2/analyses` with the real model.
 - Mobile: sign-in, account screens (personal details, password, reminders,
-  data and privacy, history). The analyze flow still calls the V1 Flask
-  endpoint `POST /analyze_skin` (`EXPO_PUBLIC_API_URL`); switching it to
-  `POST /api/v2/analyses` with the intake form is Milestone 4.
+  data and privacy, history), and analysis through the V2 API: photo, intake
+  questions, `POST /api/v2/analyses`, result. Milestone 4 waits on the
+  physical-phone test.
 - `python scripts/development/start_app.py` starts the API and the app
   (`docs/v2/DEVELOPMENT.md`). CI runs lint, type checks, and tests on every
   pull request.
@@ -159,14 +159,14 @@ layer, and response boundaries connect.
 
 **Status: in progress (started 2026-12-08).** Analyze now requires sign-in and
 runs photo → intake questions (`src/app/intake.tsx`, reusing the questionnaire)
-→ `POST /api/v2/analyses` → the saved-analysis screen. Remaining: a dedicated
-result screen for new analyses, removing the V1 client, and the physical-phone
-test.
+→ `POST /api/v2/analyses` → the result screen (`/results`, read back from the
+server, failures shown as failures). The V1 client is removed. Remaining: the
+physical-phone test.
 
 - [x] API client upload with idempotency and typed errors (`createAnalysis`)
 - [x] Intake step after the photo; the four symptoms required, nothing assumed
 - [x] Submission, loading and error states; signed-out and no-photo states
-- [ ] Result screen for a new analysis; remove the V1 client and results store
+- [x] Result screen for a new analysis; remove the V1 client and results store
 - [ ] End to end on a physical iPhone and Android phone
 
 Build:

@@ -18,7 +18,7 @@ export default function IntakeRoute() {
   const { status } = useAuthSession();
   // Called before the early returns (hooks always run); it only uploads on submit.
   const submission = useSubmitAnalysis(imageUri ?? '', (analysis) =>
-    router.replace({ pathname: '/analysis/[analysisId]', params: { analysisId: analysis.id } }),
+    router.replace({ pathname: '/results', params: { analysisId: analysis.id, imageUri } }),
   );
 
   // Wait for the stored session to load rather than flash the sign-in notice.
