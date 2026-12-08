@@ -1,0 +1,17 @@
+# Builds services/api/Dockerfile on Google Cloud Build and pushes the image to
+# Artifact Registry, so the 1 GB image is never uploaded from a laptop. Run from
+# the repository root (docs/v2/DEVELOPMENT.md, "Deploy to Cloud Run"):
+#
+#   gcloud builds submit --config services/api/cloudbuild.yaml \
+#     --substitutions=_IMAGE=REGION-docker.pkg.dev/PROJECT/skinai/api:TAG .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    # BuildKit reads services/api/Dockerfile.dockerignore (the allow-list).
+    env: ["DOCKER_BUILDKIT=1"]
+    args: ["build", "-f", "services/api/Dockerfile", "-t", "${_IMAGE}", "."]
+images:
+  - "${_IMAGE}"
+options:
+  # TensorFlow's install is the slow step; a larger machine halves the build.
+  machineType: E2_HIGHCPU_8
+timeout: 1800s

@@ -28,6 +28,8 @@ the repo root:
 ```bash
 gh release download model-resnet50-v4 -D models/artifacts
 python scripts/models/verify_model_artifact.py
+# or download and check it in one step:
+python scripts/models/download_model_artifact.py
 ```
 
 The release is public because the repository is; the checksum, not the

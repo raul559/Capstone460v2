@@ -12,6 +12,7 @@ export type ApiErrorCode =
   | 'unsupported_image_type'
   | 'invalid_image'
   | 'model_unavailable'
+  | 'assistant_unavailable'
   | 'timeout'
   | 'network'
   | 'invalid_response'
@@ -44,6 +45,7 @@ const CODE_BY_STATUS: Record<number, ApiErrorCode> = {
 const SPECIFIC_SERVER_CODES: ReadonlySet<ApiErrorCode> = new Set([
   'invalid_image',
   'model_unavailable',
+  'assistant_unavailable',
 ]);
 
 type RequestOptions<T> = {

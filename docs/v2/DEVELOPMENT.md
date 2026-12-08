@@ -136,6 +136,86 @@ cd services/api
 pytest tests/integration/test_real_assistant.py -v
 ```
 
+## Deploy to Cloud Run (Milestone 9)
+
+The hosted API is the same code as on your computer, run as one container on
+Google Cloud Run ([ADR 0006](../architecture/decisions/0006-hosting-cloud-run-supabase-gemini.md)).
+Supabase (database, photos, sign-in) and Gemini (chat replies) stay where
+they are. The image is built from `services/api/Dockerfile` by **Cloud Build**,
+in Google's cloud, so Docker on your computer is not needed. The build
+downloads the model from the GitHub release named in `models/manifest.json`
+and fails if its SHA-256 does not match.
+
+Replace `PROJECT_ID` and `REGION` below. For `REGION`, pick the Google region
+nearest your Supabase project (for example Supabase `us-east-1` → `us-east4`).
+
+### One-time setup
+
+1. Install the Google Cloud CLI (`winget install Google.CloudSDK`), open a new
+   terminal, then sign in: `gcloud auth login` and
+   `gcloud config set project PROJECT_ID`.
+2. In the Cloud Console, **Billing → Budgets & alerts**: add a budget of about
+   $10 a month with email alerts. Ask the instructor about education credits.
+3. Turn on the services and create the image repository:
+
+   ```bash
+   gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
+     artifactregistry.googleapis.com secretmanager.googleapis.com
+   gcloud artifacts repositories create skinai --repository-format=docker --location=REGION
+   ```
+
+4. Create the secrets in the Console (**Security → Secret Manager → Create
+   secret**), pasting each value there so it never lands in shell history:
+   `database-url` (the API's `DATABASE_URL`, session pooler, port 5432),
+   `supabase-service-role-key`, and `gemini-api-key` (from a project with
+   billing on). `MIGRATION_DATABASE_URL` is **never** given to the service.
+5. Give the service its own account that can read only those secrets:
+
+   ```bash
+   gcloud iam service-accounts create skinai-api
+   for s in database-url supabase-service-role-key gemini-api-key; do
+     gcloud secrets add-iam-policy-binding $s \
+       --member=serviceAccount:skinai-api@PROJECT_ID.iam.gserviceaccount.com \
+       --role=roles/secretmanager.secretAccessor
+   done
+   ```
+
+### Each deploy
+
+Run database migrations first, from your computer (`alembic upgrade head` in
+`services/api`, see above). Then, from the repository root:
+
+```bash
+IMAGE=REGION-docker.pkg.dev/PROJECT_ID/skinai/api:$(git rev-parse --short HEAD)
+gcloud builds submit --config services/api/cloudbuild.yaml \
+  --ignore-file=services/api/cloudbuild.gcloudignore --region=REGION \
+  --substitutions=_IMAGE=$IMAGE .
+gcloud run deploy skinai-api --image $IMAGE --region REGION \
+  --service-account skinai-api@PROJECT_ID.iam.gserviceaccount.com \
+  --allow-unauthenticated --cpu 1 --memory 2Gi --cpu-boost \
+  --min-instances 0 --max-instances 3 --timeout 60 \
+  --set-env-vars SUPABASE_URL=https://<project-ref>.supabase.co,SUPABASE_STORAGE_BUCKET=lesion-images,SIGNED_URL_TTL_SECONDS=600,LOAD_MODEL=true,GEMINI_MODEL=gemini-3.5-flash \
+  --set-secrets DATABASE_URL=database-url:latest,SUPABASE_SERVICE_ROLE_KEY=supabase-service-role-key:latest,GEMINI_API_KEY=gemini-api-key:latest
+```
+
+`--allow-unauthenticated` is correct: the API checks Supabase sign-in tokens
+itself (ADR 0004), and Cloud Run's own sign-in would block the app.
+
+### After deploying
+
+- `curl https://<service-url>/api/v2/health` answers `{"status":"ok"}`. The
+  first call after idle waits for a cold start: about 25 s measured on
+  2026-12-08 (TensorFlow import plus model load).
+- The build uploads only what `services/api/cloudbuild.gcloudignore` allows
+  (about 90 files): never `.env` files, the mobile app, or legacy code.
+- On Windows, keep parentheses out of `gcloud` arguments such as
+  `--description`: `gcloud.cmd` hands them to the command shell, which fails.
+- Point the app at it: `EXPO_PUBLIC_API_V2_URL=https://<service-url>` in
+  `apps/mobile/.env`, then restart Expo.
+- Logs: `gcloud run services logs read skinai-api --region REGION`.
+- **Demo day:** `gcloud run services update skinai-api --region REGION --min-instances 1`
+  beforehand (no cold start, costs while on), and `--min-instances 0` after.
+
 ## Automated tests
 
 | What | Command | Where tests live |

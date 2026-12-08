@@ -16,7 +16,11 @@ import { ChatSessionCard } from '@/features/assistant/components/chat-session-ca
 import { SUGGESTED_QUESTION } from '@/features/assistant/constants';
 import { useChatContext } from '@/features/assistant/hooks/use-chat-context';
 import { useChatMessages } from '@/features/assistant/hooks/use-chat-messages';
-import { contextIntro, contextTopic } from '@/features/assistant/utils/chat-context';
+import {
+  contextIntro,
+  contextSubject,
+  contextTopic,
+} from '@/features/assistant/utils/chat-context';
 import { useTheme } from '@/hooks/use-theme';
 
 const IOS_KEYBOARD_OFFSET = 10;
@@ -32,11 +36,13 @@ export default function ChatScreen() {
   const imageUri = typeof params.imageUri === 'string' ? params.imageUri : undefined;
   const chat = useChatContext(params.analysisId, params.condition);
 
-  const { message, setMessage, messages, sendMessage, updateFeedback } = useChatMessages(
-    imageUri,
-    typeof params.question === 'string' ? params.question : '',
-    chat.context ? contextIntro(chat.context) : undefined,
-  );
+  const { message, setMessage, messages, sendMessage, retry, isReplying, updateFeedback } =
+    useChatMessages({
+      imageUri,
+      initialDraft: typeof params.question === 'string' ? params.question : '',
+      intro: chat.context ? contextIntro(chat.context) : undefined,
+      subject: contextSubject(chat.context),
+    });
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
@@ -77,7 +83,12 @@ export default function ChatScreen() {
 
           <SectionLabel label="Conversation" />
           {messages.map((item) => (
-            <ChatMessageItem key={item.id} message={item} onFeedback={updateFeedback} />
+            <ChatMessageItem
+              key={item.id}
+              message={item}
+              onFeedback={updateFeedback}
+              onRetry={retry}
+            />
           ))}
 
           <SectionLabel label="Suggested question" />
@@ -90,7 +101,12 @@ export default function ChatScreen() {
           <ProjectFooter />
         </ScrollView>
 
-        <ChatInputBar value={message} onChangeText={setMessage} onSend={sendMessage} />
+        <ChatInputBar
+          value={message}
+          onChangeText={setMessage}
+          onSend={sendMessage}
+          busy={isReplying}
+        />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

@@ -2,6 +2,7 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { IconTile } from '@/components/ui/icon-tile';
+import { TextLink } from '@/components/ui/text-link';
 import { FontSize, LineHeight, Radius, Shadows, Spacing, type ThemePalette } from '@/constants/theme';
 import { ChatFeedbackButtons } from '@/features/assistant/components/chat-feedback-buttons';
 import type { ChatMessage, Feedback } from '@/features/assistant/utils/chat-messages';
@@ -15,12 +16,15 @@ const BUBBLE_TAIL_RADIUS = 4;
 type ChatMessageItemProps = {
   message: ChatMessage;
   onFeedback: (messageId: number, feedback: Feedback) => void;
+  onRetry: (message: ChatMessage) => void;
 };
 
-export function ChatMessageItem({ message, onFeedback }: ChatMessageItemProps) {
+export function ChatMessageItem({ message, onFeedback, onRetry }: ChatMessageItemProps) {
   const colors = useTheme();
   const styles = createStyles(colors);
   const isUser = message.sender === 'user';
+  // Only a real answer can be rated; "Thinking…" and failures are not answers.
+  const isAnswer = !isUser && message.status === undefined;
 
   return (
     <View style={[styles.row, isUser && styles.userRow]}>
@@ -37,10 +41,19 @@ export function ChatMessageItem({ message, onFeedback }: ChatMessageItemProps) {
             />
           )}
 
-          <ThemedText style={[styles.text, isUser && styles.userText]}>{message.text}</ThemedText>
+          <ThemedText
+            {...statusTextProps(message.status)}
+            style={[styles.text, isUser && styles.userText]}
+          >
+            {message.text}
+          </ThemedText>
         </View>
 
-        {!isUser && (
+        {message.status === 'failed' ? (
+          <TextLink label="Try again" onPress={() => onRetry(message)} />
+        ) : null}
+
+        {isAnswer && (
           <ChatFeedbackButtons
             selected={message.feedback}
             onSelect={(feedback) => onFeedback(message.id, feedback)}
@@ -49,6 +62,12 @@ export function ChatMessageItem({ message, onFeedback }: ChatMessageItemProps) {
       </View>
     </View>
   );
+}
+
+/** "Thinking…" and failures read as status, in secondary text, announced politely. */
+function statusTextProps(status: ChatMessage['status']) {
+  if (status === undefined) return {};
+  return { themeColor: 'textSecondary' as const, accessibilityLiveRegion: 'polite' as const };
 }
 
 function createStyles(colors: ThemePalette) {

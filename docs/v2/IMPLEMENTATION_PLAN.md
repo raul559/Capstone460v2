@@ -17,14 +17,16 @@ SkinAI V1 is complete and retained as reference under `legacy/v1-flask/`,
 As of 2026-12-08:
 
 - Milestone 1 is complete. Milestones 2 and 3 are implemented and wait on the
-  student walkthrough. Milestones 4, 5, 6 and 7 are in progress; 8 and 9 have
-  not started.
+  student walkthrough. Milestones 4, 5, 6, 7 and 9 are in progress; 8 has not
+  started.
 - API: accounts (`/me`), privacy notice, saved-analysis history, detail,
   photo link and delete, and `POST /api/v2/analyses` with the real model.
 - Mobile: sign-in, account screens (personal details, password, reminders,
   data and privacy, history), and analysis through the V2 API: photo, intake
   questions, `POST /api/v2/analyses`, result. Milestone 4 waits on the
   physical-phone test.
+- Hosting: the API runs only on a developer's computer. Milestone 9 (ADR 0006,
+  proposed) hosts it on Google Cloud Run before the demo.
 - `python scripts/development/start_app.py` starts the API and the app
   (`docs/v2/DEVELOPMENT.md`). CI runs lint, type checks, and tests on every
   pull request.
@@ -242,7 +244,7 @@ Definition of Done: User A cannot access User B's analysis.
 
 **Status: in progress (started 2026-12-08).** The API side is built as ADR
 0003's first step (Gemini from `AssistantService`, no grounding, nothing
-stored). The app still shows placeholder replies until it calls the endpoint.
+stored), and the app's chat calls it.
 
 - [x] `AssistantService`, Gemini adapter, and `POST /api/v2/assistant/messages`;
   context built from the saved result under the caller's account
@@ -250,7 +252,7 @@ stored). The app still shows placeholder replies until it calls the endpoint.
   diagnose; traceable replies (provider, model, prompt version)
 - [x] Safe failures: 503 `assistant_unavailable`, fixed reply when the provider
   declines; live safety test against the real model
-- [ ] Mobile chat calls the endpoint (typing, error, and retry states)
+- [x] Mobile chat calls the endpoint (typing, error, and retry states)
 - [ ] Decide whether to store explanations (needs approval: health information)
   and whether grounding with pgvector is needed
 
@@ -281,6 +283,41 @@ Polish:
 - technical reasoning view
 - presentation demo mode
 - prepared non-identifying demo fixtures
+
+## Milestone 9 — Hosting
+
+**Status: in progress.** Deployed 2026-12-08 as `skinai-api` in `us-east5`
+(Supabase is in AWS `us-east-2`); waiting on the phone smoke test.
+Proposed in
+[ADR 0006](../architecture/decisions/0006-hosting-cloud-run-supabase-gemini.md);
+confirm the ADR with the team first. Numbered 9 so earlier references stay
+valid, but it must land **before the Milestone 8 demo**, so the app works away
+from a developer's computer.
+
+Run the existing API, with the model and expert system, as one container on
+Google Cloud Run. Supabase (database, photos, sign-in) and Gemini stay where
+they are. No change to API behavior.
+
+- [ ] Team accepts ADR 0006; Google Cloud project created with a budget alert
+  (about $10 a month) and, if available, education credits
+- [x] `services/api/Dockerfile`: installs `intelligence/` with `[inference]`,
+  copies in the model, and fails the build if its SHA-256 does not match
+  `models/manifest.json` (first built on Cloud Build 2026-12-08)
+- [x] Cloud Run service in the region nearest the Supabase project: 1 vCPU,
+  2 GiB, minimum 0 instances (1 on demo days), maximum 2 to 3, 60 s timeout
+- [x] Secrets in Secret Manager (`DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
+  `GEMINI_API_KEY`), readable only by the `skinai-api` service account;
+  `MIGRATION_DATABASE_URL` never given to the service
+- [x] Deploy steps and settings documented in `docs/v2/DEVELOPMENT.md`
+- [ ] Hosted smoke test: health check, the model loads (`resnet50-v4`), and one
+  signed-in analysis from a phone on mobile data completes and appears in
+  History
+
+Definition of Done: a phone on mobile data, away from the developer's network,
+signs in, analyzes a photo, and sees the saved result, served by the hosted API.
+
+Student focus: explain what runs where (Cloud Run, Supabase, Gemini), where each
+secret lives, and what a cold start costs.
 
 ## Deferred Until Measured Need
 

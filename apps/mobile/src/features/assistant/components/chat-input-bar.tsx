@@ -13,12 +13,14 @@ type ChatInputBarProps = {
   value: string;
   onChangeText: (text: string) => void;
   onSend: (text: string) => void;
+  /** True while a reply is on its way: one question at a time. */
+  busy?: boolean;
 };
 
-export function ChatInputBar({ value, onChangeText, onSend }: ChatInputBarProps) {
+export function ChatInputBar({ value, onChangeText, onSend, busy = false }: ChatInputBarProps) {
   const colors = useTheme();
   const styles = createStyles(colors);
-  const isEmpty = !value.trim();
+  const isEmpty = !value.trim() || busy;
 
   return (
     <View style={styles.section}>

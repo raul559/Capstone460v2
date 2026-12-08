@@ -44,7 +44,7 @@ max-statements = 25
     "PLR2004",  # literal expected values are clear in tests
     "ANN",      # test functions need no return annotations
 ]
-"scripts/models/verify_model_artifact.py" = [
+"scripts/models/{verify,download}_model_artifact.py" = [
     "T201",     # command-line tool reports the result on stdout
 ]
 "scripts/development/**" = [
