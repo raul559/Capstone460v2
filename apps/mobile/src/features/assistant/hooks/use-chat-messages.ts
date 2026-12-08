@@ -7,8 +7,9 @@ import {
   type Feedback,
 } from '@/features/assistant/utils/chat-messages';
 
-export function useChatMessages(imageUri?: string) {
-  const [message, setMessage] = useState('');
+/** initialDraft (a suggested question) starts in the message box; the user sends it. */
+export function useChatMessages(imageUri?: string, initialDraft = '') {
+  const [message, setMessage] = useState(initialDraft);
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     createInitialMessages(imageUri)
   );

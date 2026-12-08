@@ -7,11 +7,11 @@ import { NoticeCard } from '@/components/ui/notice-card';
 import { ProjectFooter } from '@/components/ui/project-footer';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { SectionLabel } from '@/components/ui/section-label';
+import { SuggestionChip } from '@/components/ui/suggestion-chip';
 import { Layout, Spacing, type ThemePalette } from '@/constants/theme';
 import { ChatInputBar } from '@/features/assistant/components/chat-input-bar';
 import { ChatMessageItem } from '@/features/assistant/components/chat-message-item';
 import { ChatSessionCard } from '@/features/assistant/components/chat-session-card';
-import { ChatSuggestion } from '@/features/assistant/components/chat-suggestion';
 import { SUGGESTED_QUESTION } from '@/features/assistant/constants';
 import { useChatMessages } from '@/features/assistant/hooks/use-chat-messages';
 import { useTheme } from '@/hooks/use-theme';
@@ -20,11 +20,18 @@ const IOS_KEYBOARD_OFFSET = 10;
 
 export default function ChatScreen() {
   const styles = createStyles(useTheme());
-  const params = useLocalSearchParams<{ imageUri?: string }>();
+  const params = useLocalSearchParams<{
+    imageUri?: string;
+    analysisId?: string;
+    question?: string;
+  }>();
   const imageUri = typeof params.imageUri === 'string' ? params.imageUri : undefined;
+  const aboutAnalysis = typeof params.analysisId === 'string';
 
-  const { message, setMessage, messages, sendMessage, updateFeedback } =
-    useChatMessages(imageUri);
+  const { message, setMessage, messages, sendMessage, updateFeedback } = useChatMessages(
+    imageUri,
+    typeof params.question === 'string' ? params.question : '',
+  );
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
@@ -60,7 +67,7 @@ export default function ChatScreen() {
           </NoticeCard>
 
           <SectionLabel label="Current session" />
-          <ChatSessionCard hasImage={Boolean(imageUri)} />
+          <ChatSessionCard topic={chatTopic(aboutAnalysis, Boolean(imageUri))} />
 
           <SectionLabel label="Conversation" />
           {messages.map((item) => (
@@ -68,7 +75,11 @@ export default function ChatScreen() {
           ))}
 
           <SectionLabel label="Suggested question" />
-          <ChatSuggestion question={SUGGESTED_QUESTION} onSelect={sendMessage} />
+          <SuggestionChip
+            question={SUGGESTED_QUESTION}
+            onSelect={sendMessage}
+            accessibilityHint="Sends this question to the assistant"
+          />
 
           <ProjectFooter />
         </ScrollView>
@@ -77,6 +88,11 @@ export default function ChatScreen() {
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
+}
+
+function chatTopic(aboutAnalysis: boolean, hasImage: boolean) {
+  if (aboutAnalysis) return 'Questions about your result';
+  return hasImage ? 'Skin image questions' : 'Skin health questions';
 }
 
 function createStyles(colors: ThemePalette) {

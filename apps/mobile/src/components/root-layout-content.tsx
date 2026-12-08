@@ -18,6 +18,7 @@ export function RootLayoutContent() {
       <AnimatedSplashOverlay />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="chat" options={{ presentation: 'modal' }} />
       </Stack>
     </NavigationThemeProvider>
   );

@@ -54,6 +54,9 @@ export const RESULT_COPY = {
   title: 'Your analysis',
   analyzeAnother: 'Analyze another photo',
   tryAnother: 'Try another photo',
-  chat: 'Chat with SkinAI',
+  askTitle: 'Questions about this result?',
+  askBody:
+    "Ask SkinAI's learning assistant to explain it. The assistant explains your result; it never changes it or gives a diagnosis.",
+  askHint: 'Opens the SkinAI chat with this question ready to send',
   savedNote: 'Saved to your history, where you can review or delete it.',
 } as const;

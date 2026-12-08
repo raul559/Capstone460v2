@@ -7,20 +7,22 @@ import { useTheme } from '@/hooks/use-theme';
 
 const CHEVRON_SIZE = 18;
 
-type ChatSuggestionProps = {
+type SuggestionChipProps = {
   question: string;
   onSelect: (question: string) => void;
+  /** What happens on tap, for screen readers (sends it, or opens the chat with it). */
+  accessibilityHint: string;
 };
 
-/** Tappable suggested question that sends itself as the next message. */
-export function ChatSuggestion({ question, onSelect }: ChatSuggestionProps) {
+/** Tappable suggested question, e.g. in the chat or under a result. */
+export function SuggestionChip({ question, onSelect, accessibilityHint }: SuggestionChipProps) {
   const colors = useTheme();
   const styles = createStyles(colors);
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityHint="Sends this question to the assistant"
+      accessibilityHint={accessibilityHint}
       onPress={() => onSelect(question)}
       style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
     >

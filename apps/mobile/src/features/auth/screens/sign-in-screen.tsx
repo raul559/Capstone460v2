@@ -15,7 +15,7 @@ export default function SignInScreen() {
   const { form, submit, submitError } = useSignInForm();
 
   return (
-    <ScreenScrollView withBottomInset>
+    <ScreenScrollView withBottomInset showAskButton={false}>
       <ScreenHeader title={SIGN_IN_COPY.eyebrow} />
       <PageTitle title={SIGN_IN_COPY.title} description={SIGN_IN_COPY.description} />
 

@@ -5,6 +5,7 @@ import { ScreenHeader } from '@/components/ui/screen-header';
 import { ScreenScrollView } from '@/components/ui/screen-scroll-view';
 import { SavedAnalysisDetails } from '@/features/analysis/components/history/saved-analysis-details';
 import { SavedAnalysisStatus } from '@/features/analysis/components/history/saved-analysis-status';
+import { AskAboutResultCard } from '@/features/analysis/components/results/ask-about-result-card';
 import { ResultActions } from '@/features/analysis/components/results/result-actions';
 import { RESULT_COPY as COPY } from '@/features/analysis/constants';
 import { useSavedAnalysis } from '@/features/analysis/hooks/use-saved-analysis';
@@ -19,9 +20,14 @@ const backToAnalyze = () => router.navigate('/scan');
 export default function ResultsScreen() {
   const { analysisId, imageUri } = useLocalSearchParams<{ analysisId?: string; imageUri?: string }>();
   const { analysis, image, isValidId } = useSavedAnalysis(analysisId);
+  const completed = analysis.data?.status === 'completed';
 
   return (
-    <ScreenScrollView withBottomInset>
+    // The bubble opens the chat about this analysis only once it completed.
+    <ScreenScrollView
+      withBottomInset
+      chatParams={completed && analysisId ? { analysisId, imageUri } : undefined}
+    >
       <ScreenHeader title={COPY.eyebrow} onBack={backToAnalyze} />
       <PageTitle title={COPY.title} />
       <SavedAnalysisStatus
@@ -38,7 +44,8 @@ export default function ResultsScreen() {
             image={image.data}
             imageFailed={image.isError}
           />
-          <ResultActions completed={analysis.data.status === 'completed'} imageUri={imageUri} />
+          {completed ? <AskAboutResultCard analysis={analysis.data} imageUri={imageUri} /> : null}
+          <ResultActions completed={completed} />
         </>
       ) : null}
     </ScreenScrollView>

@@ -6,6 +6,7 @@ import { ScreenHeader } from '@/components/ui/screen-header';
 import { ScreenScrollView } from '@/components/ui/screen-scroll-view';
 import { TextLink } from '@/components/ui/text-link';
 import { HISTORY_COPY as COPY } from '@/features/analysis/constants';
+import { AskAboutResultCard } from '@/features/analysis/components/results/ask-about-result-card';
 import { SavedAnalysisDetails } from '@/features/analysis/components/history/saved-analysis-details';
 import { SavedAnalysisStatus } from '@/features/analysis/components/history/saved-analysis-status';
 import { useDeleteAnalysis } from '@/features/analysis/hooks/use-delete-analysis';
@@ -19,9 +20,10 @@ export default function SavedAnalysisScreen() {
   const { analysisId: id } = useLocalSearchParams<{ analysisId: string }>();
   const { analysis, image, isValidId } = useSavedAnalysis(id);
   const remove = useDeleteAnalysis(id ?? '', backToHistory);
+  const completed = analysis.data?.status === 'completed';
 
   return (
-    <ScreenScrollView withBottomInset>
+    <ScreenScrollView withBottomInset chatParams={completed && id ? { analysisId: id } : undefined}>
       <ScreenHeader title={COPY.detailEyebrow} onBack={backToHistory} />
       <SavedAnalysisStatus
         isValidId={isValidId}
@@ -38,6 +40,7 @@ export default function SavedAnalysisScreen() {
             image={image.data}
             imageFailed={image.isError}
           />
+          {completed ? <AskAboutResultCard analysis={analysis.data} /> : null}
           {remove.failed ? <NoticeCard title={COPY.delete}>{COPY.deleteFailed}</NoticeCard> : null}
           <TextLink
             label={remove.isDeleting ? COPY.deleting : COPY.delete}
