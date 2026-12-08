@@ -33,12 +33,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e "services/api[dev]"
+      # The API imports intelligence/ (Milestone 3). Without the [inference]
+      # extra there is no TensorFlow: tests that run the real model skip.
+      - run: pip install -e intelligence -e "services/api[dev]"
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
         working-directory: services/api
-      # Cross-system regression tests (tests/README.md). NumPy and Pillow are
-      # enough: the tests that run the model skip without TensorFlow.
-      - run: pip install -r intelligence/requirements.txt
+      # Cross-system regression tests (tests/README.md).
       - run: pytest tests/regression

@@ -29,7 +29,7 @@ it, or to regenerate the fixture, use V1's runtime (Python 3.12):
 
 ```bash
 py -3.12 -m venv intelligence/.venv     # short path: TensorFlow's files hit Windows' path limit
-intelligence/.venv/Scripts/python -m pip install tensorflow==2.20.0 keras==3.13.2 numpy==2.3.4 pillow==12.0.0 pytest
+intelligence/.venv/Scripts/python -m pip install -e "intelligence[inference]" pytest
 gh release download model-resnet50-v4 -D models/artifacts
 intelligence/.venv/Scripts/python -m pytest tests/regression          # verify
 intelligence/.venv/Scripts/python tests/regression/ml/v1_model_reference.py   # regenerate

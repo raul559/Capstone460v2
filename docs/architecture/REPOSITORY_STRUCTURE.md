@@ -117,12 +117,14 @@ skinai/
 │       │   │   ├── dependencies.py
 │       │   │   └── routes/
 │       │   │       ├── health.py
-│       │   │       ├── analyses.py
+│       │   │       ├── analyses.py        # saved analyses, owner-scoped (list, detail, image link, delete)
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
-│       │   │       └── me.py              # signed-in user's account (GET /me, PUT /me/profile)
+│       │   │       ├── privacy.py         # public data notice (GET /privacy)
+│       │   │       └── me.py              # signed-in user's account (/me, /me/profile, /me/data)
 │       │   ├── schemas/
 │       │   │   ├── me.py
+│       │   │   ├── privacy.py
 │       │   │   ├── analysis.py
 │       │   │   ├── intake.py
 │       │   │   ├── prediction.py
@@ -131,6 +133,8 @@ skinai/
 │       │   │   └── common.py
 │       │   ├── services/
 │       │   │   ├── user_service.py
+│       │   │   ├── privacy_notice.py      # versioned data notice content (sources: ADRs, DATA_MODEL)
+│       │   │   ├── data_inventory_service.py
 │       │   │   ├── analysis_service.py
 │       │   │   ├── report_service.py
 │       │   │   ├── assistant_service.py
@@ -139,6 +143,7 @@ skinai/
 │       │   │   ├── analysis_repository.py
 │       │   │   ├── prediction_repository.py
 │       │   │   ├── user_repository.py
+│       │   │   ├── data_inventory_repository.py
 │       │   │   ├── report_repository.py
 │       │   │   └── conversation_repository.py
 │       │   ├── db/
@@ -175,8 +180,7 @@ skinai/
 │       └── pyproject.toml
 │
 ├── intelligence/
-│   ├── requirements.txt            # NumPy, Pillow (pinned for pixel-exact preprocessing)
-│   ├── requirements-inference.txt  # adds TensorFlow/Keras to run the model
+│   ├── pyproject.toml          # package skinai-intelligence; [inference] extra adds TensorFlow
 │   ├── ml/
 │   │   ├── __init__.py
 │   │   ├── predictor.py
@@ -632,8 +636,10 @@ Create deeper directories when the corresponding functionality is implemented.
 
 Exception: the persistence and storage packages in `services/api/app/`
 (`core/`, `db/`, `db/models/`, `repositories/`, `services/`, `integrations/`,
-`integrations/storage/`) exist early as docstring-only placeholders, so their
-boundaries are fixed before Milestone 5. See
+`integrations/storage/`) were created early so their boundaries were fixed
+before Milestone 5. `integrations/storage/` now holds the `ImageStorage`
+interface and its Supabase adapter; `migrations/` and `alembic.ini` hold the
+Alembic baseline. See
 [ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 ---

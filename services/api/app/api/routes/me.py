@@ -2,7 +2,8 @@ from fastapi import APIRouter
 
 from app.api.dependencies import CurrentUser, DbSession
 from app.schemas.me import MeResponse, ProfileUpdate
-from app.services import user_service
+from app.schemas.privacy import MyDataInventory
+from app.services import data_inventory_service, user_service
 
 router = APIRouter(prefix="/me", tags=["account"])
 
@@ -19,3 +20,9 @@ def update_my_profile(
 ) -> MeResponse:
     """Replace the signed-in user's first and last name."""
     return user_service.update_profile(session, user, update)
+
+
+@router.get("/data")
+def read_my_data(user: CurrentUser, session: DbSession) -> MyDataInventory:
+    """What SkinAI holds about the signed-in user, as facts and counts."""
+    return data_inventory_service.get_my_data(session, user)

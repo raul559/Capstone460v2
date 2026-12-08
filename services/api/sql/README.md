@@ -11,9 +11,11 @@ what exists in the database; the schema design itself is
 | `0003_intake_family_history.sql` | `intake_responses.family_history` (`yes`, `no`, `not_sure`; approved under D3) |
 | `0004_user_profiles.sql` | `user_profiles` with optional first and last name, separate from health data (approved under D3) |
 
-When Alembic is added, its first revision executes these files, and databases
-that already ran them are marked with `alembic stamp head`. After that, every
-schema change is a normal Alembic revision; do not edit these files.
+Alembic's first revision, `migrations/versions/0001_baseline.py`, stands for
+these files and changes nothing. They create roles, which need the Supabase
+admin rather than the migrator, so a new database runs them here first, and
+every database is then recorded with `alembic stamp 0001_baseline`. After that,
+every schema change is a normal Alembic revision; do not edit these files.
 
 Never add passwords or keys here. Enable a role's login privately in the
 Supabase SQL editor (see the header of `0001_initial_schema.sql`).

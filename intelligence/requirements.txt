@@ -1,5 +1,0 @@
-# Runtime for intelligence/ without the model: preprocessing and its tests.
-# Pinned to V1's versions: a different Pillow can resize differently and break
-# the pixel-exact match with tests/regression/ml/fixtures (preproc-v1).
-numpy==2.3.4
-pillow==12.0.0

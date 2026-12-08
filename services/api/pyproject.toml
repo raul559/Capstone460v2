@@ -14,12 +14,16 @@ dependencies = [
     "sqlalchemy>=2.0.36",
     "psycopg[binary]>=3.2",
     "pyjwt[crypto]>=2.10",  # ES256 verification of Supabase Auth tokens (ADR 0004)
+    "httpx2>=2.16",  # Supabase Storage adapter; also what Starlette's TestClient uses
+    "alembic>=1.14",  # schema migrations (DATA_MODEL.md)
+    "python-multipart>=0.0.20",  # multipart image uploads (POST /analyses)
+    # Also needs skinai-intelligence from ../../intelligence, which pip cannot
+    # name portably here: install both (docs/v2/DEVELOPMENT.md).
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
-    "httpx>=0.27",  # required by FastAPI's TestClient
     "ruff>=0.8",
 ]
 

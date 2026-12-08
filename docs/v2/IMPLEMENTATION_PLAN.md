@@ -66,22 +66,22 @@ The following are **not** required for the first vertical slice:
 
 ## Milestone 1 — Repository Foundation
 
-**Status: in progress**
+**Status: complete (2026-12-03)**
 
 - [x] Create V2 repository structure
 - [x] Import V1 as legacy/reference code
 - [x] Add CLAUDE.md
 - [x] Add architecture documentation
-- [ ] Configure Python environment
+- [x] Configure Python environment (Python 3.12 venv; `pip install -e ".[dev]"`)
 - [x] Initialize Expo TypeScript application (pre-existing)
-- [ ] Initialize FastAPI application
+- [x] Initialize FastAPI application
 - [x] Configure test infrastructure (Jest with jest-expo for mobile, pytest for the API)
 
 Definition of Done:
 
-- [ ] Expo application runs/
-- [ ] FastAPI starts locally
-- [ ] FastAPI health endpoint responds
+- [x] Expo application runs
+- [x] FastAPI starts locally
+- [x] FastAPI health endpoint responds (`GET /api/v2/health`)
 - [x] V1 remains unchanged
 - [x] unit test commands run successfully (`npm test`, `pytest`)
 
@@ -167,7 +167,12 @@ flow, not just assemble screens around a working API call.
 
 ## Milestone 5 — Persistence
 
-**Status: not started**
+**Status: in progress.** Schema, accounts and profiles (`/api/v2/me`), the
+private-storage adapter, and the Alembic baseline are in place. The read side
+of saved analyses (history list, detail with an ownership check, signed photo
+link, delete) is being built before Milestone 3's create endpoint, because it
+depends only on the schema and storage; tests create and roll back their own
+rows rather than showing invented results.
 
 Add:
 
