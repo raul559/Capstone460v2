@@ -23,6 +23,7 @@ skinai/
     ├── architecture/
     │   ├── V2_ARCHITECTURE.md
     │   ├── REPOSITORY_STRUCTURE.md
+    │   ├── DATA_MODEL.md
     │   └── decisions/
     ├── v1/
     └── v2/
@@ -37,6 +38,7 @@ Use each document for one purpose:
 - `README.md`: human entry point, development setup, and common commands.
 - `V2_ARCHITECTURE.md`: V2 system design and technology architecture.
 - `REPOSITORY_STRUCTURE.md`: source-code ownership, directory structure, and dependency boundaries.
+- `DATA_MODEL.md`: PostgreSQL schema (tables, constraints, indexes, roles) and its scalability principles; updated with every migration.
 - `IMPLEMENTATION_PLAN.md`: current migration/build sequence and milestone status.
 - `CODING_STANDARDS.md`: project coding rules, check commands, and the review checklist.
 - `docs/architecture/decisions/`: architecture decision records for important choices and reversals.
@@ -70,15 +72,20 @@ skinai/
 │   │   │   │   ├── (tabs)/
 │   │   │   │   │   ├── _layout.tsx
 │   │   │   │   │   ├── index.tsx
+│   │   │   │   │   ├── questionnaire.tsx
 │   │   │   │   │   ├── scan.tsx
 │   │   │   │   │   ├── history.tsx
 │   │   │   │   │   └── profile.tsx
+│   │   │   │   ├── about.tsx
+│   │   │   │   ├── chat.tsx
 │   │   │   │   └── analysis/
 │   │   │   │       ├── new.tsx
 │   │   │   │       └── [analysisId].tsx
 │   │   │   ├── api/
 │   │   │   ├── components/
+│   │   │   │   └── ui/                # shared, feature-agnostic building blocks
 │   │   │   ├── features/
+│   │   │   │   ├── about/
 │   │   │   │   ├── account/
 │   │   │   │   ├── auth/
 │   │   │   │   ├── camera/
@@ -86,6 +93,7 @@ skinai/
 │   │   │   │   ├── analysis/
 │   │   │   │   ├── history/
 │   │   │   │   ├── home/
+│   │   │   │   ├── questionnaire/
 │   │   │   │   └── assistant/
 │   │   │   ├── hooks/
 │   │   │   ├── providers/
@@ -115,8 +123,9 @@ skinai/
 │       │   │       ├── analyses.py
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
-│       │   │       └── users.py
+│       │   │       └── me.py              # signed-in user's account (GET /me, PUT /me/profile)
 │       │   ├── schemas/
+│       │   │   ├── me.py
 │       │   │   ├── analysis.py
 │       │   │   ├── intake.py
 │       │   │   ├── prediction.py
@@ -124,6 +133,7 @@ skinai/
 │       │   │   ├── conversation.py
 │       │   │   └── common.py
 │       │   ├── services/
+│       │   │   ├── user_service.py
 │       │   │   ├── analysis_service.py
 │       │   │   ├── report_service.py
 │       │   │   ├── assistant_service.py
@@ -139,6 +149,7 @@ skinai/
 │       │   │   ├── session.py
 │       │   │   └── models/
 │       │   │       ├── user.py
+│       │   │       ├── user_profile.py
 │       │   │       ├── analysis.py
 │       │   │       ├── intake.py
 │       │   │       ├── prediction.py
@@ -158,6 +169,7 @@ skinai/
 │       │       └── assistant/
 │       ├── migrations/
 │       │   └── versions/
+│       ├── sql/                       # pre-Alembic baseline SQL; run by the first revision
 │       ├── tests/
 │       │   ├── unit/
 │       │   └── integration/
@@ -213,6 +225,7 @@ skinai/
 │   ├── architecture/
 │   │   ├── V2_ARCHITECTURE.md
 │   │   ├── REPOSITORY_STRUCTURE.md
+│   │   ├── DATA_MODEL.md
 │   │   └── decisions/
 │   ├── v1/
 │   └── v2/
@@ -264,15 +277,20 @@ Contains routes only (Expo Router, resolved relative to `src/` per
 its feature, for example
 `export { default } from '@/features/analysis/screens/upload-screen';`.
 
-The target tree above shows the planned routes. Today's routes map to them as
-follows; rename a route when the milestone that changes it lands.
+The target tree above shows the planned routes. The bottom tab bar (Home,
+Questionnaire, Analyze, Account) is defined once in
+`src/constants/app-tabs.ts` and shared by the native and web tab layouts.
+Today's routes map to the target as follows; rename a route when the milestone
+that changes it lands.
 
 | Current route | Screen | Target route | When it changes |
 |---|---|---|---|
 | `(tabs)/index.tsx` | home | `(tabs)/index.tsx` | unchanged |
-| `upload.tsx`, `camera.tsx` | pick or capture a photo | `(tabs)/scan.tsx`, `analysis/new.tsx` | when the intake form is added (Milestone 4) |
+| `(tabs)/questionnaire.tsx` | guided questionnaire (answers kept in memory only, not scored) | `(tabs)/questionnaire.tsx` | unchanged; answers feed `intake/` when expert-system evidence mapping lands (Milestone 4) |
+| `(tabs)/scan.tsx`, `camera.tsx` | pick or capture a photo | `(tabs)/scan.tsx`, `analysis/new.tsx` | when the intake form is added (Milestone 4) |
 | `results.tsx` | result of the last analysis | `analysis/[analysisId].tsx` | when results are stored and fetched by id (Milestone 5) |
-| `(tabs)/explore.tsx` | assistant chat | not in the target tree yet | when the assistant is connected (Milestone 7) |
+| `chat.tsx` | assistant chat (stack screen, opened from Home and Results) | `chat.tsx` | unchanged; connected to the API in Milestone 7 |
+| `about.tsx` | about SkinAI and the 2-part methodology | `about.tsx` | unchanged |
 | `(tabs)/account.tsx` | account and theme | `(tabs)/profile.tsx` | when sign-in exists (Milestone 6) |
 | none | | `(tabs)/history.tsx`, `(auth)/` | not built yet (Milestones 5 and 6) |
 
@@ -290,7 +308,9 @@ features/<feature>/
 │                 gets crowded (for example components/upload/, components/results/)
 ├── hooks/        use-<name>.ts: state, effects, and handlers
 ├── stores/       state shared between screens
-└── utils/        pure helpers, constants, and lookup tables
+├── utils/        pure helpers and lookup tables
+├── constants.ts  user-facing copy and option lists owned by the feature
+└── types.ts      types shared inside the feature
 ```
 
 Each component keeps its styles at the bottom of its own file
@@ -300,7 +320,11 @@ when styles depend on the theme), as in the React Native docs.
 Import files directly (`@/features/analysis/hooks/use-image-upload`). Do not
 add `index.ts` barrel files; in React Native they slow bundling and invite
 circular imports. Code used by more than one feature moves to `src/components/`,
-`src/hooks/`, or `src/utils/`.
+`src/hooks/`, or `src/utils/`. Shared UI building blocks (`Card`, `NoticeCard`,
+`PillButton`, `ScreenHeader`, `ScreenScrollView`, `SectionLabel`, and so on)
+live in `src/components/ui/`; theme tokens (colors, type scale, radii, layout
+sizes, shadows, opacity) live in `src/constants/theme.ts`, and the icon map in
+`src/constants/icons.ts`.
 
 ### `apps/mobile/src/api/`
 
@@ -616,6 +640,12 @@ skinai/
 ```
 
 Create deeper directories when the corresponding functionality is implemented.
+
+Exception: the persistence and storage packages in `services/api/app/`
+(`core/`, `db/`, `db/models/`, `repositories/`, `services/`, `integrations/`,
+`integrations/storage/`) exist early as docstring-only placeholders, so their
+boundaries are fixed before Milestone 5. See
+[ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 ---
 

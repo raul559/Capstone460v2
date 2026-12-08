@@ -198,106 +198,13 @@ flowchart LR
 
 ## 5. Data model
 
-From the brief's "Recommended Data Model". UUIDs for every externally visible
-ID; images live in object storage and are referenced by key.
-
-```mermaid
-erDiagram
-    USER ||--o{ ANALYSIS : owns
-    USER ||--o{ CONVERSATION : starts
-    ANALYSIS ||--|| INTAKE_RESPONSE : has
-    ANALYSIS ||--o{ PREDICTION : "has top-K"
-    ANALYSIS ||--o| EXPERT_SYSTEM_RESULT : produces
-    ANALYSIS ||--o| REPORT : "summarized by"
-    ANALYSIS ||--o{ CONVERSATION : "discussed in"
-    CONVERSATION ||--o{ CONVERSATION_MESSAGE : contains
-
-    USER {
-        uuid id PK
-        string identity_provider_subject
-        string email
-        string role
-        datetime created_at
-        datetime updated_at
-    }
-    ANALYSIS {
-        uuid id PK
-        uuid user_id FK
-        string status
-        string risk_level
-        string model_version
-        string rule_set_version
-        string preprocessing_version
-        string image_object_key
-        string image_mime_type
-        string image_checksum
-        datetime created_at
-        datetime completed_at
-        string failure_code
-    }
-    INTAKE_RESPONSE {
-        uuid id PK
-        uuid analysis_id FK
-        int age
-        string sex_at_birth
-        string body_location
-        int duration_days
-        bool rapid_change
-        bool bleeding
-        bool itching
-        bool pain
-        string fitzpatrick_type
-        string medical_history
-        string medications
-        string sun_exposure
-        datetime created_at
-    }
-    PREDICTION {
-        uuid id PK
-        uuid analysis_id FK
-        string label
-        float probability
-        int rank
-    }
-    EXPERT_SYSTEM_RESULT {
-        uuid id PK
-        uuid analysis_id FK
-        string primary_result
-        float needs_clinician_review_cf
-        float high_risk_cf
-        float moderate_risk_cf
-        float low_risk_cf
-        json reasoning_trace_json
-        datetime created_at
-    }
-    REPORT {
-        uuid id PK
-        uuid analysis_id FK
-        uuid user_id FK
-        string status
-        string clinician_note
-        uuid clinician_note_author_id
-        datetime clinician_note_updated_at
-        datetime created_at
-    }
-    CONVERSATION {
-        uuid id PK
-        uuid user_id FK
-        uuid analysis_id FK
-        string status
-        datetime created_at
-        datetime updated_at
-    }
-    CONVERSATION_MESSAGE {
-        uuid id PK
-        uuid conversation_id FK
-        string role
-        string content
-        string provider
-        string model
-        datetime created_at
-    }
-```
+The full schema (tables, columns, constraints, indexes, roles, and the
+scalability principles behind them) is defined in
+[`DATA_MODEL.md`](DATA_MODEL.md), the single source of truth. Milestone 5
+creates `users`, `analyses`, `intake_responses`, `predictions`, and
+`expert_results`; explanations, conversations, and reports are added in their
+own milestones. UUIDs identify everything the API exposes; images live in
+object storage and are referenced by key.
 
 ---
 
