@@ -1,4 +1,6 @@
-import { StyleSheet, View } from 'react-native';
+
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { FontSize, LineHeight, Radius, Shadows, Spacing, type ThemePalette } from '@/constants/theme';
@@ -52,6 +54,24 @@ export function PrimaryFindingCard({ prediction, riskScore }: Props) {
       <ThemedText style={styles.learnMore}>
         Preliminary AI finding · Not a diagnosis
       </ThemedText>
+
+      <Pressable
+        accessibilityRole="button"
+        onPress={() =>
+          router.push({
+            pathname: '/learn-more',
+            params: { code },
+          })
+        }
+        style={({ pressed }) => [
+          styles.learnMoreButton,
+          pressed && styles.buttonPressed,
+        ]}
+      >
+        <ThemedText style={styles.learnMoreButtonText}>
+          Learn More about this condition →
+        </ThemedText>
+      </Pressable>
     </View>
   );
 }
@@ -122,6 +142,22 @@ function createStyles(colors: ThemePalette) {
     learnMore: {
       color: colors.textSecondary,
       fontSize: 11,
+      marginBottom: 14,
+    },
+    learnMoreButton: {
+      backgroundColor: colors.accent,
+      borderRadius: 10,
+      paddingVertical: 12,
+      paddingHorizontal: 14,
+      alignItems: 'center',
+    },
+    learnMoreButtonText: {
+      color: colors.white,
+      fontSize: 13,
+      fontWeight: 'bold',
+    },
+    buttonPressed: {
+      opacity: 0.75,
     },
   });
 }
