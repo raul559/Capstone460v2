@@ -61,50 +61,53 @@ skinai/
 ├── .env.example
 │
 ├── apps/
-│   ├── mobile/
-│   │   ├── src/
-│   │   │   ├── app/                   # Expo Router routes (src-relative root, see tsconfig "@/*")
-│   │   │   │   ├── _layout.tsx
-│   │   │   │   ├── (auth)/
-│   │   │   │   │   ├── _layout.tsx
-│   │   │   │   │   ├── login.tsx
-│   │   │   │   │   └── register.tsx
-│   │   │   │   ├── (tabs)/
-│   │   │   │   │   ├── _layout.tsx
-│   │   │   │   │   ├── index.tsx
-│   │   │   │   │   ├── scan.tsx
-│   │   │   │   │   ├── history.tsx
-│   │   │   │   │   └── profile.tsx
-│   │   │   │   └── analysis/
-│   │   │   │       ├── new.tsx
-│   │   │   │       └── [analysisId].tsx
-│   │   │   ├── api/
-│   │   │   ├── components/
-│   │   │   ├── features/
-│   │   │   │   ├── account/
-│   │   │   │   ├── auth/
-│   │   │   │   ├── camera/
-│   │   │   │   ├── intake/
-│   │   │   │   ├── analysis/
-│   │   │   │   ├── history/
-│   │   │   │   ├── home/
-│   │   │   │   └── assistant/
-│   │   │   ├── hooks/
-│   │   │   ├── providers/
-│   │   │   ├── schemas/
-│   │   │   ├── types/
-│   │   │   ├── constants/
-│   │   │   └── utils/
-│   │   ├── assets/
-│   │   ├── __tests__/
-│   │   ├── app.json
-│   │   ├── eas.json
-│   │   ├── package.json
-│   │   └── tsconfig.json
-│   │
-│   └── web-v1/
-│       ├── README.md
-│       └── ...
+│   └── mobile/
+│       ├── src/
+│       │   ├── app/                   # Expo Router routes (src-relative root, see tsconfig "@/*")
+│       │   │   ├── _layout.tsx
+│       │   │   ├── (auth)/
+│       │   │   │   ├── _layout.tsx
+│       │   │   │   ├── login.tsx
+│       │   │   │   └── register.tsx
+│       │   │   ├── (tabs)/
+│       │   │   │   ├── _layout.tsx
+│       │   │   │   ├── index.tsx
+│       │   │   │   ├── questionnaire.tsx
+│       │   │   │   ├── scan.tsx
+│       │   │   │   ├── history.tsx
+│       │   │   │   └── profile.tsx
+│       │   │   ├── about.tsx
+│       │   │   ├── chat.tsx
+│       │   │   └── analysis/
+│       │   │       ├── new.tsx
+│       │   │       └── [analysisId].tsx
+│       │   ├── api/
+│       │   ├── components/
+│       │   │   └── ui/                # shared, feature-agnostic building blocks
+│       │   ├── features/
+│       │   │   ├── about/
+│       │   │   ├── account/
+│       │   │   ├── auth/
+│       │   │   ├── camera/
+│       │   │   ├── intake/
+│       │   │   ├── analysis/
+│       │   │   ├── history/
+│       │   │   ├── home/
+│       │   │   ├── learn-more/
+│       │   │   ├── questionnaire/
+│       │   │   └── assistant/
+│       │   ├── hooks/
+│       │   ├── providers/
+│       │   ├── schemas/
+│       │   ├── types/
+│       │   ├── constants/
+│       │   └── utils/
+│       ├── assets/
+│       ├── __tests__/
+│       ├── app.json
+│       ├── eas.json
+│       ├── package.json
+│       └── tsconfig.json
 │
 ├── services/
 │   └── api/
@@ -206,8 +209,10 @@ skinai/
 │   ├── v1-node/
 │   │   ├── README.md
 │   │   └── ...
-│   └── v1-flask/
-│       ├── README.md
+│   ├── v1-flask/
+│   │   ├── README.md
+│   │   └── ...
+│   └── v1-web/
 │       └── ...
 │
 ├── tests/
@@ -276,15 +281,20 @@ Contains routes only (Expo Router, resolved relative to `src/` per
 its feature, for example
 `export { default } from '@/features/analysis/screens/upload-screen';`.
 
-The target tree above shows the planned routes. Today's routes map to them as
-follows; rename a route when the milestone that changes it lands.
+The target tree above shows the planned routes. The bottom tab bar (Home,
+Questionnaire, Analyze, Account) is defined once in
+`src/constants/app-tabs.ts` and shared by the native and web tab layouts.
+Today's routes map to the target as follows; rename a route when the milestone
+that changes it lands.
 
 | Current route | Screen | Target route | When it changes |
 |---|---|---|---|
 | `(tabs)/index.tsx` | home | `(tabs)/index.tsx` | unchanged |
-| `upload.tsx`, `camera.tsx` | pick or capture a photo | `(tabs)/scan.tsx`, `analysis/new.tsx` | when the intake form is added (Milestone 4) |
+| `(tabs)/questionnaire.tsx` | guided questionnaire (answers kept in memory only, not scored) | `(tabs)/questionnaire.tsx` | unchanged; answers feed `intake/` when expert-system evidence mapping lands (Milestone 4) |
+| `(tabs)/scan.tsx`, `camera.tsx` | pick or capture a photo | `(tabs)/scan.tsx`, `analysis/new.tsx` | when the intake form is added (Milestone 4) |
 | `results.tsx` | result of the last analysis | `analysis/[analysisId].tsx` | when results are stored and fetched by id (Milestone 5) |
-| `(tabs)/explore.tsx` | assistant chat | not in the target tree yet | when the assistant is connected (Milestone 7) |
+| `chat.tsx` | assistant chat (stack screen, opened from Home and Results) | `chat.tsx` | unchanged; connected to the API in Milestone 7 |
+| `about.tsx` | about SkinAI and the 2-part methodology | `about.tsx` | unchanged |
 | `(tabs)/account.tsx` | account and theme | `(tabs)/profile.tsx` | when sign-in exists (Milestone 6) |
 | none | | `(tabs)/history.tsx`, `(auth)/` | not built yet (Milestones 5 and 6) |
 
@@ -302,7 +312,9 @@ features/<feature>/
 │                 gets crowded (for example components/upload/, components/results/)
 ├── hooks/        use-<name>.ts: state, effects, and handlers
 ├── stores/       state shared between screens
-└── utils/        pure helpers, constants, and lookup tables
+├── utils/        pure helpers and lookup tables
+├── constants.ts  user-facing copy and option lists owned by the feature
+└── types.ts      types shared inside the feature
 ```
 
 Each component keeps its styles at the bottom of its own file
@@ -312,25 +324,15 @@ when styles depend on the theme), as in the React Native docs.
 Import files directly (`@/features/analysis/hooks/use-image-upload`). Do not
 add `index.ts` barrel files; in React Native they slow bundling and invite
 circular imports. Code used by more than one feature moves to `src/components/`,
-`src/hooks/`, or `src/utils/`.
+`src/hooks/`, or `src/utils/`. Shared UI building blocks (`Card`, `NoticeCard`,
+`PillButton`, `ScreenHeader`, `ScreenScrollView`, `SectionLabel`, and so on)
+live in `src/components/ui/`; theme tokens (colors, type scale, radii, layout
+sizes, shadows, opacity) live in `src/constants/theme.ts`, and the icon map in
+`src/constants/icons.ts`.
 
 ### `apps/mobile/src/api/`
 
 Contains the centralized client for communicating with `/api/v2`. Individual feature components should not scatter raw HTTP behavior throughout the application.
-
----
-
-## `apps/web-v1/`
-
-The original V1 React web application.
-
-Purpose:
-
-- Migration reference
-- Behavioral comparison
-- Historical implementation
-
-Do not add V2 features here.
 
 ---
 
@@ -422,12 +424,13 @@ Do not store large trained model binaries in ordinary Git history. The actual ar
 
 ## `legacy/`
 
-Historical V1 server implementations.
+All V1 code: one place for everything that is not V2.
 
-- `legacy/v1-node/`: original Node/Express server.
+- `legacy/v1-node/`: original Node/Express server; serves the built V1 web app.
 - `legacy/v1-flask/`: original Flask/Python backend and related implementation.
+- `legacy/v1-web/`: original React/Vite web application.
 
-These directories exist so V2 behavior can be checked against V1 during migration. Treat them as read-only unless a task explicitly targets V1.
+These directories exist so V2 behavior can be checked against V1 during migration (behavioral comparison, historical reference). Treat them as read-only unless a task explicitly targets V1, and do not add V2 features here.
 
 Each legacy directory should contain a README stating that V2 work belongs elsewhere.
 
@@ -575,7 +578,7 @@ Use this decision rule:
 
 **V1 historical implementation?**
 
-`apps/web-v1/` or `legacy/`
+`legacy/`
 
 **Cross-system verification?**
 
@@ -602,8 +605,7 @@ skinai/
 ├── CLAUDE.md
 ├── README.md
 ├── apps/
-│   ├── mobile/
-│   └── web-v1/
+│   └── mobile/
 ├── services/
 │   └── api/
 ├── intelligence/
@@ -611,7 +613,8 @@ skinai/
 │   └── expert/
 ├── legacy/
 │   ├── v1-node/
-│   └── v1-flask/
+│   ├── v1-flask/
+│   └── v1-web/
 ├── tests/
 │   └── regression/
 ├── docs/

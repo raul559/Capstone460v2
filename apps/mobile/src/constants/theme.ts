@@ -18,6 +18,12 @@ export const Colors = {
     border: '#C2CAD5',
     white: '#FFFFFF',
     danger: '#B84A4A',
+    onAccent: '#EFF1F4',
+    tabBar: '#000000',
+    // Inactive tabs are muted so the selected tab (white on the indicator) stands out.
+    tabIcon: '#8B95A5',
+    tabIconActive: '#FFFFFF',
+    tabIndicator: '#3E839C',
   },
   dark: {
     text: '#F4F7FA',
@@ -29,6 +35,12 @@ export const Colors = {
     border: '#354454',
     white: '#FFFFFF',
     danger: '#F07878',
+    onAccent: '#F4F7FA',
+    tabBar: '#000000',
+    // Inactive tabs are muted so the selected tab (white on the indicator) stands out.
+    tabIcon: '#8B95A5',
+    tabIconActive: '#FFFFFF',
+    tabIndicator: '#3E839C',
   },
 } as const;
 
@@ -72,5 +84,60 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+/** Type scale from the Figma "Components" page, in points. */
+export const FontSize = {
+  caption: 10,
+  footnote: 11,
+  small: 12,
+  label: 13,
+  body: 14,
+  button: 15,
+  heading: 18,
+  wordmark: 20,
+  pageTitle: 27,
+  display: 32,
+} as const;
+
+/** Line heights for multi-line copy (the design uses 1.42 for body text). */
+export const LineHeight = {
+  small: 17,
+  body: 20,
+  pageTitle: 31,
+  display: 35,
+} as const;
+
+export const Radius = {
+  brand: 10,
+  control: 11,
+  card: 12,
+  panel: 18,
+  pill: 100,
+} as const;
+
+/** Fixed sizes and paddings shared by the screen layout and its building blocks. */
+export const Layout = {
+  screenPadding: 24,
+  screenPaddingTop: 12,
+  screenPaddingBottom: 20,
+  screenGap: 15,
+  cardPadding: 14,
+  cardGap: 10,
+  iconButton: 36,
+  pillHeight: 50,
+  pillPaddingHorizontal: 17,
+} as const;
+
+const DROP_SHADOW = '0px 4px 4px 0px rgba(0, 0, 0, 0.25)';
+const INSET_SHADOW = 'inset 0px 4px 4px 0px rgba(0, 0, 0, 0.25)';
+
+export const Shadows = {
+  card: DROP_SHADOW,
+  pill: `${DROP_SHADOW}, ${INSET_SHADOW}`,
+} as const;
+
+/** Opacity for pressed feedback, disabled controls, and options with no backing service yet. */
+export const Opacity = {
+  pressed: 0.75,
+  unavailable: 0.6,
+  disabled: 0.5,
+} as const;
