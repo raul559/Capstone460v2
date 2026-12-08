@@ -12,7 +12,7 @@ student understanding, testability, and V1 behavioral reference.
 ## Current State
 
 SkinAI V1 is complete and retained as reference under `legacy/v1-flask/`,
-`legacy/v1-node/`, and `apps/web-v1/`.
+`legacy/v1-node/`, and `legacy/v1-web/`.
 
 V2 development is beginning. Milestone 1 is partially complete:
 
@@ -167,14 +167,25 @@ Add:
 - Expert results
 - Object storage integration
 
+Provider: Supabase PostgreSQL and Storage, reached only from the API
+([ADR 0002](../architecture/decisions/0002-supabase-postgresql-and-storage.md), proposed).
+The package skeleton and `services/api/.env.example` are already in place.
+
 Definition of Done: completed analyses can be retrieved after application
 restart.
 
 ## Milestone 6 — Identity and Authorization
 
-**Status: not started**
+**Status: in progress (started early).** Provider chosen: Supabase Auth
+([ADR 0004](../architecture/decisions/0004-supabase-auth.md)). Mobile sign-up,
+sign-in, sign-out, and encrypted sessions are built (PR #43); the API verifies
+tokens and serves the signed-in user's account. Analysis ownership comes with
+the Milestone 3 analysis endpoints.
 
-Add the selected managed identity provider.
+- [x] Select the managed identity provider (ADR 0004)
+- [x] Mobile account creation, sign-in, sign-out, and encrypted session storage
+- [x] API token verification and `GET /api/v2/me` (find-or-create user, save profile names)
+- [ ] Ownership checks and the "user A cannot read user B's analysis" test
 
 Implement server-side:
 
@@ -194,6 +205,12 @@ Add `AssistantService`.
 Flow: `deterministic result → structured assistant context → Gemini → explanation`
 
 Gemini must remain downstream of deterministic decisioning.
+
+Proposed approach ([ADR 0003](../architecture/decisions/0003-llm-explanations-fastapi-and-pgvector.md)):
+the Gemini call stays in FastAPI behind `AssistantService`; explanations are
+stored separately in Supabase Postgres with provider, model, and prompt
+version; if grounding is needed, curated passages are retrieved with pgvector
+in the same database. Confirm or revise the ADR when this milestone starts.
 
 ## Milestone 8 — Demo Candidate
 
