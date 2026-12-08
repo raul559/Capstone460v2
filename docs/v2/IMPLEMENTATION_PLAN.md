@@ -242,7 +242,7 @@ Definition of Done: User A cannot access User B's analysis.
 
 **Status: in progress (started 2026-12-08).** The API side is built as ADR
 0003's first step (Gemini from `AssistantService`, no grounding, nothing
-stored). The app still shows placeholder replies until it calls the endpoint.
+stored), and the app's chat calls it.
 
 - [x] `AssistantService`, Gemini adapter, and `POST /api/v2/assistant/messages`;
   context built from the saved result under the caller's account
@@ -250,7 +250,7 @@ stored). The app still shows placeholder replies until it calls the endpoint.
   diagnose; traceable replies (provider, model, prompt version)
 - [x] Safe failures: 503 `assistant_unavailable`, fixed reply when the provider
   declines; live safety test against the real model
-- [ ] Mobile chat calls the endpoint (typing, error, and retry states)
+- [x] Mobile chat calls the endpoint (typing, error, and retry states)
 - [ ] Decide whether to store explanations (needs approval: health information)
   and whether grounding with pgvector is needed
 

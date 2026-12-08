@@ -15,6 +15,8 @@ export const ANALYSIS_ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   model_unavailable:
     'Photo analysis is temporarily unavailable. Your photo was not analyzed; please try again later.',
   service_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',
+  // Never returned by uploads; listed so every code has text.
+  assistant_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',
   timeout: 'The analysis took too long. Check your connection and try again.',
   network: "Couldn't reach SkinAI. Check your connection and try again.",
   bad_request: GENERIC,
