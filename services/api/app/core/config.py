@@ -36,6 +36,9 @@ class Settings(BaseSettings):
     signed_url_ttl_seconds: int = 600
     # Comma-separated browser origins allowed to call the API (the Expo web preview).
     cors_origins: str = "http://localhost:8081"
+    # Load the pinned model at startup. Set LOAD_MODEL=false for a faster start
+    # when not working on analyses; POST /analyses then answers 503.
+    load_model: bool = True
 
     @property
     def sqlalchemy_url(self) -> str | None:

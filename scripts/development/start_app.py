@@ -8,6 +8,7 @@ Run from anywhere with Python 3.12 or 3.13:
     python scripts/development/start_app.py --web     # opens the web preview
     python scripts/development/start_app.py --phone   # app on a phone on Wi-Fi
     python scripts/development/start_app.py --api-only
+    add --model to install TensorFlow so the API can run real analyses
 
 Installs what changed (dev_setup.py), checks the database, starts the API in
 the background, waits for /api/v2/health, then runs Expo in this terminal.
@@ -94,6 +95,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--api-only", action="store_true", help="start only the API")
     parser.add_argument(
+        "--model", action="store_true", help="install TensorFlow to run analyses"
+    )
+    parser.add_argument(
         "--skip-db-check", action="store_true", help="start even without a database"
     )
     return parser.parse_args()
@@ -104,7 +108,9 @@ def main() -> None:
     sys.stdout.reconfigure(line_buffering=True)
     args = parse_args()
 
-    setup.ensure_api_environment()
+    setup.ensure_api_environment(with_model=args.model)
+    if args.model:
+        setup.ensure_model_file()
     if not args.skip_db_check:
         setup.check_database()
 
