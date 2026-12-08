@@ -25,6 +25,8 @@ As of 2026-12-08:
   data and privacy, history), and analysis through the V2 API: photo, intake
   questions, `POST /api/v2/analyses`, result. Milestone 4 waits on the
   physical-phone test.
+- Hosting: the API runs only on a developer's computer. Milestone 9 (ADR 0006,
+  proposed) hosts it on Google Cloud Run before the demo.
 - `python scripts/development/start_app.py` starts the API and the app
   (`docs/v2/DEVELOPMENT.md`). CI runs lint, type checks, and tests on every
   pull request.
@@ -281,6 +283,38 @@ Polish:
 - technical reasoning view
 - presentation demo mode
 - prepared non-identifying demo fixtures
+
+## Milestone 9 — Hosting
+
+**Status: not started.** Proposed in
+[ADR 0006](../architecture/decisions/0006-hosting-cloud-run-supabase-gemini.md);
+confirm the ADR with the team first. Numbered 9 so earlier references stay
+valid, but it must land **before the Milestone 8 demo**, so the app works away
+from a developer's computer.
+
+Run the existing API, with the model and expert system, as one container on
+Google Cloud Run. Supabase (database, photos, sign-in) and Gemini stay where
+they are. No change to API behavior.
+
+- [ ] Team accepts ADR 0006; Google Cloud project created with a budget alert
+  (about $10 a month) and, if available, education credits
+- [ ] `services/api/Dockerfile`: installs `intelligence/` with `[inference]`,
+  copies in the model, and fails the build if its SHA-256 does not match
+  `models/manifest.json`
+- [ ] Cloud Run service in the region nearest the Supabase project: 1 vCPU,
+  2 GiB, minimum 0 instances (1 on demo days), maximum 2 to 3, 60 s timeout
+- [ ] Secrets in Secret Manager (`DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`);
+  `MIGRATION_DATABASE_URL` never given to the service
+- [ ] Deploy steps and settings documented in `docs/v2/DEVELOPMENT.md`
+- [ ] Hosted smoke test: health check, the model loads (`resnet50-v4`), and one
+  signed-in analysis from a phone on mobile data completes and appears in
+  History
+
+Definition of Done: a phone on mobile data, away from the developer's network,
+signs in, analyzes a photo, and sees the saved result, served by the hosted API.
+
+Student focus: explain what runs where (Cloud Run, Supabase, Gemini), where each
+secret lives, and what a cold start costs.
 
 ## Deferred Until Measured Need
 
