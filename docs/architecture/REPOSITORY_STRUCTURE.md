@@ -23,6 +23,7 @@ skinai/
     ├── architecture/
     │   ├── V2_ARCHITECTURE.md
     │   ├── REPOSITORY_STRUCTURE.md
+    │   ├── DATA_MODEL.md
     │   └── decisions/
     ├── v1/
     └── v2/
@@ -37,6 +38,7 @@ Use each document for one purpose:
 - `README.md`: human entry point, development setup, and common commands.
 - `V2_ARCHITECTURE.md`: V2 system design and technology architecture.
 - `REPOSITORY_STRUCTURE.md`: source-code ownership, directory structure, and dependency boundaries.
+- `DATA_MODEL.md`: PostgreSQL schema (tables, constraints, indexes, roles) and its scalability principles; updated with every migration.
 - `IMPLEMENTATION_PLAN.md`: current migration/build sequence and milestone status.
 - `CODING_STANDARDS.md`: project coding rules, check commands, and the review checklist.
 - `docs/architecture/decisions/`: architecture decision records for important choices and reversals.
@@ -121,8 +123,9 @@ skinai/
 │       │   │       ├── analyses.py
 │       │   │       ├── reports.py
 │       │   │       ├── conversations.py
-│       │   │       └── users.py
+│       │   │       └── me.py              # signed-in user's account (GET /me, PUT /me/profile)
 │       │   ├── schemas/
+│       │   │   ├── me.py
 │       │   │   ├── analysis.py
 │       │   │   ├── intake.py
 │       │   │   ├── prediction.py
@@ -130,6 +133,7 @@ skinai/
 │       │   │   ├── conversation.py
 │       │   │   └── common.py
 │       │   ├── services/
+│       │   │   ├── user_service.py
 │       │   │   ├── analysis_service.py
 │       │   │   ├── report_service.py
 │       │   │   ├── assistant_service.py
@@ -145,6 +149,7 @@ skinai/
 │       │   │   ├── session.py
 │       │   │   └── models/
 │       │   │       ├── user.py
+│       │   │       ├── user_profile.py
 │       │   │       ├── analysis.py
 │       │   │       ├── intake.py
 │       │   │       ├── prediction.py
@@ -164,6 +169,7 @@ skinai/
 │       │       └── assistant/
 │       ├── migrations/
 │       │   └── versions/
+│       ├── sql/                       # pre-Alembic baseline SQL; run by the first revision
 │       ├── tests/
 │       │   ├── unit/
 │       │   └── integration/
@@ -219,6 +225,7 @@ skinai/
 │   ├── architecture/
 │   │   ├── V2_ARCHITECTURE.md
 │   │   ├── REPOSITORY_STRUCTURE.md
+│   │   ├── DATA_MODEL.md
 │   │   └── decisions/
 │   ├── v1/
 │   └── v2/
@@ -633,6 +640,12 @@ skinai/
 ```
 
 Create deeper directories when the corresponding functionality is implemented.
+
+Exception: the persistence and storage packages in `services/api/app/`
+(`core/`, `db/`, `db/models/`, `repositories/`, `services/`, `integrations/`,
+`integrations/storage/`) exist early as docstring-only placeholders, so their
+boundaries are fixed before Milestone 5. See
+[ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 
 ---
 
