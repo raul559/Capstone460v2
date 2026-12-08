@@ -38,3 +38,7 @@ jobs:
       - run: ruff format --check .
       - run: pytest
         working-directory: services/api
+      # Cross-system regression tests (tests/README.md). NumPy and Pillow are
+      # enough: the tests that run the model skip without TensorFlow.
+      - run: pip install -r intelligence/requirements.txt
+      - run: pytest tests/regression
