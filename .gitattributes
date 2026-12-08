@@ -1,0 +1,18 @@
+# Store text files with LF line endings in the repository, whatever each
+# contributor's OS or core.autocrlf setting. Checkouts still follow local
+# settings, so Windows editors can keep CRLF in the working tree.
+* text=auto
+
+# Binary files: never convert line endings or attempt text diffs.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.docx binary
+*.parquet binary
+*.keras binary
+*.h5 binary
+*.zip binary
