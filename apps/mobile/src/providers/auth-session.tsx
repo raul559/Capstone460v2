@@ -1,4 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
+import { useQueryClient } from '@tanstack/react-query';
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
@@ -12,6 +13,8 @@ type AuthSessionValue = {
   email: string | null;
   /** False when Supabase is not configured, so screens can explain why. */
   isAvailable: boolean;
+  /** Current access token for API calls, refreshed if needed; null when signed out. */
+  getAccessToken: () => Promise<string | null>;
 };
 
 const AuthSessionContext = createContext<AuthSessionValue | null>(null);
@@ -25,9 +28,15 @@ function toValue(session: Session | null): Pick<AuthSessionValue, 'status' | 'em
 /** Tracks the signed-in session and keeps it fresh while the app is in the foreground. */
 export function AuthSessionProvider({ children }: { children: ReactNode }) {
   const client = supabaseAuthClient;
+  const queryClient = useQueryClient();
   const [state, setState] = useState(() =>
     client ? { status: 'loading' as const, email: null } : toValue(null),
   );
+
+  // Never show one person's cached account data to the next person on this device.
+  useEffect(() => {
+    if (state.status === 'signed_out') queryClient.clear();
+  }, [state.status, queryClient]);
 
   useEffect(() => {
     if (!client) return undefined;
@@ -52,7 +61,18 @@ export function AuthSessionProvider({ children }: { children: ReactNode }) {
     };
   }, [client]);
 
-  const value = useMemo(() => ({ ...state, isAvailable: client !== null }), [state, client]);
+  const value = useMemo(
+    () => ({
+      ...state,
+      isAvailable: client !== null,
+      getAccessToken: async () => {
+        if (!client) return null;
+        const { data } = await client.auth.getSession();
+        return data.session?.access_token ?? null;
+      },
+    }),
+    [state, client],
+  );
 
   return <AuthSessionContext.Provider value={value}>{children}</AuthSessionContext.Provider>;
 }
