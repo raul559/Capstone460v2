@@ -176,7 +176,9 @@ skinai/
 │       ├── tests/
 │       │   ├── unit/
 │       │   └── integration/
-│       ├── Dockerfile
+│       ├── Dockerfile                 # Cloud Run image, built from the repo root (Milestone 9)
+│       ├── Dockerfile.dockerignore    # allow-list of what that build may read
+│       ├── cloudbuild.yaml            # builds that image on Cloud Build
 │       ├── alembic.ini
 │       └── pyproject.toml
 │

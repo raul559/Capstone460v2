@@ -17,8 +17,8 @@ SkinAI V1 is complete and retained as reference under `legacy/v1-flask/`,
 As of 2026-12-08:
 
 - Milestone 1 is complete. Milestones 2 and 3 are implemented and wait on the
-  student walkthrough. Milestones 4, 5, 6 and 7 are in progress; 8 and 9 have
-  not started.
+  student walkthrough. Milestones 4, 5, 6, 7 and 9 are in progress; 8 has not
+  started.
 - API: accounts (`/me`), privacy notice, saved-analysis history, detail,
   photo link and delete, and `POST /api/v2/analyses` with the real model.
 - Mobile: sign-in, account screens (personal details, password, reminders,
@@ -286,7 +286,8 @@ Polish:
 
 ## Milestone 9 — Hosting
 
-**Status: not started.** Proposed in
+**Status: in progress.** Image and deploy steps written; not deployed yet.
+Proposed in
 [ADR 0006](../architecture/decisions/0006-hosting-cloud-run-supabase-gemini.md);
 confirm the ADR with the team first. Numbered 9 so earlier references stay
 valid, but it must land **before the Milestone 8 demo**, so the app works away
@@ -298,14 +299,14 @@ they are. No change to API behavior.
 
 - [ ] Team accepts ADR 0006; Google Cloud project created with a budget alert
   (about $10 a month) and, if available, education credits
-- [ ] `services/api/Dockerfile`: installs `intelligence/` with `[inference]`,
+- [x] `services/api/Dockerfile`: installs `intelligence/` with `[inference]`,
   copies in the model, and fails the build if its SHA-256 does not match
-  `models/manifest.json`
+  `models/manifest.json` (written; first build on Cloud Build still to run)
 - [ ] Cloud Run service in the region nearest the Supabase project: 1 vCPU,
   2 GiB, minimum 0 instances (1 on demo days), maximum 2 to 3, 60 s timeout
 - [ ] Secrets in Secret Manager (`DATABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`);
   `MIGRATION_DATABASE_URL` never given to the service
-- [ ] Deploy steps and settings documented in `docs/v2/DEVELOPMENT.md`
+- [x] Deploy steps and settings documented in `docs/v2/DEVELOPMENT.md`
 - [ ] Hosted smoke test: health check, the model loads (`resnet50-v4`), and one
   signed-in analysis from a phone on mobile data completes and appears in
   History
