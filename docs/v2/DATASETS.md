@@ -5,7 +5,8 @@ File: `docs/v2/DATASETS.md`
 How the SkinAI master dataset is built from seven public skin-lesion sources,
 what each output is, and where it is kept. Converted from Emma Lytle's
 "SkinAI Dataset Process Overview, File Map, and PR Description" (originally a
-.docx, drafted with Perplexity). File locations are updated to where they live
+.docx, drafted with Perplexity; the original is kept in
+[`source-docs/`](source-docs/)). File locations are updated to where they live
 in this repository.
 
 Related:

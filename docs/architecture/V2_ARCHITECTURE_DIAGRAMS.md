@@ -334,8 +334,8 @@ What each V1 piece becomes. V1 code stays read-only under `legacy/`.
 
 ```mermaid
 flowchart LR
-    subgraph v1["V1 · legacy/ and apps/web-v1"]
-        web["React web app<br/>apps/web-v1"]
+    subgraph v1["V1 · legacy/"]
+        web["React web app<br/>legacy/v1-web"]
         node["Node / Express<br/>legacy/v1-node"]
         flask["Flask<br/>legacy/v1-flask"]
         mongo[("MongoDB<br/>records + images")]

@@ -12,7 +12,7 @@ student understanding, testability, and V1 behavioral reference.
 ## Current State
 
 SkinAI V1 is complete and retained as reference under `legacy/v1-flask/`,
-`legacy/v1-node/`, and `apps/web-v1/`.
+`legacy/v1-node/`, and `legacy/v1-web/`.
 
 V2 development is beginning. Milestone 1 is partially complete:
 

@@ -54,7 +54,7 @@ export function useCameraCapture() {
 
     // Return to the existing Upload screen with the captured photo.
     router.dismissTo({
-      pathname: '/upload',
+      pathname: '/scan',
       params: { imageUri },
     });
   };
