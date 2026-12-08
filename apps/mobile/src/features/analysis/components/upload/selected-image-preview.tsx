@@ -1,8 +1,10 @@
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { FontSize, LineHeight, Radius } from '@/constants/theme';
+import { ImageSourceOption } from '@/features/analysis/components/upload/image-source-option';
+
+const PREVIEW_HEIGHT = 190;
 
 type Props = {
   imageUri: string;
@@ -10,13 +12,7 @@ type Props = {
   onChooseImage: () => void;
 };
 
-export function SelectedImagePreview({
-  imageUri,
-  isAnalyzing,
-  onChooseImage,
-}: Props) {
-  const styles = createStyles(useTheme());
-
+export function SelectedImagePreview({ imageUri, isAnalyzing, onChooseImage }: Props) {
   return (
     <>
       <Image
@@ -26,63 +22,37 @@ export function SelectedImagePreview({
         accessibilityLabel="Selected skin image preview"
       />
 
-      <ThemedText style={styles.cardTitle}>
-        Image selected
-      </ThemedText>
+      <ThemedText style={styles.title}>Image selected</ThemedText>
 
-      <ThemedText style={styles.cardDescription}>
+      <ThemedText themeColor="textSecondary" style={styles.caption}>
         Your image is ready for analysis.
       </ThemedText>
 
-      <Pressable
-        accessibilityRole="button"
-        onPress={onChooseImage}
+      <ImageSourceOption
+        label="Choose another image"
+        icon="image"
         disabled={isAnalyzing}
-        style={({ pressed }) => [
-          styles.secondaryButton,
-          pressed && styles.buttonPressed,
-        ]}
-      >
-        <ThemedText style={styles.secondaryButtonText}>
-          Choose another image
-        </ThemedText>
-      </Pressable>
+        onPress={onChooseImage}
+      />
     </>
   );
 }
 
-function createStyles(colors: ThemePalette) {
-  return StyleSheet.create({
-    previewImage: {
-      width: '100%',
-      height: 190,
-      marginBottom: 15,
-      borderRadius: 12,
-    },
-    cardTitle: {
-      color: colors.text,
-      fontSize: 18,
-      fontWeight: 'bold',
-      marginBottom: 10,
-    },
-    cardDescription: {
-      color: colors.textSecondary,
-      fontSize: 12,
-      marginBottom: 14,
-      textAlign: 'center',
-    },
-    secondaryButton: {
-      padding: 10,
-      borderRadius: 10,
-      backgroundColor: colors.backgroundSelected,
-    },
-    secondaryButtonText: {
-      color: colors.accent,
-      fontWeight: 'bold',
-      fontSize: 13,
-    },
-    buttonPressed: {
-      opacity: 0.75,
-    },
-  });
-}
+const styles = StyleSheet.create({
+  previewImage: {
+    width: '100%',
+    height: PREVIEW_HEIGHT,
+    borderRadius: Radius.card,
+  },
+  title: {
+    fontSize: FontSize.heading,
+    lineHeight: FontSize.heading * 1.2,
+    fontWeight: 'bold',
+  },
+  caption: {
+    fontSize: FontSize.small,
+    lineHeight: LineHeight.small,
+    fontWeight: 'normal',
+    textAlign: 'center',
+  },
+});
