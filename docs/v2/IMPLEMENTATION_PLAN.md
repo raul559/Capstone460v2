@@ -20,13 +20,15 @@ As of 2026-12-08:
   student walkthrough. Milestones 4, 5, 6, 7 and 9 are in progress; 8 has not
   started.
 - API: accounts (`/me`), privacy notice, saved-analysis history, detail,
-  photo link and delete, and `POST /api/v2/analyses` with the real model.
+  photo link and delete, `POST /api/v2/analyses` with the real model, and
+  `POST /api/v2/assistant/messages` (Gemini explains a saved result; nothing
+  stored).
 - Mobile: sign-in, account screens (personal details, password, reminders,
   data and privacy, history), and analysis through the V2 API: photo, intake
-  questions, `POST /api/v2/analyses`, result. Milestone 4 waits on the
-  physical-phone test.
-- Hosting: the API runs only on a developer's computer. Milestone 9 (ADR 0006,
-  proposed) hosts it on Google Cloud Run before the demo.
+  questions, `POST /api/v2/analyses`, result, and the Ask SkinAI chat with
+  real answers. Milestone 4 waits on the physical-phone test.
+- Hosting: the API is deployed on Google Cloud Run (`skinai-api`, `us-east5`;
+  ADR 0006). Milestone 9 waits on the phone test on mobile data.
 - `python scripts/development/start_app.py` starts the API and the app
   (`docs/v2/DEVELOPMENT.md`). CI runs lint, type checks, and tests on every
   pull request.

@@ -12,21 +12,33 @@ app presents a risk assessment with clear escalation guidance.
 ## Status
 
 V2, a React Native mobile app with a FastAPI backend, is in active development.
-V1, the original web app, is kept under `legacy/` as a behavioral reference.
+A user can sign in, analyze a photo with the real model and expert system, see
+saved results in History, and ask the SkinAI assistant (Gemini) about a
+result. The API is deployed on Google Cloud Run. V1, the original web app, is
+kept under `legacy/` as a behavioral reference.
 Milestone progress is tracked in
 [`docs/v2/IMPLEMENTATION_PLAN.md`](docs/v2/IMPLEMENTATION_PLAN.md).
 
 ## How it works
 
 ```text
-Mobile app --image + intake--> FastAPI --> quality gate --> ResNet50 (ml)
+Mobile app --image + intake--> FastAPI --> upload validation --> ResNet50 (ml)
                                        --> certainty-factor expert system
-                                       --> deterministic risk level
-                                       --> optional Gemini explanation (cannot change risk)
+                                       --> deterministic risk level, saved
+Mobile chat --question + analysis id--> FastAPI --> saved result as context
+                                       --> Gemini explanation (cannot change risk)
 ```
 
 The architecture is a modular monolith: one deployable API with clear internal
-layers. Details: [`docs/architecture/V2_ARCHITECTURE.md`](docs/architecture/V2_ARCHITECTURE.md).
+layers. Details: [`docs/architecture/V2_ARCHITECTURE.md`](docs/architecture/V2_ARCHITECTURE.md),
+with diagrams in
+[`V2_ARCHITECTURE_DIAGRAMS.md`](docs/architecture/V2_ARCHITECTURE_DIAGRAMS.md)
+and two pictures: the overview,
+[`V2_TECHNICAL_ARCHITECTURE.svg`](docs/architecture/V2_TECHNICAL_ARCHITECTURE.svg),
+and where each part is hosted,
+[`V2_DEPLOYMENT.svg`](docs/architecture/V2_DEPLOYMENT.svg).
+
+![SkinAI V2 technical architecture](docs/architecture/V2_TECHNICAL_ARCHITECTURE.svg)
 
 ## Repository layout
 
@@ -50,11 +62,12 @@ directory ownership and dependency rules is
 
 | Layer | Technology |
 |---|---|
-| Mobile | React Native, Expo, TypeScript, Expo Router |
-| API | Python 3.12+, FastAPI, Pydantic, pytest |
-| Data (planned) | PostgreSQL, SQLAlchemy, Alembic; private object storage for images |
+| Mobile | React Native, Expo, TypeScript, Expo Router, TanStack Query, Zod |
+| API | Python 3.12+, FastAPI, Pydantic, SQLAlchemy, Alembic, pytest |
+| Data | Supabase: PostgreSQL, private Storage for photos, Auth for sign-in |
 | Intelligence | TensorFlow/Keras ResNet50, Python certainty-factor expert system |
 | Explanation | Gemini behind an `AssistantService` abstraction |
+| Hosting | Google Cloud Run (API and model), Secret Manager, Cloud Build |
 
 The model classifies seven HAM10000 lesion types: actinic keratosis (akiec),
 basal cell carcinoma (bcc), benign keratosis (bkl), dermatofibroma (df),
@@ -67,6 +80,9 @@ melanoma (mel), melanocytic nevi (nv), and vascular lesions (vasc).
   `python scripts/development/start_app.py` (add `--web` for the browser
   preview or `--phone` for a device on Wi-Fi). Tests and manual testing are
   in the same guide.
+- **Use the hosted API instead of running it:** set `EXPO_PUBLIC_API_V2_URL`
+  in `apps/mobile/.env` to the Cloud Run URL. Deploying is described in
+  [`docs/v2/DEVELOPMENT.md`](docs/v2/DEVELOPMENT.md#deploy-to-cloud-run-milestone-9).
 - **V1 (legacy web app):** [`docs/v1/RUN.md`](docs/v1/RUN.md).
 
 ## Contributing

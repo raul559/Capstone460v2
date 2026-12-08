@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" width="1800" height="1000" role="img" aria-labelledby="t d">
+  <title id="t">SkinAI V2 deployment</title>
+  <desc id="d">Where each part of SkinAI V2 runs: the Expo app on the phone, the FastAPI API with the model on Google Cloud Run, the database, photos and sign-in on Supabase, explanations from Gemini, and secrets in Secret Manager. Source of truth: ADR 0006.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0078D4"/></marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#605E5C"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#107C10"/></marker>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #323130; }
+      .h1 { font-size: 30px; font-weight: 600; }
+      .sub { font-size: 16px; fill: #605E5C; }
+      .zone { font-size: 18px; font-weight: 600; }
+      .zsub { font-size: 13px; fill: #605E5C; }
+      .card { font-size: 15px; font-weight: 600; }
+      .csub { font-size: 12.5px; fill: #605E5C; }
+      .chip { font-size: 13px; }
+      .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 12.5px; }
+      .step { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .lbl { font-size: 12.5px; fill: #0078D4; font-weight: 600; }
+      .lblg { font-size: 12.5px; fill: #107C10; font-weight: 600; }
+      .lblk { font-size: 12.5px; fill: #605E5C; font-weight: 600; }
+      .leg { font-size: 14px; }
+      .warn { font-size: 12.5px; fill: #A4262C; }
+    </style>
+  </defs>
+  <rect width="1800" height="1000" fill="#FFFFFF"/>
+  <text x="40" y="46" class="h1">SkinAI V2 deployment</text>
+  <text x="40" y="72" class="sub">Where each part runs, as deployed on 2026-12-08 (ADR 0006)</text>
+
+  <rect x="40" y="120" width="300" height="440" rx="8" fill="#FAF9F8" stroke="#8A8886" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="60" y="152" class="zone">On the phone</text>
+  <text x="60" y="172" class="zsub">iOS or Android, Expo</text>
+  <rect x="60" y="210" width="260" height="100" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="60" y="210" width="4" height="100" fill="#0078D4"/>
+  <text x="78" y="236" class="card">SkinAI app</text>
+  <text x="78" y="257" class="csub">React Native + Expo</text>
+  <text x="78" y="275" class="csub">Photo, questions, results, chat</text>
+  <rect x="60" y="330" width="260" height="90" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="60" y="330" width="4" height="90" fill="#0078D4"/>
+  <text x="78" y="356" class="card">Secure storage</text>
+  <text x="78" y="377" class="csub">Sign-in session only (OS-encrypted)</text>
+  <rect x="60" y="440" width="260" height="100" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="60" y="440" width="4" height="100" fill="#107C10"/>
+  <text x="78" y="466" class="card">Public settings only</text>
+  <text x="78" y="487" class="csub">API URL, Supabase URL,</text>
+  <text x="78" y="505" class="csub">publishable key. No secrets.</text>
+  <rect x="380" y="120" width="900" height="500" rx="8" fill="#FAF9F8" stroke="#8A8886" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="400" y="152" class="zone">Google Cloud</text>
+  <text x="1260" y="152" class="zsub" text-anchor="end">project cs460v2 · billing on · $10/month budget alert</text>
+  <rect x="410" y="210" width="250" height="100" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="410" y="210" width="4" height="100" fill="#605E5C"/>
+  <text x="428" y="236" class="card">Cloud Build</text>
+  <text x="428" y="257" class="csub">Builds services/api/Dockerfile</text>
+  <text x="428" y="275" class="csub">Downloads and checks the model</text>
+  <rect x="410" y="340" width="250" height="100" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="410" y="340" width="4" height="100" fill="#605E5C"/>
+  <text x="428" y="366" class="card">Artifact Registry</text>
+  <text x="428" y="387" class="csub">Docker images</text>
+  <text x="428" y="405" class="csub">us-east5 · skinai/api:&lt;commit&gt;</text>
+  <rect x="410" y="470" width="250" height="120" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="410" y="470" width="4" height="120" fill="#A4262C"/>
+  <text x="428" y="496" class="card">Secret Manager</text>
+  <text x="428" y="517" class="csub">Readable only by the</text>
+  <text x="428" y="535" class="csub">skinai-api service account</text>
+  <text x="428" y="553" class="mono">database-url · gemini-api-key</text>
+  <text x="428" y="571" class="mono">supabase-service-role-key</text>
+  <rect x="700" y="210" width="550" height="230" rx="6" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.5"/>
+  <text x="720" y="238" class="card">Cloud Run · skinai-api · us-east5</text>
+  <text x="720" y="258" class="csub">One container: the whole API, with the model inside</text>
+  <rect x="720" y="272" width="160" height="34" rx="3" fill="#F3F2F1" stroke="#C8C6C4"/>
+  <text x="800.0" y="294" class="chip" text-anchor="middle">FastAPI /api/v2</text>
+  <rect x="895" y="272" width="160" height="34" rx="3" fill="#F3F2F1" stroke="#C8C6C4"/>
+  <text x="975.0" y="294" class="chip" text-anchor="middle">ResNet50 model</text>
+  <rect x="1070" y="272" width="160" height="34" rx="3" fill="#F3F2F1" stroke="#C8C6C4"/>
+  <text x="1150.0" y="294" class="chip" text-anchor="middle">Expert system</text>
+  <rect x="720" y="316" width="160" height="34" rx="3" fill="#F3F2F1" stroke="#C8C6C4"/>
+  <text x="800.0" y="338" class="chip" text-anchor="middle">AssistantService</text>
+  <rect x="895" y="316" width="335" height="34" rx="3" fill="#F3F2F1" stroke="#C8C6C4"/>
+  <text x="1062.5" y="338" class="chip" text-anchor="middle">Token check (Supabase public keys)</text>
+  <text x="720" y="378" class="csub">1 vCPU · 2 GiB · 0 to 3 instances · 60 s request timeout</text>
+  <text x="720" y="396" class="csub">Public URL: the API checks every sign-in token itself</text>
+  <text x="720" y="420" class="warn">Cold start about 25 s: set min-instances 1 on demo day</text>
+  <rect x="700" y="470" width="260" height="120" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="700" y="470" width="4" height="120" fill="#8764B8"/>
+  <text x="718" y="496" class="card">Gemini API</text>
+  <text x="718" y="517" class="csub">gemini-3.5-flash · paid tier</text>
+  <text x="718" y="535" class="csub">Explains a saved result</text>
+  <text x="718" y="553" class="warn">Cannot change the risk level</text>
+  <rect x="990" y="470" width="260" height="120" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="990" y="470" width="4" height="120" fill="#107C10"/>
+  <text x="1008" y="496" class="card">Not stored anywhere</text>
+  <text x="1008" y="517" class="csub">Chat messages (no database</text>
+  <text x="1008" y="535" class="csub">rows, not logged)</text>
+  <text x="1008" y="553" class="csub">Photos never sent to Gemini</text>
+  <rect x="1320" y="120" width="440" height="460" rx="8" fill="#FAF9F8" stroke="#8A8886" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="1340" y="152" class="zone">Supabase</text>
+  <text x="1340" y="172" class="zsub">AWS us-east-2 (Ohio), next to us-east5</text>
+  <rect x="1340" y="210" width="400" height="90" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="1340" y="210" width="4" height="90" fill="#3ECF8E"/>
+  <text x="1358" y="236" class="card">Auth</text>
+  <text x="1358" y="257" class="csub">Email and password sign-in</text>
+  <text x="1358" y="275" class="csub">Issues the tokens the API verifies</text>
+  <rect x="1340" y="330" width="400" height="90" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="1340" y="330" width="4" height="90" fill="#3ECF8E"/>
+  <text x="1358" y="356" class="card">PostgreSQL</text>
+  <text x="1358" y="377" class="csub">Accounts, analyses, predictions, results</text>
+  <text x="1358" y="395" class="csub">Session pooler, port 5432</text>
+  <rect x="1340" y="450" width="400" height="100" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="1340" y="450" width="4" height="100" fill="#3ECF8E"/>
+  <text x="1358" y="476" class="card">Storage · lesion-images</text>
+  <text x="1358" y="497" class="csub">Private bucket; photos only reachable</text>
+  <text x="1358" y="515" class="csub">through short-lived signed links</text>
+  <rect x="40" y="600" width="300" height="360" rx="8" fill="#FAF9F8" stroke="#8A8886" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="60" y="632" class="zone">Source</text>
+  <text x="60" y="652" class="zsub">Where a deploy starts</text>
+  <rect x="60" y="690" width="260" height="110" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="60" y="690" width="4" height="110" fill="#605E5C"/>
+  <text x="78" y="716" class="card">Your computer</text>
+  <text x="78" y="737" class="csub">gcloud builds submit</text>
+  <text x="78" y="755" class="csub">Uploads code only (~90 files)</text>
+  <text x="78" y="773" class="csub">Never .env files</text>
+  <rect x="60" y="820" width="260" height="110" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <rect x="60" y="820" width="4" height="110" fill="#605E5C"/>
+  <text x="78" y="846" class="card">GitHub release</text>
+  <text x="78" y="867" class="csub">model-resnet50-v4 (217 MB)</text>
+  <text x="78" y="885" class="csub">SHA-256 pinned in</text>
+  <text x="78" y="903" class="csub">models/manifest.json</text>
+  <path d="M230,208 V100 H1700 V208" fill="none" stroke="#0078D4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="760" y="93" class="lbl" text-anchor="start">Sign in (email + password) → tokens</text>
+  <path d="M320,250 H350 V180 H760 V208" fill="none" stroke="#0078D4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="410" y="174" class="lbl" text-anchor="start">HTTPS /api/v2 + sign-in token</text>
+  <path d="M1250,255 H1338" fill="none" stroke="#0078D4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1262" y="248" class="lbl" text-anchor="start">keys</text>
+  <path d="M1250,375 H1338" fill="none" stroke="#0078D4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1262" y="368" class="lbl" text-anchor="start">SQL</text>
+  <path d="M1250,420 H1295 V500 H1338" fill="none" stroke="#0078D4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1250" y="468" class="lbl" text-anchor="start">photos</text>
+  <path d="M830,440 V468" fill="none" stroke="#0078D4" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="840" y="458" class="lbl" text-anchor="start">saved result as context</text>
+  <path d="M320,745 H360 V285 H408" fill="none" stroke="#605E5C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M320,875 H370 V300 H408" fill="none" stroke="#605E5C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M535,310 V338" fill="none" stroke="#605E5C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <path d="M660,390 H698" fill="none" stroke="#605E5C" stroke-width="2" marker-end="url(#arrowGray)"/>
+  <text x="663" y="410" class="lblk" text-anchor="start">image</text>
+  <path d="M660,530 H682 V430 H698" fill="none" stroke="#A4262C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowGray)"/>
+  <circle cx="392" cy="262" r="12" fill="#605E5C"/><text x="392" y="266.5" class="step" text-anchor="middle">1</text>
+  <circle cx="535" cy="324" r="12" fill="#605E5C"/><text x="535" y="328.5" class="step" text-anchor="middle">2</text>
+  <circle cx="679" cy="368" r="12" fill="#605E5C"/><text x="679" y="372.5" class="step" text-anchor="middle">3</text>
+  <circle cx="682" cy="480" r="12" fill="#A4262C"/><text x="682" y="484.5" class="step" text-anchor="middle">4</text>
+  <rect x="380" y="660" width="900" height="300" rx="8" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <text x="400" y="692" class="zone">How a deploy works</text>
+  <circle cx="412" cy="720" r="12" fill="#605E5C"/><text x="412" y="724.5" class="step" text-anchor="middle">1</text>
+  <text x="434" y="725" class="leg">Cloud Build receives the code from your computer and the model from the GitHub release.</text>
+  <circle cx="412" cy="754" r="12" fill="#605E5C"/><text x="412" y="758.5" class="step" text-anchor="middle">2</text>
+  <text x="434" y="759" class="leg">It builds the image and fails if the model&#x27;s SHA-256 differs from models/manifest.json.</text>
+  <circle cx="412" cy="788" r="12" fill="#605E5C"/><text x="412" y="792.5" class="step" text-anchor="middle">3</text>
+  <text x="434" y="793" class="leg">The image goes to Artifact Registry; Cloud Run starts it (the API checks the model again).</text>
+  <circle cx="412" cy="822" r="12" fill="#A4262C"/><text x="412" y="826.5" class="step" text-anchor="middle">4</text>
+  <text x="434" y="827" class="leg">Cloud Run hands the three secrets to the container as environment variables at start.</text>
+  <circle cx="412" cy="856" r="12" fill="#0078D4"/><text x="412" y="860.5" class="step" text-anchor="middle">5</text>
+  <text x="434" y="861" class="leg">Phones reach the public URL over HTTPS; sign-in itself goes straight to Supabase Auth.</text>
+  <text x="400" y="912" class="csub">Database migrations run from a developer's computer before a deploy (MIGRATION_DATABASE_URL never reaches Cloud Run).</text>
+  <text x="400" y="932" class="csub">Commands: docs/v2/DEVELOPMENT.md, "Deploy to Cloud Run". Settings and reasons: ADR 0006.</text>
+  <rect x="1320" y="620" width="440" height="340" rx="8" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <text x="1340" y="652" class="zone">Where the keys live</text>
+  <rect x="1340" y="677" width="14" height="14" fill="#107C10"/>
+  <text x="1364" y="690" class="card" style="font-size:14px">Phone app</text>
+  <text x="1364" y="708" class="csub">Only public values (publishable key)</text>
+  <rect x="1340" y="723" width="14" height="14" fill="#A4262C"/>
+  <text x="1364" y="736" class="card" style="font-size:14px">Secret Manager</text>
+  <text x="1364" y="754" class="csub">Database URL, service-role key, Gemini key</text>
+  <rect x="1340" y="769" width="14" height="14" fill="#605E5C"/>
+  <text x="1364" y="782" class="card" style="font-size:14px">Developer&#x27;s computer</text>
+  <text x="1364" y="800" class="csub">services/api/.env (Git ignores it)</text>
+  <rect x="1340" y="815" width="14" height="14" fill="#605E5C"/>
+  <text x="1364" y="828" class="card" style="font-size:14px">Git repository</text>
+  <text x="1364" y="846" class="csub">No secrets; .env.example has placeholders</text>
+  <line x1="1340" y1="885" x2="1380" y2="885" stroke="#0078D4" stroke-width="2" marker-end="url(#arrow)"/><text x="1392" y="890" class="leg" style="font-size:13px">Request from the app</text>
+  <line x1="1340" y1="912" x2="1380" y2="912" stroke="#605E5C" stroke-width="2" marker-end="url(#arrowGray)"/><text x="1392" y="917" class="leg" style="font-size:13px">Build and deploy</text>
+  <line x1="1340" y1="939" x2="1380" y2="939" stroke="#A4262C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowGray)"/><text x="1392" y="944" class="leg" style="font-size:13px">Secrets injected at start</text>
+</svg>

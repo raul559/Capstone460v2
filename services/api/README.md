@@ -19,7 +19,8 @@ FastAPI backend for SkinAI V2. Today it serves:
 Tokens are Supabase Auth access tokens, verified against the project's public
 keys (ADR 0004). Every analyses route is owner-scoped in its SQL and answers
 `Cache-Control: no-store`. Errors use one shape: `{"error": {"code": ..., "message": ...}}`.
-The analysis endpoint (Milestone 3) comes next.
+The service is deployed on Google Cloud Run (`services/api/Dockerfile`,
+`cloudbuild.yaml`; steps in `docs/v2/DEVELOPMENT.md`).
 
 ## Layout
 
@@ -27,13 +28,14 @@ The analysis endpoint (Milestone 3) comes next.
 |---|---|---|
 | `app/main.py` | App setup | Creates the FastAPI app and mounts routers under `/api/v2` |
 | `app/api/routes/` | Transport | Thin handlers: validate, call one service, return a schema |
-| `app/schemas/` | Contracts | Pydantic request and response models (added with the first endpoint) |
+| `app/schemas/` | Contracts | Pydantic request and response models |
 | `app/services/` | Use cases | Orchestrates storage, inference, expert evaluation, persistence |
 | `app/repositories/` | Persistence boundary | The only code that queries PostgreSQL |
 | `app/db/`, `app/db/models/` | Database | Engine, session, ORM models (storage shapes, never API contracts) |
 | `app/integrations/storage/` | Provider adapter | The only code that talks to Supabase Storage |
-| `app/core/` | Cross-cutting | Typed settings, security, logging, errors |
-| `tests/` | Tests | `unit/` today; `integration/` with the first database test |
+| `app/integrations/assistant/` | Provider adapter | The `AssistantModel` interface and the Gemini adapter; the only code that calls Gemini |
+| `app/core/` | Cross-cutting | Typed settings, token verification, errors |
+| `tests/` | Tests | `unit/` (no network or database) and `integration/` (real model, real Gemini; skipped when the model file or key is missing) |
 
 Dependencies point inward: routes call services, and services call repositories
 and integration interfaces. Routes never touch the ORM or a provider SDK. The
