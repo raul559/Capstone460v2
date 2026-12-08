@@ -90,13 +90,13 @@ processes, and the first FastAPI request.
 
 ## Milestone 2 — Intelligence Migration
 
-**Status: in progress.** V1 expert-system reference captured
-(`tests/regression/expert/`: CF math, rules, risk selection, evidence
-mapping, and known V1 behaviors KI-1 to KI-7). Decisions in ADR 0005. CF
-engine ported (`intelligence/expert/`, `cf-rules-v1`). v4 model located and
-pinned in `models/manifest.json` (`resnet50-v4`); it loads under TF 2.20 and
-its probabilities on V1's 14 test images are captured
-(`tests/regression/ml/`). Next: the ML port.
+**Status: implementation done; student walkthrough pending.** V2's expert
+system (`intelligence/expert/`, `cf-rules-v1`) and ML pipeline
+(`intelligence/ml/`, `preproc-v1`, model `resnet50-v4` pinned in
+`models/manifest.json`) match the V1 references in `tests/regression/`, except
+the intentional changes in ADR 0005. Per the Capstone Acceptance Gate, the
+milestone closes when the student can explain and reconstruct the
+behavior-sensitive core (see Student focus).
 
 - [x] Locate the v4 `.keras` model; add `models/manifest.json` (checksum, TF version)
       (`resnet50-v4`; file kept out of Git, on GitHub release `model-resnet50-v4`)
@@ -106,10 +106,13 @@ its probabilities on V1's 14 test images are captured
 - [x] Decision record: keep or change V1's missing-intake → "no",
       top-3-only evidence, and empty-prediction → low_risk
       ([ADR 0005](../architecture/decisions/0005-v1-expert-system-port.md))
-- [ ] Port preprocessing, labels, model loading, predictor (with version constants)
+- [x] Port preprocessing, labels, model loading, predictor (with version constants)
+      (`intelligence/ml/`, `preproc-v1`, `resnet50-v4`)
 - [x] Port CF math, evidence, rules, one risk selector (with rule-set version)
       (`intelligence/expert/`, `cf-rules-v1`; matches the V1 reference)
-- [ ] V2 matches V1 fixtures, except documented intentional changes
+- [x] V2 matches V1 fixtures, except documented intentional changes
+      (preprocessing pixel-exact on 14 images, probabilities within 1e-5, CF
+      results exact; changes listed in ADR 0005, each with its own test)
 
 Notes: `preprocess_input` is inside the model, so V2 feeds raw 0..255 pixels.
 The CF engine is the only part that decides risk; chat blending and the ABCDE

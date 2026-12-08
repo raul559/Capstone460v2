@@ -32,6 +32,9 @@ V2's first version matches V1's fixtures except for the changes marked
 | KI-7 missing symptoms | silently "no" | **Change:** the intake form requires yes / no / not sure. "Not sure" contributes CF 0.0, like "no", but is stored as `not_sure` and never shown as "no". V1 fixtures still match for the CF result |
 | LLM-parsed evidence | V1 chat answers parsed by Gemini feed the CF engine | **Change:** evidence comes only from the structured intake form. The LLM explains results and never supplies evidence or changes risk (`CLAUDE.md`) |
 | EXIF orientation | ignored on the analysis path | **Change:** photos are rotated upright before resizing (recorded in the preprocessing version) |
+| Invalid model output | unknown labels ignored; probabilities clamped to [0, 1] | **Change:** refused (`ExpertInputError`, `ModelOutputError`): an output that is not seven finite probabilities summing to 1 means the wrong model or a broken runtime, never a result |
+| Undecodable image | exception text returned | **Change:** `InvalidImageError`; the analysis fails with a safe message |
+| Transparent images (alpha) | `convert("RGB")` drops alpha without compositing | Keep in `preproc-v1` (pixel-exact with V1) |
 | Top 3 of 7 probabilities | only the top 3 become evidence | Keep. All 7 probabilities are still stored for later rule-sets |
 | KI-1 selector ignores low | any melanoma in the top 3 gives `high_risk` unless moderate is larger | Keep; fix in rule-set v2 |
 | KI-2 review depends on other classes | review computed only when a moderate fact exists | Keep; fix in rule-set v2 |
@@ -55,7 +58,7 @@ never return exception text to clients.
 |---|---|---|
 | Rule set | `cf-rules-v1` | V1's 13 rules, CF math, and selector, plus the changes above |
 | Preprocessing | `preproc-v1` | EXIF upright, RGB, 224×224 resize, raw 0-255 float32 (`preprocess_input` is inside the model) |
-| Model | from `models/manifest.json` | the v4 `.keras` model, once located and checksummed |
+| Model | `resnet50-v4`, from `models/manifest.json` | the v4 `.keras` model, pinned by SHA-256 (GitHub release `model-resnet50-v4`) |
 
 ## Consequences
 
