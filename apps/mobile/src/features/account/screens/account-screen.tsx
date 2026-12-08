@@ -9,6 +9,7 @@ import { AccountDataSection } from '@/features/account/components/account-data-s
 import { AccountDeleteLink } from '@/features/account/components/account-delete-link';
 import { AccountProfileHeader } from '@/features/account/components/account-profile-header';
 import { AccountSettingsSection } from '@/features/account/components/account-settings-section';
+import { AccountSignInCard } from '@/features/account/components/account-sign-in-card';
 import { AccountSignOutCard } from '@/features/account/components/account-sign-out-card';
 
 export default function AccountScreen() {
@@ -28,6 +29,7 @@ export default function AccountScreen() {
       />
 
       <AccountProfileHeader />
+      <AccountSignInCard />
       <AccountSettingsSection />
       <AccountAppearanceOptions />
       <AccountDataSection />
