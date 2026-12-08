@@ -4,9 +4,7 @@ const path = require("path");
 const filePath = path.join(
   __dirname,
   "..",
-  "..",
-  "apps",
-  "web-v1",
+  "v1-web",
   "src",
   "pages",
   "Upload.jsx",

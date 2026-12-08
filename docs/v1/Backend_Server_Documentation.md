@@ -57,11 +57,10 @@ Capstone460v2/
 ├── .env                            # Environment variables (secret)
 ├── .env.example                    # Environment variable template
 │
-├── apps/
-│   └── web-v1/                     # React/Vite frontend (see Frontend Docs)
-│       └── dist/                   # Built frontend served by the Node.js server in production
-│
 └── legacy/
+    ├── v1-web/                      # React/Vite frontend (see Frontend Docs)
+    │   └── dist/                    # Built frontend served by the Node.js server in production
+    │
     ├── v1-node/
     │   ├── server.js                # Node.js/Express entry point
     │   └── package.json             # Node.js dependencies
@@ -346,7 +345,7 @@ Lightweight Gemini-powered chatbot for general questions about the application. 
 
 **`GET /*`**
 
-All non-API, non-chat GET requests return the built React SPA (`apps/web-v1/dist/index.html`). This allows React Router to handle client-side navigation after a full page load or refresh.
+All non-API, non-chat GET requests return the built React SPA (`legacy/v1-web/dist/index.html`). This allows React Router to handle client-side navigation after a full page load or refresh.
 
 ---
 
@@ -775,7 +774,7 @@ Wait for: `Running on http://localhost:3720`
 
 **Terminal 2 — React frontend dev server:**
 ```bash
-cd apps/web-v1
+cd legacy/v1-web
 npm run dev
 ```
 Wait for: `Local: http://localhost:5173/`
@@ -803,11 +802,11 @@ python -m pytest tests/ -v
 To serve the frontend through the Node.js server (single process):
 
 ```bash
-cd apps/web-v1
+cd legacy/v1-web
 npm run build
 ```
 
-Then start only the Node.js server (`node server.js`) from `legacy/v1-node/`. It will serve the built frontend from `apps/web-v1/dist/` on the configured `PORT`.
+Then start only the Node.js server (`node server.js`) from `legacy/v1-node/`. It will serve the built frontend from `legacy/v1-web/dist/` on the configured `PORT`.
 
 ### Deployed Application
 
