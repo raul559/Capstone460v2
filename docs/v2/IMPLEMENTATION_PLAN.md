@@ -20,13 +20,15 @@ As of 2026-12-08:
   student walkthrough. Milestones 4, 5, 6, 7 and 9 are in progress; 8 has not
   started.
 - API: accounts (`/me`), privacy notice, saved-analysis history, detail,
-  photo link and delete, and `POST /api/v2/analyses` with the real model.
+  photo link and delete, `POST /api/v2/analyses` with the real model, and
+  `POST /api/v2/assistant/messages` (Gemini explains a saved result; nothing
+  stored).
 - Mobile: sign-in, account screens (personal details, password, reminders,
   data and privacy, history), and analysis through the V2 API: photo, intake
-  questions, `POST /api/v2/analyses`, result. Milestone 4 waits on the
-  physical-phone test.
-- Hosting: the API runs only on a developer's computer. Milestone 9 (ADR 0006,
-  proposed) hosts it on Google Cloud Run before the demo.
+  questions, `POST /api/v2/analyses`, result, and the Ask SkinAI chat with
+  real answers. Milestone 4 waits on the physical-phone test.
+- Hosting: the API is deployed on Google Cloud Run (`skinai-api`, `us-east5`;
+  ADR 0006). Milestone 9 waits on the phone test on mobile data.
 - `python scripts/development/start_app.py` starts the API and the app
   (`docs/v2/DEVELOPMENT.md`). CI runs lint, type checks, and tests on every
   pull request.
@@ -216,6 +218,17 @@ The package skeleton and `services/api/.env.example` are already in place.
 
 Definition of Done: completed analyses can be retrieved after application
 restart.
+
+Open item (found 2026-12-08): **the 30-day purge job is not built.** The
+privacy notice (`services/privacy_notice.py`, `PURGE_WITHIN_DAYS = 30`) and
+`GET /api/v2/me/data` tell users that deleted analyses are removed within 30
+days, and `analysis_service.delete_analysis` leaves a failed photo removal for
+that job to retry. Until the job exists, soft-deleted rows stay in the
+database. Either build the job (a scheduled task that hard-deletes rows past
+30 days and retries leftover photo keys) or change the notice wording before
+real users; the notice change needs the same review as any privacy wording.
+
+- [ ] Purge job for soft-deleted analyses (DATA_MODEL.md D5)
 
 ## Milestone 6 — Identity and Authorization
 

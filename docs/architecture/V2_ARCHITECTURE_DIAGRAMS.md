@@ -8,7 +8,11 @@ file should be fixed. Folder paths follow
 [`REPOSITORY_STRUCTURE.md`](REPOSITORY_STRUCTURE.md).
 
 Diagrams are [Mermaid](https://mermaid.js.org/) and render on GitHub and in most
-Markdown previewers.
+Markdown previewers. Two drawn pictures sit beside this file:
+[`V2_TECHNICAL_ARCHITECTURE.svg`](V2_TECHNICAL_ARCHITECTURE.svg) (one-page
+overview), [`V2_DEPLOYMENT.svg`](V2_DEPLOYMENT.svg) (where each part is
+hosted), and [`V2_API_UML.svg`](V2_API_UML.svg) (UML class diagram of the API
+and `intelligence/`). Update them with the Mermaid versions.
 
 **Legend used in several diagrams**
 
@@ -16,37 +20,39 @@ Markdown previewers.
 |---|---|
 | Solid box | Part of the V2 design |
 | Dashed box | Optional or deferred until a measured need |
-| "(built)" in a label | Exists in the repository today |
+| "(planned)" in a label | Not built yet; everything else exists in the repository |
 
 ---
 
 ## 1. System context
 
-Who and what SkinAI V2 talks to.
+Who and what SkinAI V2 talks to, as deployed (ADR 0002, 0004, 0006).
 
 ```mermaid
 flowchart LR
     patient(["Patient<br/>phone user"])
-    clinician(["Clinician<br/>reviewer role"])
+    clinician(["Clinician<br/>reviewer role (planned)"])
 
     subgraph skinai["SkinAI V2"]
         mobile["Mobile app<br/>React Native + Expo"]
-        api["FastAPI backend<br/>/api/v2"]
+        api["FastAPI backend /api/v2<br/>model + expert system inside<br/>Google Cloud Run"]
     end
 
-    idp["Managed identity provider<br/>OIDC / OAuth"]
-    gemini["Gemini API<br/>explanations only"]
-    pg[("PostgreSQL<br/>structured records")]
-    obj[("Private object storage<br/>lesion images")]
+    subgraph supa["Supabase"]
+        auth["Supabase Auth<br/>email + password"]
+        pg[("PostgreSQL<br/>structured records")]
+        obj[("Private Storage<br/>lesion photos")]
+    end
+    gemini["Gemini API<br/>explains only"]
 
     patient --> mobile
-    clinician --> mobile
-    mobile -- "sign in" --> idp
+    clinician -.-> mobile
+    mobile -- "sign in" --> auth
     mobile -- "HTTPS + access token" --> api
-    api -- "validate tokens" --> idp
+    api -- "verify token (public keys)" --> auth
     api --> pg
     api --> obj
-    api -- "deterministic result as context" --> gemini
+    api -- "saved result as context" --> gemini
 ```
 
 ---
@@ -55,25 +61,27 @@ flowchart LR
 
 One deployable FastAPI app with internal layers. Intelligence code lives in the
 top-level `intelligence/` package so it can be tested without the web layer.
+Everything shown is built unless dashed.
 
 ```mermaid
 flowchart TB
-    subgraph client["Client · apps/mobile"]
-        screens["Screens · Expo Router<br/>home · upload · camera · results · chat · account (built)<br/>intake · history"]
-        apiclient["API client · src/api (built)<br/>TanStack Query planned"]
-        secure["SecureStore<br/>tokens only"]
-        screens --> apiclient
+    subgraph client["Client · apps/mobile/src"]
+        screens["app/ · Expo Router screens<br/>home · scan · questionnaire · intake · results<br/>history · analysis detail · chat · account · auth"]
+        features["features/<br/>analysis · assistant · auth · account · camera · questionnaire · …"]
+        apiclient["api/ · v2-client + analyses · assistant · me · privacy<br/>TanStack Query cache"]
+        secure["Secure session storage<br/>tokens only"]
+        screens --> features --> apiclient
         apiclient --- secure
     end
 
     subgraph api["API · services/api/app"]
-        routes["api/routes<br/>health (built) · analyses · reports · conversations · users"]
-        deps["api/dependencies<br/>auth · current user · DB session"]
+        routes["api/routes<br/>health · me · privacy · analyses · assistant"]
+        deps["api/dependencies<br/>current user · DB session · storage · assistant model"]
         schemas["schemas<br/>Pydantic request/response contracts"]
-        services["services<br/>analysis · report · storage · assistant"]
-        repos["repositories<br/>analysis · prediction · user · report · conversation"]
-        core["core<br/>config · security · logging · exceptions"]
-        integ["integrations<br/>identity · storage · assistant"]
+        services["services<br/>analysis (creation, pipeline, history) · assistant · user · privacy"]
+        repos["repositories<br/>analysis · user · data inventory"]
+        core["core<br/>config · security · exceptions"]
+        integ["integrations<br/>storage (Supabase) · assistant (Gemini)"]
         routes --> deps
         routes --> schemas
         routes --> services
@@ -85,15 +93,15 @@ flowchart TB
 
     subgraph intel["Intelligence · intelligence/"]
         ml["ml<br/>preprocessing · labels · predictor · model_registry"]
-        expert["expert<br/>evidence · rules · certainty_factors · engine"]
+        expert["expert<br/>evidence · rules · certainty factors · engine"]
     end
 
     subgraph data["Data and external"]
-        pg[("PostgreSQL<br/>SQLAlchemy + Alembic")]
-        obj[("Object storage<br/>private bucket")]
-        idp["Identity provider"]
+        pg[("Supabase PostgreSQL<br/>SQLAlchemy + Alembic")]
+        obj[("Supabase Storage<br/>private bucket")]
+        idp["Supabase Auth"]
         gemini["Gemini"]
-        model[/"ResNet50 .keras<br/>tracked by models/manifest.json"/]
+        model[/"ResNet50 .keras<br/>pinned by models/manifest.json"/]
     end
 
     apiclient -- "HTTPS /api/v2" --> routes
@@ -102,16 +110,17 @@ flowchart TB
     ml --> model
     repos --> pg
     integ --> obj
-    integ --> idp
     integ --> gemini
+    core -- "token keys" --> idp
 ```
 
 ---
 
 ## 3. Analysis request: `POST /api/v2/analyses`
 
-The main flow, including the image quality gate and where Gemini is allowed to
-act. First release runs this synchronously inside the request.
+The main flow, including the image quality gate. It runs synchronously inside
+the request. Gemini is **not** part of it: explanations come later, on request,
+from the chat (diagram 3b).
 
 ```mermaid
 sequenceDiagram
@@ -119,40 +128,64 @@ sequenceDiagram
     actor U as User
     participant M as Mobile app
     participant A as FastAPI route
-    participant S as AnalysisService
-    participant Q as Quality gate
+    participant S as Analysis services
+    participant Q as Upload validation
     participant ML as ML inference<br/>(ResNet50)
     participant ES as Expert system<br/>(certainty factors)
-    participant ST as Object storage
+    participant ST as Supabase Storage
     participant DB as PostgreSQL
-    participant G as AssistantService<br/>(Gemini)
 
-    U->>M: Capture or pick photo, fill intake
-    M->>M: Local checks (type, size, preview)
-    M->>A: multipart: image + intake fields<br/>Authorization: Bearer token
-    A->>A: Validate token and Pydantic schema
-    A->>S: create_analysis(user, image, intake)
-    S->>Q: check MIME, size, dimensions, readability
-    alt image fails quality gate
-        Q-->>S: rejected + reason
-        S-->>A: quality failure
-        A-->>M: 422 with actionable message
-        M-->>U: "Retake the photo" guidance
-    else image passes
-        S->>ST: store image (private key)
+    U->>M: Take or pick photo, answer intake questions
+    M->>A: multipart: image + intake fields<br/>Bearer token + Idempotency-Key
+    A->>A: Verify token, validate fields
+    A->>S: create analysis(user, image, intake, key)
+    S->>Q: check type, size, dimensions, decodability
+    alt upload rejected
+        Q-->>S: reason
+        S-->>A: 413 / 415 / 422
+        A-->>M: structured error
+        M-->>U: "Choose another photo" guidance
+    else upload accepted
+        S->>ST: store photo (private key)
         S->>ML: predict(image)
-        ML-->>S: top-K probabilities + model_version
-        S->>ES: evaluate(top-K, intake evidence)
-        ES-->>S: risk level + CF scores + reasoning trace + rule_set_version
+        ML-->>S: 7 probabilities + model_version
+        S->>ES: evaluate(predictions, intake evidence)
+        ES-->>S: risk level + CF scores + rule_set_version
         S->>DB: save analysis, intake, predictions, expert result
-        opt explanation enabled (Milestone 7)
-            S->>G: explain(structured result)
-            G-->>S: plain-language summary
-            S->>DB: save explanation separately
-        end
-        S-->>A: AnalysisResponse
-        A-->>M: 201 analysis_id, risk_level, predictions,<br/>explanation, versions
-        M-->>U: Result screen + disclaimer
+        Note over S,DB: A failure after a valid upload is saved as<br/>failed with a failure_code and no risk level
+        S-->>A: AnalysisDetail
+        A-->>M: 201 (or 200 for a repeated Idempotency-Key)
+        M-->>U: Result screen + disclaimer + Ask SkinAI
+    end
+```
+
+### 3b. Asking about a result: `POST /api/v2/assistant/messages`
+
+ADR 0003, first step. The client sends only the question, recent turns and the
+analysis id; the server loads the saved result itself. Nothing is stored.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant M as Mobile chat
+    participant A as FastAPI route
+    participant S as AssistantService
+    participant DB as PostgreSQL
+    participant G as Gemini
+
+    U->>M: Ask a question about a result
+    M->>A: message + last 12 turns + analysis_id<br/>Bearer token
+    A->>S: reply(user, request)
+    S->>DB: load analysis WHERE owner = user
+    alt not the user's analysis
+        DB-->>S: none
+        S-->>M: 404 (Gemini never called)
+    else found
+        S->>G: rules (assistant-v1) + saved result as fixed context + turns
+        G-->>S: explanation text
+        S-->>M: reply + provider + model + prompt_version
+        M-->>U: Answer (or "can't answer right now" + Try again)
     end
 ```
 
@@ -160,33 +193,32 @@ sequenceDiagram
 
 ## 4. Decision boundary
 
-Only the deterministic path decides the risk level. The LLM is downstream and
-cannot change it.
+Only the deterministic path decides the risk level. Gemini reads the saved
+result afterwards and cannot change it.
 
 ```mermaid
 flowchart LR
-    img["Lesion image"] --> qg{"Quality gate"}
-    qg -- "fails" --> retake["Retake message<br/>no prediction"]
+    img["Lesion image"] --> qg{"Upload validation"}
+    qg -- "fails" --> retake["Error message<br/>no prediction"]
     qg -- "passes" --> pre["Preprocessing<br/>224×224 RGB"]
     pre --> net["ResNet50<br/>7 HAM10000 classes"]
-    net --> topk["Top-K probabilities"]
+    net --> probs["Class probabilities"]
     intake["Intake evidence<br/>rapid change · bleeding<br/>itching · pain · …"] --> cf
-    topk --> cf["Certainty-factor<br/>expert system"]
-    cf --> risk["Risk level<br/>+ reasoning trace"]
+    probs --> cf["Certainty-factor<br/>expert system"]
+    cf --> risk["Risk level<br/>saved with versions"]
 
     subgraph deterministic["Deterministic · versioned · regression-tested"]
         qg
         pre
         net
-        topk
+        probs
         cf
         risk
     end
 
-    risk --> llm["Gemini<br/>explains only"]
-    llm --> text["Explanation text<br/>stored separately"]
     risk --> ui["Result screen"]
-    text --> ui
+    risk -- "loaded by the server<br/>as fixed context" --> llm["Gemini (chat)<br/>explains only · nothing stored"]
+    llm --> chat["Chat answer"]
 
     llm -. "may NOT change" .-> risk
 
@@ -210,33 +242,32 @@ object storage and are referenced by key.
 
 ## 6. Sign-in and authorization
 
-Managed OIDC sign-in; the server is the only place roles and ownership are
-enforced. The provider is not chosen yet (Auth0, Firebase, Cognito, Entra
-External ID or Supabase are all candidates).
+Supabase Auth (ADR 0004). The app signs in with email and password; the API
+verifies every token against Supabase's public keys and is the only place
+ownership and roles are enforced.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor U as User
     participant M as Mobile app
-    participant KS as SecureStore
-    participant IdP as Identity provider
+    participant KS as Secure storage
+    participant SA as Supabase Auth
     participant A as FastAPI
     participant DB as PostgreSQL
 
-    U->>M: Tap "Sign in"
-    M->>IdP: OIDC authorization (PKCE)
-    IdP-->>U: Provider login page
-    U->>IdP: Credentials
-    IdP-->>M: Access token + refresh token
-    M->>KS: Store tokens (OS-encrypted)
+    U->>M: Email + password
+    M->>SA: signInWithPassword
+    SA-->>M: Access token + refresh token
+    M->>KS: Store session (OS-encrypted)
     M->>A: GET /api/v2/analyses<br/>Authorization: Bearer access token
-    A->>IdP: Verify signature / keys (cached)
-    A->>DB: Find or create USER by provider subject
+    A->>SA: Fetch public signing keys (cached)
+    A->>A: Verify ES256 signature, issuer, expiry
+    A->>DB: Find or create user by Supabase subject
     A->>DB: SELECT analyses WHERE user_id = current user
     A-->>M: Only this user's analyses
-    Note over A: Clinician capabilities come from the<br/>server-side role, never from the client
-    M->>IdP: Refresh token when access token expires
+    Note over A: Roles come from the server,<br/>never from the client
+    M->>SA: Refresh the session when the token expires
 ```
 
 ---
@@ -283,54 +314,53 @@ flowchart TB
 
 ## 9. Mobile app structure
 
-Current routes and features. "(built)" marks what exists today; dashed lines
-are planned. How current routes map to the target routes is in
-`REPOSITORY_STRUCTURE.md` under `apps/mobile/src/app/`.
+Routes in `apps/mobile/src/app/` and the features they compose. All shown are
+built. The chat opens as a modal from the floating **Ask SkinAI** button or
+from a result.
 
 ```mermaid
 flowchart TB
-    root["_layout.tsx (built)<br/>theme · splash"]
-    root --> tabs["(tabs) (built)"]
-    root --> upload["upload.tsx (built)<br/>pick from library"]
-    root --> camera["camera.tsx (built)<br/>take a photo"]
-    root --> results["results.tsx (built)"]
-    root -.-> auth["(auth)<br/>login · register"]
+    root["_layout.tsx<br/>theme · auth gate · query client"]
+    root --> auth["(auth)<br/>login · register"]
+    root --> tabs["(tabs)<br/>home · scan · questionnaire · account"]
+    root --> flow["camera · intake · results"]
+    root --> saved["history · analysis/[analysisId]"]
+    root --> chat["chat (modal)"]
+    root --> acct["personal-details · password-security<br/>notifications · data-privacy · about · learn-more"]
 
-    tabs --> home["index · home (built)"]
-    tabs --> chat["explore · chat (built)"]
-    tabs --> account["account (built)"]
-    tabs -.-> history["history"]
-
-    subgraph features["src/features · screens, components, hooks, stores, utils"]
-        fa["analysis (built)"]
-        fc["camera (built)"]
-        fs["assistant (built)"]
-        fh["home (built)"]
-        fac["account (built)"]
-        fi["intake<br/>React Hook Form + Zod"]
+    subgraph features["src/features"]
+        fa["analysis"]
+        fq["questionnaire"]
+        fc["camera"]
+        fs["assistant"]
         fau["auth"]
+        fac["account · privacy · reminders"]
     end
 
     subgraph api["src/api"]
-        c1["v2-client.ts + analyses.ts (built)<br/>base URL from EXPO_PUBLIC_API_V2_URL"]
+        c1["v2-client.ts<br/>base URL from EXPO_PUBLIC_API_V2_URL"]
+        c2["analyses · assistant · me · privacy"]
     end
 
-    upload --> fa
-    results --> fa
-    camera --> fc
+    tabs --> fq
+    flow --> fa
+    flow --> fc
+    saved --> fa
     chat --> fs
-    home --> fh
-    account --> fac
-    fa --> c1
-    c1 -- "POST /api/v2/analyses" --> v2["V2 FastAPI"]
-    c1 -. "Milestone 3: POST /api/v2/analyses" .-> backend["FastAPI"]
+    auth --> fau
+    acct --> fac
+    fa --> c2
+    fs --> c2
+    fac --> c2
+    c2 --> c1
+    c1 -- "HTTPS /api/v2" --> v2["FastAPI on Cloud Run"]
 ```
 
 ---
 
 ## 10. V1 → V2 migration map
 
-What each V1 piece becomes. V1 code stays read-only under `legacy/`.
+What each V1 piece became. V1 code stays read-only under `legacy/`.
 
 ```mermaid
 flowchart LR
@@ -348,11 +378,11 @@ flowchart LR
         mobile["Expo mobile app"]
         fast["FastAPI"]
         intel["intelligence/ml + expert"]
-        pg[("PostgreSQL")]
-        obj[("Object storage")]
-        idp["Managed identity provider"]
-        ss["SecureStore"]
-        conv["Persisted conversations"]
+        pg[("Supabase PostgreSQL")]
+        obj[("Supabase Storage")]
+        idp["Supabase Auth"]
+        ss["Secure storage"]
+        conv["Stateless chat<br/>(nothing stored yet)"]
     end
 
     web --> mobile
@@ -370,23 +400,71 @@ flowchart LR
 
 ## 11. Implementation status
 
-What exists today versus the plan in
-[`docs/v2/IMPLEMENTATION_PLAN.md`](../v2/IMPLEMENTATION_PLAN.md). Update this
-diagram when a milestone step lands.
+What exists as of 2026-12-08, against
+[`docs/v2/IMPLEMENTATION_PLAN.md`](../v2/IMPLEMENTATION_PLAN.md). Dark: done.
+Light: built, with a walkthrough or a test still open. White: not started.
+Update this diagram when a milestone step lands.
 
 ```mermaid
 flowchart LR
-    m1["M1 Repository foundation<br/>layout (built) docs (built)<br/>FastAPI /api/v2/health (built)<br/>Expo SDK 58 app (built)<br/>tests and CI (built)"]
-    m2["M2 Intelligence migration"]
-    m3["M3 Analysis API"]
-    m4["M4 Mobile vertical slice<br/>photo, intake and result on the V2 API<br/>physical-phone test left"]
-    m5["M5 Persistence"]
-    m6["M6 Identity and authorization"]
-    m7["M7 AI explanation"]
-    m8["M8 Demo candidate"]
+    m1["M1 Repository foundation<br/>done"]
+    m2["M2 Intelligence migration<br/>built · walkthrough left"]
+    m3["M3 Analysis API<br/>built · walkthrough left"]
+    m4["M4 Mobile vertical slice<br/>built · phone test left"]
+    m5["M5 Persistence<br/>in progress"]
+    m6["M6 Identity and authorization<br/>in progress"]
+    m7["M7 AI explanation<br/>chat on Gemini built"]
+    m9["M9 Hosting<br/>deployed · phone test left"]
+    m8["M8 Demo candidate<br/>not started"]
 
-    m1 --> m2 --> m3 --> m4 --> m5 --> m6 --> m7 --> m8
+    m1 --> m2 --> m3 --> m4 --> m5 --> m6 --> m7 --> m9 --> m8
 
     style m1 fill:#1f6f8b,color:#ffffff
+    style m2 fill:#f3d2bb
+    style m3 fill:#f3d2bb
     style m4 fill:#f3d2bb
+    style m5 fill:#f3d2bb
+    style m6 fill:#f3d2bb
+    style m7 fill:#f3d2bb
+    style m9 fill:#f3d2bb
+```
+
+---
+
+## 12. Deployment
+
+Where each part runs (ADR 0006). The fuller picture, with the build steps and
+where every key lives, is [`V2_DEPLOYMENT.svg`](V2_DEPLOYMENT.svg). Secrets live in Secret Manager and reach the
+service as environment variables; none are in the image, the repository, or
+the app.
+
+```mermaid
+flowchart LR
+    phone["Phone<br/>Expo app"]
+
+    subgraph gcp["Google Cloud · project cs460v2"]
+        run["Cloud Run · skinai-api · us-east5<br/>1 vCPU · 2 GiB · 0–3 instances<br/>FastAPI + ResNet50 + expert system"]
+        sm["Secret Manager<br/>database URL · service-role key · Gemini key"]
+        ar["Artifact Registry<br/>API images"]
+        cb["Cloud Build<br/>services/api/cloudbuild.yaml"]
+        gem["Gemini API"]
+    end
+
+    subgraph supa["Supabase · AWS us-east-2"]
+        sauth["Auth"]
+        spg[("PostgreSQL")]
+        sst[("Storage")]
+    end
+
+    gh["GitHub release<br/>model file + SHA-256 in manifest"]
+
+    phone -- "HTTPS /api/v2" --> run
+    phone -- "sign in" --> sauth
+    run --> spg
+    run --> sst
+    run -- "token keys" --> sauth
+    run --> gem
+    sm -. "env vars at start" .-> run
+    cb -- "build, verify model" --> ar --> run
+    gh -- "download at build" --> cb
 ```

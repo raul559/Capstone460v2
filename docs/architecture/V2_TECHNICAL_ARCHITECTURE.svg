@@ -47,7 +47,7 @@
   <rect x="220" y="200" width="290" height="70" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
   <rect x="220" y="200" width="5" height="70" fill="#0078D4"/>
   <text x="238" y="228" class="card">Screens</text>
-  <text x="238" y="250" class="csub">Home, scan, questions, results, history</text>
+  <text x="238" y="250" class="csub">Home, scan, questions, results, history, chat</text>
 
   <rect x="220" y="285" width="290" height="70" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
   <rect x="220" y="285" width="5" height="70" fill="#0078D4"/>
@@ -81,7 +81,7 @@
   <line x1="620" y1="148" x2="650" y2="148" stroke="#0078D4" stroke-width="2"/>
   <line x1="620" y1="158" x2="650" y2="158" stroke="#0078D4" stroke-width="2"/>
   <text x="662" y="154" class="zone">Backend</text>
-  <text x="662" y="172" class="zsub">One FastAPI app, written in Python</text>
+  <text x="662" y="172" class="zsub">One FastAPI app in Python, hosted on Google Cloud Run</text>
 
   <rect x="620" y="195" width="620" height="125" rx="6" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.5"/>
   <text x="636" y="220" class="card">API</text>
@@ -90,9 +90,9 @@
   <rect x="786" y="234" width="150" height="30" rx="3" fill="#FFFFFF" stroke="#A9CCEB"/>
   <text x="861" y="254" class="mono" text-anchor="middle">GET /analyses/{id}</text>
   <rect x="946" y="234" width="130" height="30" rx="3" fill="#FFFFFF" stroke="#A9CCEB"/>
-  <text x="1011" y="254" class="mono" text-anchor="middle">/report</text>
+  <text x="1011" y="254" class="mono" text-anchor="middle">/assistant</text>
   <rect x="1086" y="234" width="140" height="30" rx="3" fill="#FFFFFF" stroke="#A9CCEB"/>
-  <text x="1156" y="254" class="mono" text-anchor="middle">/conversations</text>
+  <text x="1156" y="254" class="mono" text-anchor="middle">/me · /privacy</text>
   <rect x="636" y="274" width="140" height="30" rx="3" fill="#FFFFFF" stroke="#A9CCEB"/>
   <text x="706" y="294" class="mono" text-anchor="middle">/health</text>
   <rect x="786" y="274" width="440" height="30" rx="3" fill="#FFFFFF" stroke="#0078D4" stroke-dasharray="4 3"/>
@@ -107,7 +107,7 @@
   <rect x="1036" y="374" width="190" height="44" rx="4" fill="#F3F2F1" stroke="#C8C6C4"/>
   <text x="1131" y="401" class="chip" text-anchor="middle">Image storage</text>
   <rect x="636" y="428" width="190" height="44" rx="4" fill="#F3F2F1" stroke="#C8C6C4"/>
-  <text x="731" y="455" class="chip" text-anchor="middle">Reports</text>
+  <text x="731" y="455" class="chip" text-anchor="middle">Accounts</text>
   <rect x="836" y="428" width="190" height="44" rx="4" fill="#F3F2F1" stroke="#C8C6C4"/>
   <text x="931" y="455" class="chip" text-anchor="middle">Expert system</text>
   <rect x="1036" y="428" width="190" height="44" rx="4" fill="#F3F2F1" stroke="#C8C6C4"/>
@@ -149,14 +149,14 @@
     <path d="M1360,241 a20,7 0 0 0 40,0"/>
   </g>
   <text x="1420" y="232" class="card">PostgreSQL database</text>
-  <text x="1420" y="252" class="csub">Accounts, analyses, results and reports</text>
+  <text x="1420" y="252" class="csub">Accounts, analyses and results (Supabase)</text>
   <rect x="1340" y="315" width="400" height="100" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
   <g fill="none" stroke="#0078D4" stroke-width="2">
     <path d="M1362,342 h36 l-4,40 h-28 z"/>
     <path d="M1360,342 h40"/>
     <rect x="1374" y="356" width="12" height="10" rx="1"/>
   </g>
-  <text x="1420" y="352" class="card">Private photo storage</text>
+  <text x="1420" y="352" class="card">Private photo storage (Supabase)</text>
   <text x="1420" y="372" class="csub">Photos are encrypted and only shared</text>
   <text x="1420" y="390" class="csub">through temporary links</text>
 
@@ -165,16 +165,16 @@
   <rect x="1340" y="540" width="400" height="90" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
   <path d="M1380,560 l6,16 l16,6 l-16,6 l-6,16 l-6,-16 l-16,-6 l16,-6 z" fill="none" stroke="#0078D4" stroke-width="2"/>
   <text x="1420" y="575" class="card">Gemini</text>
-  <text x="1420" y="595" class="csub">Writes a plain-language summary</text>
+  <text x="1420" y="595" class="csub">Answers chat questions about a result</text>
   <text x="1420" y="613" class="csub" style="fill:#A4262C">Cannot change the risk level</text>
   <rect x="1340" y="650" width="400" height="90" rx="4" fill="#FFFFFF" stroke="#C8C6C4"/>
   <g fill="none" stroke="#0078D4" stroke-width="2">
     <circle cx="1370" cy="695" r="9"/>
     <path d="M1379,695 h26 M1397,695 v8 M1404,695 v6"/>
   </g>
-  <text x="1420" y="685" class="card">Sign-in provider</text>
-  <text x="1420" y="705" class="csub">Handles login</text>
-  <text x="1420" y="723" class="csub">Provider not chosen yet</text>
+  <text x="1420" y="685" class="card">Supabase Auth</text>
+  <text x="1420" y="705" class="csub">Email and password sign-in</text>
+  <text x="1420" y="723" class="csub">The API checks every login token</text>
 
   <line x1="530" y1="258" x2="616" y2="258" stroke="#0078D4" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <text x="573" y="244" class="lbl" text-anchor="middle">HTTPS</text>
@@ -206,7 +206,7 @@
   <circle cx="72" cy="910" r="11" fill="#0078D4"/><text x="72" y="915" class="step" text-anchor="middle" style="font-size:12px">2</text>
   <text x="94" y="915" class="leg">The app sends the photo and symptom answers to the backend.</text>
   <circle cx="72" cy="938" r="11" fill="#0078D4"/><text x="72" y="943" class="step" text-anchor="middle" style="font-size:12px">3</text>
-  <text x="94" y="943" class="leg">The backend checks the login with the sign-in provider.</text>
+  <text x="94" y="943" class="leg">The backend checks the login token against Supabase Auth's public keys.</text>
   <circle cx="72" cy="966" r="11" fill="#0078D4"/><text x="72" y="971" class="step" text-anchor="middle" style="font-size:12px">4</text>
   <text x="94" y="971" class="leg">If the photo is clear enough, it is saved to private storage.</text>
   <circle cx="72" cy="994" r="11" fill="#0078D4"/><text x="72" y="999" class="step" text-anchor="middle" style="font-size:12px">5</text>
@@ -214,7 +214,7 @@
   <circle cx="72" cy="1022" r="11" fill="#0078D4"/><text x="72" y="1027" class="step" text-anchor="middle" style="font-size:12px">6</text>
   <text x="94" y="1027" class="leg">The result is saved to the database and sent back to the app.</text>
   <circle cx="72" cy="1050" r="11" fill="#0078D4"/><text x="72" y="1055" class="step" text-anchor="middle" style="font-size:12px">7</text>
-  <text x="94" y="1055" class="leg">Gemini can add a plain-language summary, but it can't change the result.</text>
+  <text x="94" y="1055" class="leg">In the chat, Gemini explains the saved result, but it can't change it.</text>
 
   <rect x="980" y="820" width="780" height="250" rx="8" fill="#FFFFFF" stroke="#C8C6C4"/>
   <text x="1000" y="852" class="zone">Also in the design</text>

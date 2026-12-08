@@ -2,7 +2,10 @@
 
 File: `docs/architecture/decisions/0006-hosting-cloud-run-supabase-gemini.md`
 
-- **Status:** Proposed. Needs the team's agreement before Milestone 9 work starts.
+- **Status:** Deployed for development on 2026-12-08 by the student lead
+  (`skinai-api`, `us-east5`, project `cs460v2`). Team agreement is still to be
+  recorded here. Picture of the result:
+  [`V2_DEPLOYMENT.svg`](../V2_DEPLOYMENT.svg).
 - **Date:** 2026-12-08
 - **Milestone:** 9 (Hosting). Must land before the Milestone 8 demo, so the app
   works away from a developer's computer.

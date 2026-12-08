@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1540" width="1900" height="1540" role="img" aria-labelledby="t d">
+  <title id="t">SkinAI V2 API: UML class diagram</title>
+  <desc id="d">Packages and main classes of services/api and intelligence/, with dependencies pointing inward: routes, services, repositories and provider adapters, intelligence, schemas, database models and core.</desc>
+  <defs>
+    <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#323130" stroke-width="1.5"/></marker>
+    <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M1,1 L13,7 L1,13 z" fill="#FFFFFF" stroke="#323130" stroke-width="1.4"/></marker>
+    <marker id="diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 z" fill="#323130"/></marker>
+    <marker id="odiamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 z" fill="#FFFFFF" stroke="#323130"/></marker>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #323130; }
+      .h1 { font-size: 30px; font-weight: 600; }
+      .sub { font-size: 16px; fill: #605E5C; }
+      .pk { font-size: 14px; font-weight: 600; fill: #004E8C; }
+      .pn { font-size: 12px; fill: #605E5C; font-style: italic; }
+      .st { font-size: 11.5px; fill: #605E5C; }
+      .nm { font-size: 14px; font-weight: 600; }
+      .it { font-style: italic; }
+      .mb { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; }
+      .rl { font-size: 12px; fill: #605E5C; font-style: italic; }
+      .leg { font-size: 13px; }
+    </style>
+  </defs>
+  <rect width="1900" height="1540" fill="#FFFFFF"/>
+  <text x="40" y="46" class="h1">SkinAI V2 API: UML class diagram</text>
+  <text x="40" y="72" class="sub">services/api/app and intelligence/, as built on 2026-12-08. Module-level functions are shown as «module» boxes. Dependencies point inward.</text>
+
+  <path d="M40,120 h168.6 v-22 h-168.6 z" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="52" y="114" class="pk">app.api (transport)</text>
+  <rect x="40" y="120" width="1820" height="230" fill="#F8FBFE" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="1850" y="138" class="pn" text-anchor="end">thin handlers: validate, call one service, return a schema</text>
+  <rect x="60" y="145" width="344" height="146" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="232.0" y="161" class="st" text-anchor="middle">«module»</text>
+  <text x="232.0" y="179" class="nm" text-anchor="middle">routes.analyses</text>
+  <line x1="60" y1="185" x2="404" y2="185" stroke="#605E5C"/>
+  <text x="68" y="201" class="mb">POST /analyses → create_analysis()</text>
+  <text x="68" y="217" class="mb">GET /analyses → list_analyses()</text>
+  <text x="68" y="233" class="mb">GET /analyses/{id} → read_analysis()</text>
+  <text x="68" y="249" class="mb">GET /analyses/{id}/image → read_analysis_image()</text>
+  <text x="68" y="265" class="mb">DELETE /analyses/{id} → delete_analysis()</text>
+  <text x="68" y="281" class="mb">no_store()  (Cache-Control: no-store)</text>
+  <rect x="419" y="145" width="344" height="98" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="591.0" y="161" class="st" text-anchor="middle">«module»</text>
+  <text x="591.0" y="179" class="nm" text-anchor="middle">routes.assistant</text>
+  <line x1="419" y1="185" x2="763" y2="185" stroke="#605E5C"/>
+  <text x="427" y="201" class="mb">POST /assistant/messages</text>
+  <text x="427" y="217" class="mb">  → send_message(request, user,</text>
+  <text x="427" y="233" class="mb">     session, model): AssistantReply</text>
+  <rect x="778" y="145" width="344" height="98" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="950.0" y="161" class="st" text-anchor="middle">«module»</text>
+  <text x="950.0" y="179" class="nm" text-anchor="middle">routes.me</text>
+  <line x1="778" y1="185" x2="1122" y2="185" stroke="#605E5C"/>
+  <text x="786" y="201" class="mb">GET /me → read_me()</text>
+  <text x="786" y="217" class="mb">PUT /me/profile → update_my_profile()</text>
+  <text x="786" y="233" class="mb">GET /me/data → read_my_data()</text>
+  <rect x="1137" y="145" width="344" height="82" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1309.0" y="161" class="st" text-anchor="middle">«module»</text>
+  <text x="1309.0" y="179" class="nm" text-anchor="middle">routes.privacy · routes.health</text>
+  <line x1="1137" y1="185" x2="1481" y2="185" stroke="#605E5C"/>
+  <text x="1145" y="201" class="mb">GET /privacy → read_privacy_notice()</text>
+  <text x="1145" y="217" class="mb">GET /health → health_check()</text>
+  <rect x="1496" y="145" width="344" height="146" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1668.0" y="161" class="st" text-anchor="middle">«module»</text>
+  <text x="1668.0" y="179" class="nm" text-anchor="middle">api.dependencies</text>
+  <line x1="1496" y1="185" x2="1840" y2="185" stroke="#605E5C"/>
+  <text x="1504" y="201" class="mb">get_current_user(): User</text>
+  <text x="1504" y="217" class="mb">get_session(): Session</text>
+  <text x="1504" y="233" class="mb">get_image_storage(): ImageStorage</text>
+  <text x="1504" y="249" class="mb">get_predictor(): ImagePredictor</text>
+  <text x="1504" y="265" class="mb">get_assistant_model(): AssistantModel</text>
+  <text x="1504" y="281" class="mb">get_token_verifier(): TokenVerifier</text>
+  <path d="M40,400 h205.60000000000002 v-22 h-205.60000000000002 z" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="52" y="394" class="pk">app.services (use cases)</text>
+  <rect x="40" y="400" width="1820" height="335" fill="#F8FBFE" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="1850" y="418" class="pn" text-anchor="end">orchestration; no HTTP, no SQL</text>
+  <rect x="60" y="425" width="344" height="140" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="232.0" y="441" class="st" text-anchor="middle">«module»</text>
+  <text x="232.0" y="459" class="nm" text-anchor="middle">analysis_creation</text>
+  <line x1="60" y1="465" x2="404" y2="465" stroke="#605E5C"/>
+  <text x="68" y="481" class="mb">Submission: image_bytes, intake,</text>
+  <text x="68" y="497" class="mb">  idempotency_key</text>
+  <line x1="60" y1="507" x2="404" y2="507" stroke="#605E5C"/>
+  <text x="68" y="523" class="mb">create_analysis(session, user,</text>
+  <text x="68" y="539" class="mb">  submission, storage, predictor)</text>
+  <text x="68" y="555" class="mb">  : (AnalysisDetail, created)</text>
+  <rect x="419" y="425" width="344" height="124" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="591.0" y="441" class="st" text-anchor="middle">«module»</text>
+  <text x="591.0" y="459" class="nm" text-anchor="middle">analysis_pipeline</text>
+  <line x1="419" y1="465" x2="763" y2="465" stroke="#605E5C"/>
+  <text x="427" y="481" class="mb">PipelineOutcome: model_output,</text>
+  <text x="427" y="497" class="mb">  expert_result, failure_code</text>
+  <line x1="419" y1="507" x2="763" y2="507" stroke="#605E5C"/>
+  <text x="427" y="523" class="mb">run_pipeline(image, intake, predictor)</text>
+  <text x="427" y="539" class="mb">  : PipelineOutcome</text>
+  <rect x="419" y="575" width="344" height="92" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="591.0" y="591" class="st" text-anchor="middle">«interface»</text>
+  <text x="591.0" y="609" class="nm it" text-anchor="middle">ImagePredictor</text>
+  <line x1="419" y1="615" x2="763" y2="615" stroke="#605E5C"/>
+  <text x="427" y="631" class="mb">model_version: str</text>
+  <line x1="419" y1="641" x2="763" y2="641" stroke="#605E5C"/>
+  <text x="427" y="657" class="mb">predict(image): ModelOutput</text>
+  <rect x="778" y="425" width="344" height="146" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="950.0" y="441" class="st" text-anchor="middle">«module»</text>
+  <text x="950.0" y="459" class="nm" text-anchor="middle">analysis_service</text>
+  <line x1="778" y1="465" x2="1122" y2="465" stroke="#605E5C"/>
+  <text x="786" y="481" class="mb">get_analysis(session, user, id): AnalysisDetail</text>
+  <text x="786" y="497" class="mb">list_analyses(session, user, limit, cursor)</text>
+  <text x="786" y="513" class="mb">get_image_link(…): ImageLink</text>
+  <text x="786" y="529" class="mb">delete_analysis(…)</text>
+  <text x="786" y="545" class="mb">upload_validation.validate_upload()</text>
+  <text x="786" y="561" class="mb">history_cursor.encode/decode_cursor()</text>
+  <rect x="1137" y="425" width="344" height="140" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1309.0" y="441" class="st" text-anchor="middle">«module»</text>
+  <text x="1309.0" y="459" class="nm" text-anchor="middle">assistant_service</text>
+  <line x1="1137" y1="465" x2="1481" y2="465" stroke="#605E5C"/>
+  <text x="1145" y="481" class="mb">DECLINED_REPLY: str</text>
+  <line x1="1137" y1="491" x2="1481" y2="491" stroke="#605E5C"/>
+  <text x="1145" y="507" class="mb">reply(session, user, request, model)</text>
+  <text x="1145" y="523" class="mb">  : AssistantReply</text>
+  <text x="1145" y="539" class="mb">context_for(session, user, request): str</text>
+  <text x="1145" y="555" class="mb">to_model_turns(history, message)</text>
+  <rect x="1137" y="595" width="344" height="124" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1309.0" y="611" class="st" text-anchor="middle">«module»</text>
+  <text x="1309.0" y="629" class="nm" text-anchor="middle">assistant_prompt</text>
+  <line x1="1137" y1="635" x2="1481" y2="635" stroke="#605E5C"/>
+  <text x="1145" y="651" class="mb">PROMPT_VERSION = &quot;assistant-v1&quot;</text>
+  <text x="1145" y="667" class="mb">SYSTEM_RULES: str</text>
+  <line x1="1137" y1="677" x2="1481" y2="677" stroke="#605E5C"/>
+  <text x="1145" y="693" class="mb">describe_analysis(AnalysisDetail): str</text>
+  <text x="1145" y="709" class="mb">system_instruction(context): str</text>
+  <rect x="1496" y="425" width="344" height="130" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1668.0" y="441" class="st" text-anchor="middle">«module»</text>
+  <text x="1668.0" y="459" class="nm" text-anchor="middle">user_service · data_inventory · privacy</text>
+  <line x1="1496" y1="465" x2="1840" y2="465" stroke="#605E5C"/>
+  <text x="1504" y="481" class="mb">resolve_user(session, subject): User</text>
+  <text x="1504" y="497" class="mb">get_me(…) · update_profile(…)</text>
+  <text x="1504" y="513" class="mb">get_my_data(…): MyDataInventory</text>
+  <text x="1504" y="529" class="mb">get_privacy_notice(): PrivacyNotice</text>
+  <text x="1504" y="545" class="mb">model_loading.load_predictor_at_startup()</text>
+  <path d="M40,795 h250.0 v-22 h-250.0 z" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="52" y="789" class="pk">app.repositories (persistence)</text>
+  <rect x="40" y="795" width="860" height="250" fill="#F8FBFE" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="890" y="813" class="pn" text-anchor="end">the only code that runs SQL</text>
+  <rect x="60" y="820" width="270" height="156" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="195.0" y="836" class="st" text-anchor="middle">«module»</text>
+  <text x="195.0" y="854" class="nm" text-anchor="middle">analysis_repository</text>
+  <line x1="60" y1="860" x2="330" y2="860" stroke="#605E5C"/>
+  <text x="68" y="876" class="mb">AnalysisRow · SummaryRow</text>
+  <text x="68" y="892" class="mb">PredictionRow · PageAfter</text>
+  <line x1="60" y1="902" x2="330" y2="902" stroke="#605E5C"/>
+  <text x="68" y="918" class="mb">get_owned_analysis(s, user_id, id)</text>
+  <text x="68" y="934" class="mb">list_owned_analyses(…)</text>
+  <text x="68" y="950" class="mb">get_owned_image_key(…)</text>
+  <text x="68" y="966" class="mb">mark_deleted(…)</text>
+  <rect x="345" y="820" width="270" height="140" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="480.0" y="836" class="st" text-anchor="middle">«module»</text>
+  <text x="480.0" y="854" class="nm" text-anchor="middle">analysis_writes</text>
+  <line x1="345" y1="860" x2="615" y2="860" stroke="#605E5C"/>
+  <text x="353" y="876" class="mb">NewAnalysis</text>
+  <line x1="345" y1="886" x2="615" y2="886" stroke="#605E5C"/>
+  <text x="353" y="902" class="mb">find_by_idempotency_key(…)</text>
+  <text x="353" y="918" class="mb">insert_analysis / insert_intake</text>
+  <text x="353" y="934" class="mb">insert_predictions</text>
+  <text x="353" y="950" class="mb">insert_expert_result</text>
+  <rect x="630" y="820" width="270" height="114" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="765.0" y="836" class="st" text-anchor="middle">«module»</text>
+  <text x="765.0" y="854" class="nm" text-anchor="middle">user_repository</text>
+  <line x1="630" y1="860" x2="900" y2="860" stroke="#605E5C"/>
+  <text x="638" y="876" class="mb">get_or_create_by_subject(…)</text>
+  <text x="638" y="892" class="mb">get_profile(…)</text>
+  <text x="638" y="908" class="mb">upsert_profile(…)</text>
+  <text x="638" y="924" class="mb">data_inventory.count_analyses()</text>
+  <path d="M960,795 h294.40000000000003 v-22 h-294.40000000000003 z" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="972" y="789" class="pk">app.integrations (provider adapters)</text>
+  <rect x="960" y="795" width="900" height="265" fill="#F8FBFE" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="1850" y="813" class="pn" text-anchor="end">the only code that calls a provider</text>
+  <rect x="985" y="820" width="400" height="98" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="1185.0" y="836" class="st" text-anchor="middle">«interface»</text>
+  <text x="1185.0" y="854" class="nm it" text-anchor="middle">ImageStorage</text>
+  <line x1="985" y1="860" x2="1385" y2="860" stroke="#605E5C"/>
+  <text x="993" y="876" class="mb">put(key, data, mime_type)</text>
+  <text x="993" y="892" class="mb">delete(key)</text>
+  <text x="993" y="908" class="mb">signed_read_url(key, ttl): str</text>
+  <rect x="985" y="950" width="400" height="80" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1185.0" y="968" class="nm" text-anchor="middle">SupabaseImageStorage</text>
+  <line x1="985" y1="978" x2="1385" y2="978" stroke="#605E5C"/>
+  <text x="993" y="994" class="mb">bucket · service-role key (secret)</text>
+  <line x1="985" y1="1004" x2="1385" y2="1004" stroke="#605E5C"/>
+  <text x="993" y="1020" class="mb">put · delete · signed_read_url</text>
+  <rect x="1435" y="820" width="400" height="124" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="1635.0" y="836" class="st" text-anchor="middle">«interface»</text>
+  <text x="1635.0" y="854" class="nm it" text-anchor="middle">AssistantModel</text>
+  <line x1="1435" y1="860" x2="1835" y2="860" stroke="#605E5C"/>
+  <text x="1443" y="876" class="mb">provider: str</text>
+  <text x="1443" y="892" class="mb">model: str</text>
+  <line x1="1435" y1="902" x2="1835" y2="902" stroke="#605E5C"/>
+  <text x="1443" y="918" class="mb">generate(system_instruction,</text>
+  <text x="1443" y="934" class="mb">  turns: list[ModelTurn]): str</text>
+  <rect x="1435" y="970" width="400" height="80" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1635.0" y="988" class="nm" text-anchor="middle">GeminiAssistantModel</text>
+  <line x1="1435" y1="998" x2="1835" y2="998" stroke="#605E5C"/>
+  <text x="1443" y="1014" class="mb">thinkingLevel low · 2048 tokens</text>
+  <line x1="1435" y1="1024" x2="1835" y2="1024" stroke="#605E5C"/>
+  <text x="1443" y="1040" class="mb">generate(…)  → REST generateContent</text>
+  <path d="M1185,950 V920" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+  <path d="M1635,970 V946" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+  <path d="M40,1105 h309.2 v-22 h-309.2 z" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="52" y="1099" class="pk">intelligence (no web or database code)</text>
+  <rect x="40" y="1105" width="860" height="300" fill="#F8FBFE" stroke="#0078D4" stroke-width="1.3"/>
+  <rect x="60" y="1130" width="270" height="96" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="195.0" y="1148" class="nm" text-anchor="middle">ml.Predictor</text>
+  <line x1="60" y1="1158" x2="330" y2="1158" stroke="#605E5C"/>
+  <text x="68" y="1174" class="mb">model_version</text>
+  <text x="68" y="1190" class="mb">preprocessing_version</text>
+  <line x1="60" y1="1200" x2="330" y2="1200" stroke="#605E5C"/>
+  <text x="68" y="1216" class="mb">predict(image): ModelOutput</text>
+  <rect x="60" y="1265" width="270" height="96" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="195.0" y="1283" class="nm" text-anchor="middle">ml.ModelOutput</text>
+  <line x1="60" y1="1293" x2="330" y2="1293" stroke="#605E5C"/>
+  <text x="68" y="1309" class="mb">probabilities: ClassProbability[7]</text>
+  <text x="68" y="1325" class="mb">model_version · preprocessing_version</text>
+  <line x1="60" y1="1335" x2="330" y2="1335" stroke="#605E5C"/>
+  <text x="68" y="1351" class="mb">ranked()</text>
+  <rect x="345" y="1130" width="260" height="96" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="475.0" y="1148" class="nm" text-anchor="middle">ml.ModelManifest</text>
+  <line x1="345" y1="1158" x2="605" y2="1158" stroke="#605E5C"/>
+  <text x="353" y="1174" class="mb">model_version · sha256</text>
+  <text x="353" y="1190" class="mb">artifact_path · classes</text>
+  <line x1="345" y1="1200" x2="605" y2="1200" stroke="#605E5C"/>
+  <text x="353" y="1216" class="mb">load_manifest() · verify_artifact()</text>
+  <rect x="620" y="1130" width="260" height="98" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="750.0" y="1146" class="st" text-anchor="middle">«module»</text>
+  <text x="750.0" y="1164" class="nm" text-anchor="middle">expert.engine</text>
+  <line x1="620" y1="1170" x2="880" y2="1170" stroke="#605E5C"/>
+  <text x="628" y="1186" class="mb">evaluate(predictions, intake)</text>
+  <text x="628" y="1202" class="mb">  : ExpertResult</text>
+  <text x="628" y="1218" class="mb">select_risk_level(facts)</text>
+  <rect x="620" y="1265" width="260" height="86" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="750.0" y="1283" class="nm" text-anchor="middle">expert.ExpertResult</text>
+  <line x1="620" y1="1293" x2="880" y2="1293" stroke="#605E5C"/>
+  <text x="628" y="1309" class="mb">risk_level · facts</text>
+  <text x="628" y="1325" class="mb">trace: TraceStep[]</text>
+  <text x="628" y="1341" class="mb">rule_set_version</text>
+  <path d="M195,1226 V1265" fill="none" stroke="#323130" stroke-width="1.4" marker-start="url(#odiamond)"/>
+  <path d="M750,1228 V1263" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#open)"/>
+  <path d="M960,1105 h309.2 v-22 h-309.2 z" fill="#EFF6FC" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="972" y="1099" class="pk">app.schemas · app.db.models · app.core</text>
+  <rect x="960" y="1105" width="900" height="315" fill="#F8FBFE" stroke="#0078D4" stroke-width="1.3"/>
+  <text x="1850" y="1123" class="pn" text-anchor="end">contracts, storage shapes, cross-cutting</text>
+  <rect x="980" y="1130" width="270" height="114" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1115.0" y="1146" class="st" text-anchor="middle">«Pydantic»</text>
+  <text x="1115.0" y="1164" class="nm" text-anchor="middle">AnalysisDetail</text>
+  <line x1="980" y1="1170" x2="1250" y2="1170" stroke="#605E5C"/>
+  <text x="988" y="1186" class="mb">id: UUID · status</text>
+  <text x="988" y="1202" class="mb">risk_level? · failure_code?</text>
+  <text x="988" y="1218" class="mb">model / rule_set / preprocessing_version</text>
+  <text x="988" y="1234" class="mb">predictions: Prediction[]</text>
+  <rect x="980" y="1280" width="270" height="98" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1115.0" y="1296" class="st" text-anchor="middle">«Pydantic»</text>
+  <text x="1115.0" y="1314" class="nm" text-anchor="middle">AssistantRequest</text>
+  <line x1="980" y1="1320" x2="1250" y2="1320" stroke="#605E5C"/>
+  <text x="988" y="1336" class="mb">message (1–1000) · history ≤ 12</text>
+  <text x="988" y="1352" class="mb">analysis_id? XOR condition?</text>
+  <text x="988" y="1368" class="mb">extra fields forbidden</text>
+  <rect x="1265" y="1325" width="160" height="82" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1345.0" y="1341" class="st" text-anchor="middle">«Pydantic»</text>
+  <text x="1345.0" y="1359" class="nm" text-anchor="middle">AssistantReply</text>
+  <line x1="1265" y1="1365" x2="1425" y2="1365" stroke="#605E5C"/>
+  <text x="1273" y="1381" class="mb">reply · provider</text>
+  <text x="1273" y="1397" class="mb">model · prompt_version</text>
+  <rect x="1265" y="1130" width="160" height="82" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1345.0" y="1146" class="st" text-anchor="middle">«ORM»</text>
+  <text x="1345.0" y="1164" class="nm" text-anchor="middle">User</text>
+  <line x1="1265" y1="1170" x2="1425" y2="1170" stroke="#605E5C"/>
+  <text x="1273" y="1186" class="mb">id · identity_subject</text>
+  <text x="1273" y="1202" class="mb">role</text>
+  <rect x="1265" y="1240" width="160" height="66" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1345.0" y="1256" class="st" text-anchor="middle">«ORM»</text>
+  <text x="1345.0" y="1274" class="nm" text-anchor="middle">UserProfile</text>
+  <line x1="1265" y1="1280" x2="1425" y2="1280" stroke="#605E5C"/>
+  <text x="1273" y="1296" class="mb">first/last_name?</text>
+  <rect x="1440" y="1130" width="200" height="98" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1540.0" y="1146" class="st" text-anchor="middle">«core»</text>
+  <text x="1540.0" y="1164" class="nm" text-anchor="middle">Settings</text>
+  <line x1="1440" y1="1170" x2="1640" y2="1170" stroke="#605E5C"/>
+  <text x="1448" y="1186" class="mb">database_url (secret)</text>
+  <text x="1448" y="1202" class="mb">supabase_url · gemini_model</text>
+  <text x="1448" y="1218" class="mb">gemini_api_key (secret)</text>
+  <rect x="1655" y="1130" width="190" height="66" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1750.0" y="1146" class="st" text-anchor="middle">«core»</text>
+  <text x="1750.0" y="1164" class="nm" text-anchor="middle">TokenVerifier</text>
+  <line x1="1655" y1="1170" x2="1845" y2="1170" stroke="#605E5C"/>
+  <text x="1663" y="1186" class="mb">verify(token): subject</text>
+  <rect x="1440" y="1280" width="405" height="98" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.3"/>
+  <text x="1642.5" y="1296" class="st" text-anchor="middle">«core»</text>
+  <text x="1642.5" y="1314" class="nm" text-anchor="middle">AppError → { code, message }</text>
+  <line x1="1440" y1="1320" x2="1845" y2="1320" stroke="#605E5C"/>
+  <text x="1448" y="1336" class="mb">AnalysisNotFoundError (404) · AuthenticationError (401)</text>
+  <text x="1448" y="1352" class="mb">ModelUnavailable / AssistantUnavailableError (503)</text>
+  <text x="1448" y="1368" class="mb">ImageTooLarge (413) · UnsupportedImageType (415)</text>
+  <path d="M1345,1212 V1240" fill="none" stroke="#323130" stroke-width="1.4" marker-start="url(#diamond)"/>
+  <text x="1356" y="1232" class="rl" text-anchor="start">1 — 0..1</text>
+  <path d="M950,350 V398" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#open)"/>
+  <text x="958" y="380" class="rl" text-anchor="start">uses</text>
+  <path d="M500,735 V793" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#open)"/>
+  <text x="508" y="770" class="rl" text-anchor="start">SQL via</text>
+  <path d="M1560,735 V793" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#open)"/>
+  <text x="1568" y="770" class="rl" text-anchor="start">calls through interfaces</text>
+  <path d="M480,1045 V1103" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#open)"/>
+  <text x="488" y="1080" class="rl" text-anchor="start">runs</text>
+  <path d="M60,1160 H50 V621 H417" fill="none" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+  <text x="409" y="613" class="rl" text-anchor="end">Predictor realizes</text>
+  <rect x="40" y="1440" width="1820" height="70" rx="6" fill="#FFFFFF" stroke="#C8C6C4"/>
+  <path d="M60,1480 h50" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#open)"/>
+  <text x="122" y="1485" class="leg">depends on / calls</text>
+  <path d="M330,1480 h50" stroke="#323130" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+  <text x="392" y="1485" class="leg">realizes an interface</text>
+  <rect x="610" y="1468" width="50" height="24" fill="#FFF" stroke="#605E5C" stroke-dasharray="5 3"/>
+  <text x="672" y="1485" class="leg">«interface» (typing.Protocol)</text>
+  <path d="M930,1480 h50" stroke="#323130" stroke-width="1.4" marker-start="url(#diamond)"/>
+  <text x="992" y="1485" class="leg">owns (composition)</text>
+  <path d="M1190,1480 h50" stroke="#323130" stroke-width="1.4" marker-start="url(#odiamond)"/>
+  <text x="1252" y="1485" class="leg">produces</text>
+  <text x="1420" y="1485" class="leg">Source of truth: the code; rules in REPOSITORY_STRUCTURE.md</text>
+</svg>

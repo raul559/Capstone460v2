@@ -119,8 +119,9 @@ skinai/
 │       │   │   └── routes/
 │       │   │       ├── health.py
 │       │   │       ├── analyses.py        # saved analyses, owner-scoped (list, detail, image link, delete)
-│       │   │       ├── reports.py
-│       │   │       ├── conversations.py
+│       │   │       ├── assistant.py       # POST /assistant/messages: chat about a result (Milestone 7)
+│       │   │       ├── reports.py         # planned
+│       │   │       ├── conversations.py   # planned (stored chats need approval: health information)
 │       │   │       ├── privacy.py         # public data notice (GET /privacy)
 │       │   │       └── me.py              # signed-in user's account (/me, /me/profile, /me/data)
 │       │   ├── schemas/
@@ -138,7 +139,8 @@ skinai/
 │       │   │   ├── data_inventory_service.py
 │       │   │   ├── analysis_service.py
 │       │   │   ├── report_service.py
-│       │   │   ├── assistant_service.py
+│       │   │   ├── assistant_service.py   # context from the saved result; calls the model; stores nothing
+│       │   │   ├── assistant_prompt.py    # versioned rules (assistant-v1) and context wording
 │       │   │   └── storage_service.py
 │       │   ├── repositories/
 │       │   │   ├── analysis_repository.py
@@ -169,7 +171,7 @@ skinai/
 │       │   └── integrations/
 │       │       ├── identity/
 │       │       ├── storage/
-│       │       └── assistant/
+│       │       └── assistant/         # assistant_model.py interface, gemini.py adapter
 │       ├── migrations/
 │       │   └── versions/
 │       ├── sql/                       # pre-Alembic baseline SQL; run by the first revision
@@ -234,6 +236,10 @@ skinai/
 ├── docs/
 │   ├── architecture/
 │   │   ├── V2_ARCHITECTURE.md
+│   │   ├── V2_ARCHITECTURE_DIAGRAMS.md   # Mermaid diagrams (companion to the brief)
+│   │   ├── V2_TECHNICAL_ARCHITECTURE.svg # one-page overview picture
+│   │   ├── V2_DEPLOYMENT.svg             # where each part is hosted (ADR 0006)
+│   │   ├── V2_API_UML.svg                # UML class diagram of the API and intelligence/
 │   │   ├── REPOSITORY_STRUCTURE.md
 │   │   ├── DATA_MODEL.md
 │   │   └── decisions/

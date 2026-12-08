@@ -216,6 +216,23 @@ itself (ADR 0004), and Cloud Run's own sign-in would block the app.
 - **Demo day:** `gcloud run services update skinai-api --region REGION --min-instances 1`
   beforehand (no cold start, costs while on), and `--min-instances 0` after.
 
+### Operating the hosted API
+
+| Task | How |
+|---|---|
+| See errors and requests | `gcloud run services logs read skinai-api --region REGION --limit 100`, or Cloud Run → skinai-api → Logs. Logs never contain message text, photos, or tokens |
+| Roll back a bad deploy | `gcloud run revisions list --service skinai-api --region REGION`, then `gcloud run services update-traffic skinai-api --region REGION --to-revisions <previous-revision>=100` |
+| Rotate a secret (leaked key, new password) | Add a new version in Secret Manager (Console, so the value stays out of shell history), then start a new revision so it is read: `gcloud run services update skinai-api --region REGION --update-labels rotated=$(date +%Y%m%d)`. Disable the old version afterwards |
+| Check spending | Billing → Reports for the project; the budget alert emails at the thresholds set. Gemini calls and Cloud Run time are the main costs |
+| Free space in Artifact Registry | Delete old image tags in Artifact Registry → skinai → api, keeping the one the live revision uses |
+| Stop everything | `gcloud run services delete skinai-api --region REGION` (images and secrets remain until deleted) |
+| Before a demo | Open the Supabase dashboard so a paused free project wakes; set min-instances 1; call `/api/v2/health` |
+
+Not automated yet: deploys run by hand from a developer's computer. A GitHub
+Actions workflow that builds on merge to `main` would need a Google service
+account key or Workload Identity Federation; add it only when manual deploys
+become a bottleneck.
+
 ## Automated tests
 
 | What | Command | Where tests live |

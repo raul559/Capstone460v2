@@ -96,7 +96,7 @@ Preferred production-oriented design:
 - **PostgreSQL** for structured application data
 - **Object storage** for uploaded skin images
   - Amazon S3, Azure Blob Storage, or Google Cloud Storage
-- Proposed provider for both: **Supabase** (managed PostgreSQL and private
+- Chosen provider for both: **Supabase** (managed PostgreSQL and private
   Storage), used only from the API, never from the mobile app. See
   [ADR 0002](decisions/0002-supabase-postgresql-and-storage.md).
 - **Redis** only when needed for caching, rate limits, temporary conversation state, or task queues
@@ -117,14 +117,16 @@ Acceptable prototype alternative:
 
 ### AI Assistant
 
-- Retain Gemini initially if it is already integrated and working
-- Place the provider behind an `AssistantService` interface
+- Gemini sits behind an `AssistantService` and an `AssistantModel` interface
+  (`services/api/app/integrations/assistant/`), called from FastAPI
 - The LLM may explain deterministic results and guide the user through follow-up information
 - The LLM must not independently determine the final risk classification
-- Proposed direction for Milestone 7: the Gemini call stays in FastAPI, and
-  explanations are grounded in curated content retrieved with pgvector in the
-  same Supabase Postgres (no Edge Functions or separate vector store). See
-  [ADR 0003](decisions/0003-llm-explanations-fastapi-and-pgvector.md).
+- Built (ADR 0003, first step "A without D"): `POST /api/v2/assistant/messages`.
+  The server loads the user's saved result by id, under an ownership check, and
+  passes it to Gemini as fixed context with versioned rules (`assistant-v1`).
+  Replies report provider, model, and prompt version. Nothing is stored; logs
+  hold metadata only. Grounding with pgvector and stored explanations remain
+  proposed. See [ADR 0003](decisions/0003-llm-explanations-fastapi-and-pgvector.md).
 
 ### Authentication
 
@@ -537,10 +539,14 @@ Use SecureStore for small secrets and tokens. Do not use ordinary unencrypted st
 ## Hosting
 
 The API, with the model and expert system, runs as one container; Supabase
-holds the database, photos, and sign-in; Gemini is called from the API. The
-proposed host is Google Cloud Run (1 vCPU, 2 GiB, scale to zero) in the region
-nearest Supabase: see [ADR 0006](decisions/0006-hosting-cloud-run-supabase-gemini.md)
-and Milestone 9 in [`IMPLEMENTATION_PLAN.md`](../v2/IMPLEMENTATION_PLAN.md).
+holds the database, photos, and sign-in; Gemini is called from the API. Since
+2026-12-08 the API is deployed on Google Cloud Run as `skinai-api` in
+`us-east5`, next to Supabase's AWS `us-east-2` (1 vCPU, 2 GiB, 0 to 3
+instances; a cold start takes about 25 s). Secrets are in Secret Manager. See
+[ADR 0006](decisions/0006-hosting-cloud-run-supabase-gemini.md), the picture
+[`V2_DEPLOYMENT.svg`](V2_DEPLOYMENT.svg), deploy steps in
+[`DEVELOPMENT.md`](../v2/DEVELOPMENT.md), and Milestone 9 in
+[`IMPLEMENTATION_PLAN.md`](../v2/IMPLEMENTATION_PLAN.md).
 
 ---
 
