@@ -49,6 +49,10 @@ def test_sends_the_system_rules_conversation_and_key_header() -> None:
     assert seen["key"] == KEY
     assert seen["body"]["systemInstruction"] == {"parts": [{"text": "RULES"}]}
     assert [c["role"] for c in seen["body"]["contents"]] == ["user", "model", "user"]
+    config = seen["body"]["generationConfig"]
+    # Thinking shares the output limit; too small a limit cuts answers off.
+    assert config["maxOutputTokens"] >= 2048
+    assert config["thinkingConfig"] == {"thinkingLevel": "low"}
 
 
 def test_joins_multi_part_replies() -> None:

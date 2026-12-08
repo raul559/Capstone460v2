@@ -120,7 +120,7 @@ Git ignores. Never paste it anywhere else:
 
 ```bash
 GEMINI_API_KEY=your-key
-# GEMINI_MODEL=gemini-3.8-flash   # change when Google replaces the model
+# GEMINI_MODEL=gemini-3.5-flash   # change when Google replaces the model
 ```
 
 Use a key from a Google Cloud project **with billing enabled** (the paid tier):

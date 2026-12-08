@@ -15,7 +15,13 @@ from app.integrations.assistant.assistant_model import (
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 # Low temperature: explanations should be steady and plain, not creative.
 TEMPERATURE = 0.3
-MAX_OUTPUT_TOKENS = 700
+# Gemini 3 models think before answering, and the thinking counts against
+# this limit: at 700 the thinking used ~670 and answers were cut off
+# (finishReason MAX_TOKENS, measured 2026-12-08). Room for both.
+MAX_OUTPUT_TOKENS = 2048
+# Low thinking: measured median 2.5 s versus 3.6 s at the default, with
+# answers that still follow the rules (tests/integration/test_real_assistant.py).
+THINKING_LEVEL = "low"
 _BLOCKED_REASONS = {"SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII", "RECITATION"}
 
 
@@ -42,6 +48,7 @@ class GeminiAssistantModel:
             "generationConfig": {
                 "temperature": TEMPERATURE,
                 "maxOutputTokens": MAX_OUTPUT_TOKENS,
+                "thinkingConfig": {"thinkingLevel": THINKING_LEVEL},
             },
         }
         try:

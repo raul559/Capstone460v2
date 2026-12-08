@@ -88,7 +88,7 @@ allows.
   prompt version.
 - The Gemini adapter (`app/integrations/assistant/gemini.py`) calls the REST
   `generateContent` endpoint through httpx; no SDK. The model is a setting
-  (`GEMINI_MODEL`, default `gemini-3.8-flash`).
+  (`GEMINI_MODEL`, default `gemini-3.5-flash`).
 - **Nothing is stored.** Rule 3 (store explanations) is deferred: chat
   messages are health information, and storing additional health information
   needs explicit approval (`CLAUDE.md`). Logs carry provider, model, prompt
