@@ -10,7 +10,7 @@ import { UploadFooter } from '@/features/analysis/components/upload/upload-foote
 import { useImageUpload } from '@/features/analysis/hooks/use-image-upload';
 
 export default function UploadScreen() {
-  const { imageUri, isAnalyzing, chooseImage, openCamera, analyzePhoto } = useImageUpload();
+  const { imageUri, chooseImage, openCamera, analyzePhoto } = useImageUpload();
   const hasImage = Boolean(imageUri);
 
   return (
@@ -24,7 +24,6 @@ export default function UploadScreen() {
 
       <ImageSelectionCard
         imageUri={imageUri}
-        isAnalyzing={isAnalyzing}
         onChooseImage={chooseImage}
         onOpenCamera={openCamera}
       />
@@ -38,11 +37,10 @@ export default function UploadScreen() {
       <LearningNoticeCard />
 
       <PillButton
-        label={isAnalyzing ? 'Analyzing image...' : 'Analyze image'}
-        accessibilityLabel="Analyze selected image"
+        label="Continue to questions"
+        accessibilityLabel="Continue to the questions for the selected image"
         icon="arrowRight"
         disabled={!hasImage}
-        loading={isAnalyzing}
         onPress={analyzePhoto}
       />
 

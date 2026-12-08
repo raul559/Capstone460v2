@@ -10,12 +10,11 @@ const UPLOAD_TILE_SIZE = 52;
 const DIVIDER_HEIGHT = 14;
 
 type Props = {
-  isAnalyzing: boolean;
   onChooseImage: () => void;
   onOpenCamera: () => void;
 };
 
-export function ImageSourceOptions({ isAnalyzing, onChooseImage, onOpenCamera }: Props) {
+export function ImageSourceOptions({ onChooseImage, onOpenCamera }: Props) {
   const styles = createStyles(useTheme());
 
   return (
@@ -33,7 +32,6 @@ export function ImageSourceOptions({ isAnalyzing, onChooseImage, onOpenCamera }:
       <View style={styles.sourceRow}>
         <ImageSourceOption
           label="Photo library"
-          disabled={isAnalyzing}
           onPress={onChooseImage}
         />
 
@@ -42,7 +40,6 @@ export function ImageSourceOptions({ isAnalyzing, onChooseImage, onOpenCamera }:
         <ImageSourceOption
           label="Take a photo"
           icon="camera"
-          disabled={isAnalyzing}
           onPress={onOpenCamera}
         />
       </View>
