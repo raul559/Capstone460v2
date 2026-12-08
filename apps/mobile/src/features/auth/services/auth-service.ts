@@ -47,4 +47,35 @@ export const authService: AuthService = {
     if (!client) return UNAVAILABLE;
     return runAuthCall(() => client.auth.signOut());
   },
+
+  changePassword: async ({ currentPassword, newPassword }) => {
+    const client = supabaseAuthClient;
+    if (!client) return UNAVAILABLE;
+
+    // The email comes from this device's session, never from the form, so the
+    // check can only confirm the signed-in user's own password.
+    let email: string | undefined;
+    try {
+      email = (await client.auth.getSession()).data.session?.user.email;
+    } catch (thrown) {
+      return { ok: false, error: toAuthErrorCode(thrown) };
+    }
+    if (!email) return { ok: false, error: 'not_signed_in' };
+
+    const recheck = await runAuthCall(() =>
+      client.auth.signInWithPassword({ email, password: currentPassword }),
+    );
+    if (!recheck.ok) {
+      return recheck.error === 'invalid_credentials'
+        ? { ok: false, error: 'wrong_current_password' }
+        : recheck;
+    }
+    return runAuthCall(() => client.auth.updateUser({ password: newPassword }));
+  },
+
+  signOutOtherDevices: async () => {
+    const client = supabaseAuthClient;
+    if (!client) return UNAVAILABLE;
+    return runAuthCall(() => client.auth.signOut({ scope: 'others' }));
+  },
 };

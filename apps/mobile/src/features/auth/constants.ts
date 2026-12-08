@@ -8,6 +8,24 @@ export const AUTH_VALIDATION = {
   passwordRequired: 'Enter your password.',
   passwordTooShort: `Use at least ${PASSWORD_MIN_LENGTH} characters.`,
   passwordsDiffer: 'Passwords do not match.',
+  passwordUnchanged: 'Choose a new password that is different from your current one.',
+} as const;
+
+export const PASSWORD_SECURITY_COPY = {
+  eyebrow: 'PASSWORD & SECURITY',
+  title: 'Password & security',
+  description: 'Change your password or sign out of other devices.',
+  changeHeading: 'Change password',
+  changeSubmit: 'Change password',
+  changed: 'Your password was changed.',
+  devicesHeading: 'Other devices',
+  devicesDescription:
+    'Signs out every other phone or browser using your account. This device stays signed in.',
+  devicesSubmit: 'Sign out other devices',
+  devicesDone: 'Other devices are signed out.',
+  signedOutTitle: 'Sign in to manage your password',
+  signedOutBody: 'Password and security settings belong to an account.',
+  successTitle: 'Done',
 } as const;
 
 /** User-safe messages for every auth failure. Never shows raw provider errors. */
@@ -18,6 +36,11 @@ export const AUTH_ERROR_MESSAGES: Record<AuthErrorCode, string> = {
   email_in_use: 'An account with this email already exists. Try signing in instead.',
   weak_password: 'Choose a stronger password: longer, and harder to guess.',
   email_confirmation_required: 'Check your email to confirm your account, then sign in.',
+  wrong_current_password: 'Your current password is incorrect.',
+  same_password: 'Choose a new password that is different from your current one.',
+  reauthentication_needed:
+    'This account needs an extra verification step to change its password, which the app does not support yet.',
+  not_signed_in: 'Your session has ended. Sign in again, then try once more.',
   network: "Couldn't reach SkinAI. Check your connection and try again.",
   unknown: 'Something went wrong. Please try again.',
 };

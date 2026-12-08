@@ -29,6 +29,23 @@ export const registerSchema = z
     path: ['confirmPassword'],
   });
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, { error: AUTH_VALIDATION.passwordRequired }),
+    newPassword: z.string().min(PASSWORD_MIN_LENGTH, { error: AUTH_VALIDATION.passwordTooShort }),
+    confirmPassword: z.string(),
+  })
+  .refine((values) => values.newPassword === values.confirmPassword, {
+    error: AUTH_VALIDATION.passwordsDiffer,
+    path: ['confirmPassword'],
+  })
+  .refine((values) => values.newPassword !== values.currentPassword, {
+    error: AUTH_VALIDATION.passwordUnchanged,
+    path: ['newPassword'],
+  });
+
+export type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;
+
 export type SignInFormInput = z.input<typeof signInSchema>;
 export type SignInFormOutput = z.output<typeof signInSchema>;
 export type RegisterFormInput = z.input<typeof registerSchema>;

@@ -6,6 +6,8 @@ const mockAuth = {
   signInWithPassword: jest.fn(),
   signUp: jest.fn(),
   signOut: jest.fn(),
+  getSession: jest.fn(),
+  updateUser: jest.fn(),
 };
 
 // Tests never reach the live Supabase project. The getter defers reading
@@ -63,5 +65,77 @@ describe('authService (Supabase)', () => {
     mockAuth.signOut.mockRejectedValue(new Error('unexpected'));
 
     await expect(authService.signOut()).resolves.toEqual({ ok: false, error: 'unknown' });
+  });
+});
+
+describe('authService.changePassword', () => {
+  const CHANGE = { currentPassword: 'old-password', newPassword: 'new-password-1' };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockAuth.getSession.mockResolvedValue({
+      data: { session: { user: { email: 'ada@example.com' } } },
+    });
+  });
+
+  it('re-checks the current password with the session email, then updates it', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue({ data: {}, error: null });
+    mockAuth.updateUser.mockResolvedValue({ data: {}, error: null });
+
+    await expect(authService.changePassword(CHANGE)).resolves.toEqual({ ok: true });
+    expect(mockAuth.signInWithPassword).toHaveBeenCalledWith({
+      email: 'ada@example.com',
+      password: 'old-password',
+    });
+    expect(mockAuth.updateUser).toHaveBeenCalledWith({ password: 'new-password-1' });
+  });
+
+  it('never changes the password when the current password is wrong', async () => {
+    mockAuth.signInWithPassword.mockResolvedValue({
+      data: {},
+      error: new AuthApiError('bad', 400, 'invalid_credentials'),
+    });
+
+    await expect(authService.changePassword(CHANGE)).resolves.toEqual({
+      ok: false,
+      error: 'wrong_current_password',
+    });
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
+  });
+
+  it('requires a signed-in session', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: null } });
+
+    await expect(authService.changePassword(CHANGE)).resolves.toEqual({
+      ok: false,
+      error: 'not_signed_in',
+    });
+    expect(mockAuth.signInWithPassword).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['same_password', 'same_password'],
+    ['weak_password', 'weak_password'],
+    ['reauthentication_needed', 'reauthentication_needed'],
+  ])('reports the provider error %s as %s', async (providerCode, expected) => {
+    mockAuth.signInWithPassword.mockResolvedValue({ data: {}, error: null });
+    mockAuth.updateUser.mockResolvedValue({
+      data: {},
+      error: new AuthApiError('rejected', 422, providerCode),
+    });
+
+    await expect(authService.changePassword(CHANGE)).resolves.toEqual({
+      ok: false,
+      error: expected,
+    });
+  });
+});
+
+describe('authService.signOutOtherDevices', () => {
+  it('signs out every session except this one', async () => {
+    mockAuth.signOut.mockResolvedValue({ error: null });
+
+    await expect(authService.signOutOtherDevices()).resolves.toEqual({ ok: true });
+    expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'others' });
   });
 });
