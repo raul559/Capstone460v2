@@ -1,4 +1,10 @@
-import { deleteAnalysis, fetchAnalysis, fetchAnalysisImage, fetchAnalysisPage } from '@/api/analyses';
+import {
+  createAnalysis,
+  deleteAnalysis,
+  fetchAnalysis,
+  fetchAnalysisImage,
+  fetchAnalysisPage,
+} from '@/api/analyses';
 import { ApiError } from '@/api/v2-client';
 
 const ID = '3f1c2a4e-8b7d-4e6f-9a1b-2c3d4e5f6a7b';
@@ -62,4 +68,73 @@ it('accepts an https signed link', async () => {
   respond(200, { url, expires_at: '2026-12-03T18:10:00Z' });
 
   await expect(fetchAnalysisImage('token', ID)).resolves.toMatchObject({ url });
+});
+
+describe('createAnalysis', () => {
+  const photo = { uri: 'file:///photo.jpg', name: 'skin-image.jpg', type: 'image/jpeg' };
+  const intake = {
+    rapid_change: 'yes',
+    bleeding: 'no',
+    itching: 'not_sure',
+    pain: 'no',
+    age_range: '30_49',
+    sex_at_birth: undefined,
+  } as const;
+  const completed = {
+    id: ID,
+    status: 'completed',
+    created_at: '2026-12-08T10:00:00Z',
+    completed_at: '2026-12-08T10:00:05Z',
+    risk_level: 'high_risk',
+    failure_code: null,
+    model_version: 'resnet50-v4',
+    rule_set_version: 'cf-rules-v1',
+    preprocessing_version: 'preproc-v1',
+    predictions: [{ label: 'mel', rank: 1, probability: 0.8 }],
+  };
+
+  it('posts the photo and answered fields as multipart with the idempotency key', async () => {
+    respond(201, completed);
+
+    await expect(createAnalysis('token', photo, intake, 'key-1')).resolves.toMatchObject({
+      status: 'completed',
+      risk_level: 'high_risk',
+    });
+
+    const { url, init } = lastRequest();
+    expect(url).toMatch(/\/api\/v2\/analyses$/);
+    expect(init.method).toBe('POST');
+    expect(init.headers['Idempotency-Key']).toBe('key-1');
+    expect(init.headers['Content-Type']).toBeUndefined();
+    const form = init.body as FormData;
+    expect(form.get('rapid_change')).toBe('yes');
+    expect(form.get('itching')).toBe('not_sure');
+    expect(form.get('age_range')).toBe('30_49');
+    expect(form.has('sex_at_birth')).toBe(false);
+    expect(form.has('image')).toBe(true);
+  });
+
+  it.each([
+    [422, 'invalid_image', 'invalid_image'],
+    [422, 'validation_error', 'validation_error'],
+    [503, 'model_unavailable', 'model_unavailable'],
+    [503, 'service_unavailable', 'service_unavailable'],
+    [413, 'image_too_large', 'image_too_large'],
+    [415, 'unsupported_image_type', 'unsupported_image_type'],
+  ])('maps HTTP %i with server code %s to %s', async (status, serverCode, expected) => {
+    respond(status, { error: { code: serverCode, message: 'never shown' } });
+
+    const error = await createAnalysis('token', photo, intake, 'key-1').catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as ApiError).code).toBe(expected);
+  });
+
+  it('ignores server codes it does not know and falls back to the status', async () => {
+    respond(422, { error: { code: 'made_up_code', message: 'x' } });
+
+    const error = await createAnalysis('token', photo, intake, 'key-1').catch((e: unknown) => e);
+
+    expect((error as ApiError).code).toBe('validation_error');
+  });
 });

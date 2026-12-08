@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { ANALYSIS_REQUEST_TIMEOUT_MS } from '@/api/config';
 import { requestV2 } from '@/api/v2-client';
 
 // Mirrors services/api/app/schemas/analysis.py.
@@ -45,6 +46,28 @@ const imageLinkSchema = z.object({
   expires_at: z.string(),
 });
 
+type SymptomAnswer = 'yes' | 'no' | 'not_sure';
+
+/**
+ * Mirrors services/api/app/schemas/analysis_request.py (IntakeForm). The four
+ * symptoms are required so an unanswered one never silently becomes "no";
+ * optional fields are left out when skipped, never filled in.
+ */
+export type AnalysisIntake = {
+  rapid_change: SymptomAnswer;
+  bleeding: SymptomAnswer;
+  itching: SymptomAnswer;
+  pain: SymptomAnswer;
+  family_history?: SymptomAnswer;
+  age_range?: 'under_30' | '30_49' | '50_69' | '70_plus' | 'prefer_not_to_say';
+  sex_at_birth?: 'female' | 'male' | 'prefer_not_to_say';
+  body_location?: 'head_neck' | 'trunk' | 'upper_extremity' | 'lower_extremity' | 'other';
+  duration_range?: 'under_1_month' | '1_to_12_months' | 'over_1_year' | 'not_sure';
+};
+
+/** The photo as React Native's FormData expects it: a local file URI. */
+export type AnalysisPhoto = { uri: string; name: string; type: string };
+
 export type AnalysisStatus = z.infer<typeof statusSchema>;
 export type AnalysisSummary = z.infer<typeof summarySchema>;
 export type AnalysisPage = z.infer<typeof pageSchema>;
@@ -79,5 +102,32 @@ export function deleteAnalysis(accessToken: string, id: string): Promise<undefin
     method: 'DELETE',
     accessToken,
     schema: z.undefined(),
+  });
+}
+
+/**
+ * Uploads the photo and intake and returns the saved analysis (completed or
+ * failed). Reuse the same idempotencyKey when retrying one submission so the
+ * server returns the existing analysis instead of creating a second one.
+ */
+export function createAnalysis(
+  accessToken: string,
+  photo: AnalysisPhoto,
+  intake: AnalysisIntake,
+  idempotencyKey: string,
+): Promise<AnalysisDetail> {
+  const form = new FormData();
+  // React Native reads { uri, name, type } as a file part; the DOM type does not know this shape.
+  form.append('image', photo as unknown as Blob);
+  for (const [field, value] of Object.entries(intake)) {
+    if (value !== undefined) form.append(field, value);
+  }
+  return requestV2('/analyses', {
+    method: 'POST',
+    body: form,
+    headers: { 'Idempotency-Key': idempotencyKey },
+    accessToken,
+    schema: detailSchema,
+    timeoutMs: ANALYSIS_REQUEST_TIMEOUT_MS,
   });
 }
