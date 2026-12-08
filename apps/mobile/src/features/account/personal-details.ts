@@ -38,6 +38,7 @@ export const PROFILE_ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   unsupported_image_type: 'Something went wrong. Please try again.',
   invalid_image: 'Something went wrong. Please try again.',
   model_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',
+  assistant_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',
   timeout: 'That took too long. Check your connection and try again.',
   network: "Couldn't reach SkinAI. Check your connection and try again.",
   invalid_response: 'Something went wrong. Please try again.',

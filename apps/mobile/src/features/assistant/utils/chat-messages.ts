@@ -6,11 +6,18 @@ export type ChatMessage = {
   sender: 'user' | 'assistant';
   imageUri?: string;
   feedback?: Feedback;
+  /** pending: waiting for the reply. failed: the reply could not be fetched. */
+  status?: 'pending' | 'failed';
+  /** On a failed reply: the question to send again. */
+  retryText?: string;
 };
 
-// Placeholder until the assistant service is connected to the backend.
-export const ASSISTANT_REPLY =
-  'Thanks for your message! The SkinAI chat service is not connected yet. Once backend integration is complete, you will be able to receive personalized educational responses.';
+/** The conversation so far, as the API takes it: settled messages only. */
+export function toHistory(messages: ChatMessage[]): { role: 'user' | 'assistant'; text: string }[] {
+  return messages
+    .filter((m) => m.status === undefined)
+    .map((m) => ({ role: m.sender, text: m.text }));
+}
 
 /**
  * The opening messages. With an intro (the conversation's context), the

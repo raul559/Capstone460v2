@@ -41,6 +41,18 @@ export function knownCondition(code: string | undefined): string | undefined {
   return normalized && Object.hasOwn(predictionLabels, normalized) ? normalized : undefined;
 }
 
+/**
+ * What each question is sent about. Only a loaded analysis (the user's own,
+ * checked by the server) or a known condition; otherwise general questions.
+ */
+export function contextSubject(
+  context: ChatContext | null,
+): { analysisId?: string; condition?: string } {
+  if (context?.kind === 'analysis') return { analysisId: context.analysis.id };
+  if (context?.kind === 'condition') return { condition: context.code };
+  return {};
+}
+
 /** The chat topic shown in the session card. */
 export function contextTopic(context: ChatContext | null, hasImage: boolean): string {
   if (context?.kind === 'analysis') return 'Questions about your result';

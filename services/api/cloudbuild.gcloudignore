@@ -1,0 +1,23 @@
+# What `gcloud builds submit` uploads for services/api/cloudbuild.yaml
+# (passed with --ignore-file). Same allow-list as Dockerfile.dockerignore, in
+# gitignore syntax: never .env files, local tool settings, the mobile app,
+# legacy code, or datasets.
+/*
+!/intelligence/
+!/models/
+/models/*
+!/models/manifest.json
+!/scripts/
+/scripts/*
+!/scripts/models/
+!/services/
+/services/*
+!/services/api/
+**/.env
+**/.env.*
+**/.venv/
+**/__pycache__/
+**/*.egg-info/
+**/.pytest_cache/
+**/.ruff_cache/
+/services/api/tests/
