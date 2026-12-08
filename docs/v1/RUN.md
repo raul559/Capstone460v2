@@ -20,7 +20,7 @@ Wait for: `Running on http://localhost:3720`
 ## TERMINAL 2️⃣ - Frontend
 
 ```bash
-cd apps/web-v1
+cd legacy/v1-web
 npm run dev
 ```
 
