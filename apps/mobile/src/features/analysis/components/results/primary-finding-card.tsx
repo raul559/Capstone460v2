@@ -1,10 +1,16 @@
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
+import { TextLink } from '@/components/ui/text-link';
+import { FontSize, LineHeight, Radius, Shadows, Spacing, type ThemePalette } from '@/constants/theme';
 import { DEFAULT_PREDICTION_DESCRIPTION, formatConfidencePercent, predictionDescriptions, predictionLabels, riskLabels } from '@/features/analysis/utils/prediction-labels';
 import { useTheme } from '@/hooks/use-theme';
+import { RiskPill } from '@/features/analysis/components/results/risk-pill';
 import type { SkinPrediction } from '@/types/skin-analysis';
+
+const FINDING_TITLE_SIZE = 22;
+const CODE_BADGE_RADIUS = 6;
 
 type Props = {
   prediction: SkinPrediction;
@@ -39,22 +45,21 @@ export function PrimaryFindingCard({ prediction, riskScore }: Props) {
       </ThemedText>
 
       <View style={styles.confidenceRow}>
-        <View style={styles.confidenceBadge}>
-          <ThemedText style={styles.confidenceText}>
-            Confidence: {formatConfidencePercent(prediction.confidence)}%
-          </ThemedText>
-        </View>
-      </View>
-
-      <View style={styles.riskBadge}>
-        <ThemedText style={styles.riskText}>
-          {risk}
+        <RiskPill riskScore={riskScore} label={risk} />
+        <ThemedText style={styles.confidenceText}>
+          Confidence: {formatConfidencePercent(prediction.confidence)}%
         </ThemedText>
       </View>
 
-      <ThemedText style={styles.learnMore}>
+      <ThemedText style={styles.disclaimer}>
         Preliminary AI finding · Not a diagnosis
       </ThemedText>
+
+      <TextLink
+        label="Learn more about this condition"
+        accessibilityHint="Opens general information about this condition"
+        onPress={() => router.push({ pathname: '/learn-more', params: { code } })}
+      />
     </View>
   );
 }
@@ -63,81 +68,70 @@ function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
     findingCard: {
       backgroundColor: colors.backgroundElement,
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: 18,
-      padding: 18,
-      marginBottom: 20,
-      elevation: 4,
+      borderRadius: Radius.panel,
+      padding: Spacing.three,
+      boxShadow: Shadows.card,
     },
     findingHeader: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: 10,
+      marginBottom: Spacing.three,
     },
     sectionLabel: {
       color: colors.text,
-      fontSize: 10,
+      fontSize: FontSize.caption,
+      lineHeight: FontSize.caption * 1.2,
       fontWeight: 'bold',
-      letterSpacing: 1,
+      letterSpacing: 0.5,
     },
     codeBadge: {
       backgroundColor: colors.text,
-      borderRadius: 6,
-      paddingVertical: 5,
-      paddingHorizontal: 9,
+      borderRadius: CODE_BADGE_RADIUS,
+      paddingVertical: Spacing.one,
+      paddingHorizontal: Spacing.two,
     },
     codeText: {
       color: colors.backgroundElement,
-      fontSize: 10,
+      fontSize: FontSize.caption,
+      lineHeight: FontSize.caption * 1.2,
       fontWeight: 'bold',
     },
     findingTitle: {
       color: colors.text,
-      fontSize: 23,
+      fontSize: FINDING_TITLE_SIZE,
+      lineHeight: FINDING_TITLE_SIZE * 1.2,
       fontWeight: 'bold',
-      marginBottom: 10,
+      marginBottom: Spacing.two,
     },
     description: {
       color: colors.textSecondary,
-      fontSize: 13,
-      lineHeight: 20,
-      marginBottom: 12,
+      fontSize: FontSize.label,
+      lineHeight: LineHeight.small,
+      fontWeight: 'normal',
+      marginBottom: Spacing.two,
     },
     confidenceRow: {
       flexDirection: 'row',
-      marginBottom: 12,
-    },
-    confidenceBadge: {
-      backgroundColor: colors.backgroundSelected,
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: 12,
-      paddingVertical: 8,
-      paddingHorizontal: 12,
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: Spacing.two,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.border,
+      paddingTop: Spacing.two,
+      marginBottom: Spacing.two,
     },
     confidenceText: {
       color: colors.accent,
-      fontSize: 11,
+      fontSize: FontSize.footnote,
+      lineHeight: FontSize.footnote * 1.4,
       fontWeight: '600',
     },
-    riskBadge: {
-      alignSelf: 'flex-start',
-      backgroundColor: colors.accent,
-      borderRadius: 12,
-      paddingVertical: 8,
-      paddingHorizontal: 14,
-      marginBottom: 10,
-    },
-    riskText: {
-      color: colors.white,
-      fontSize: 12,
-      fontWeight: 'bold',
-    },
-    learnMore: {
+    disclaimer: {
       color: colors.textSecondary,
-      fontSize: 11,
+      fontSize: FontSize.footnote,
+      lineHeight: FontSize.footnote * 1.4,
+      marginBottom: Spacing.three,
     },
   });
 }

@@ -1,47 +1,28 @@
 import { StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { FontSize, LineHeight } from '@/constants/theme';
 
 type Props = {
   hasImage: boolean;
 };
 
+/** Status caption under the Analyze button. */
 export function UploadFooter({ hasImage }: Props) {
-  const styles = createStyles(useTheme());
-
   return (
-    <>
-      <ThemedText style={styles.footerText}>
-        {hasImage
-          ? 'Ready to analyze · Educational use only'
-          : 'Select an image to continue · Educational use only'}
-      </ThemedText>
-
-      <ThemedText style={styles.disclaimer}>
-        SkinAI is an educational tool and does not provide a
-        medical diagnosis. Consult a healthcare professional
-        about concerning or changing lesions.
-      </ThemedText>
-    </>
+    <ThemedText themeColor="textSecondary" style={styles.caption}>
+      {hasImage
+        ? 'Ready to analyze · Educational use only'
+        : 'Select an image to continue · Educational use only'}
+    </ThemedText>
   );
 }
 
-function createStyles(colors: ThemePalette) {
-  return StyleSheet.create({
-    footerText: {
-      color: colors.textSecondary,
-      fontSize: 11,
-      textAlign: 'center',
-      marginTop: 10,
-    },
-    disclaimer: {
-      color: colors.textSecondary,
-      fontSize: 11,
-      textAlign: 'center',
-      marginTop: 20,
-      lineHeight: 17,
-    },
-  });
-}
+const styles = StyleSheet.create({
+  caption: {
+    fontSize: FontSize.footnote,
+    lineHeight: LineHeight.small,
+    fontWeight: 'normal',
+    textAlign: 'center',
+  },
+});

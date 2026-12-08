@@ -1,75 +1,55 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
+import { Icon } from '@/components/ui/icon';
+import { FontSize, Layout, Opacity, Radius, Shadows, type ThemePalette } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-const SUGGESTED_QUESTION = 'What changes should I look out for?';
+const CHEVRON_SIZE = 18;
 
 type ChatSuggestionProps = {
+  question: string;
   onSelect: (question: string) => void;
 };
 
-export function ChatSuggestion({ onSelect }: ChatSuggestionProps) {
-  const styles = createChatSuggestionStyles(useTheme());
+/** Tappable suggested question that sends itself as the next message. */
+export function ChatSuggestion({ question, onSelect }: ChatSuggestionProps) {
+  const colors = useTheme();
+  const styles = createStyles(colors);
 
   return (
-    <View style={styles.suggestionSection}>
-      <ThemedText style={styles.suggestionLabel}>
-        SUGGESTED QUESTION
-      </ThemedText>
-
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => onSelect(SUGGESTED_QUESTION)}
-        style={({ pressed }) => [
-          styles.suggestionChip,
-          pressed && styles.buttonPressed,
-        ]}
-      >
-        <ThemedText style={styles.suggestionText}>
-          {SUGGESTED_QUESTION}
-        </ThemedText>
-        <ThemedText style={styles.suggestionArrow}>›</ThemedText>
-      </Pressable>
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint="Sends this question to the assistant"
+      onPress={() => onSelect(question)}
+      style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
+    >
+      <ThemedText style={styles.text}>{question}</ThemedText>
+      <Icon name="chevronRight" size={CHEVRON_SIZE} color={colors.text} />
+    </Pressable>
   );
 }
 
-function createChatSuggestionStyles(colors: ThemePalette) {
+function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
-    suggestionSection: {
-      gap: 9,
-      marginTop: 3,
-    },
-    suggestionLabel: {
-      color: colors.textSecondary,
-      fontSize: 10,
-      fontWeight: '700',
-      letterSpacing: 1,
-    },
-    suggestionChip: {
+    chip: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      gap: Layout.cardGap,
       backgroundColor: colors.backgroundElement,
-      borderColor: colors.border,
-      borderWidth: 1,
-      borderRadius: 12,
-      paddingHorizontal: 13,
-      paddingVertical: 12,
+      borderRadius: Radius.card,
+      padding: Layout.cardPadding,
+      boxShadow: Shadows.card,
     },
-    suggestionText: {
-      color: colors.accent,
-      fontSize: 12,
-      fontWeight: '600',
+    text: {
+      flex: 1,
+      fontSize: FontSize.label,
+      lineHeight: FontSize.label * 1.2,
+      fontWeight: 'bold',
     },
-    suggestionArrow: {
-      color: colors.accent,
-      fontSize: 20,
-    },
-    buttonPressed: {
-      opacity: 0.7,
+    pressed: {
+      opacity: Opacity.pressed,
     },
   });
 }

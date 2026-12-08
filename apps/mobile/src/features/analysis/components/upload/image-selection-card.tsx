@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import type { ThemePalette } from '@/constants/theme';
+import { Radius, Spacing, type ThemePalette } from '@/constants/theme';
 import { ImageSourceOptions } from '@/features/analysis/components/upload/image-source-options';
 import { SelectedImagePreview } from '@/features/analysis/components/upload/selected-image-preview';
 import { useTheme } from '@/hooks/use-theme';
@@ -12,12 +12,8 @@ type Props = {
   onOpenCamera: () => void;
 };
 
-export function ImageSelectionCard({
-  imageUri,
-  isAnalyzing,
-  onChooseImage,
-  onOpenCamera,
-}: Props) {
+/** Dashed drop zone that shows the source options, or the preview once an image is chosen. */
+export function ImageSelectionCard({ imageUri, isAnalyzing, onChooseImage, onOpenCamera }: Props) {
   const styles = createStyles(useTheme());
 
   return (
@@ -43,12 +39,14 @@ function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
     selectionCard: {
       alignItems: 'center',
+      gap: Spacing.two,
       backgroundColor: colors.backgroundElement,
       borderColor: colors.accent,
       borderWidth: 1,
-      borderRadius: 18,
-      padding: 22,
-      marginBottom: 17,
+      borderStyle: 'dashed',
+      borderRadius: Radius.panel,
+      paddingHorizontal: Spacing.three,
+      paddingVertical: Spacing.four,
     },
   });
 }

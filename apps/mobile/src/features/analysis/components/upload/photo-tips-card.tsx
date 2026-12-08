@@ -1,66 +1,51 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Card } from '@/components/ui/card';
+import { Icon } from '@/components/ui/icon';
+import type { IconName } from '@/constants/icons';
+import { FontSize, LineHeight, Spacing } from '@/constants/theme';
 
-const PHOTO_TIPS = [
-  'Use even, natural lighting.',
-  'Keep one area centered and in focus.',
-  'Avoid faces and identifying details.',
+const TIP_ICON_SIZE = 16;
+
+const PHOTO_TIPS: readonly { icon: IconName; text: string }[] = [
+  { icon: 'sun', text: 'Use even, natural lighting.' },
+  { icon: 'scanEye', text: 'Keep one area centered and in focus.' },
+  { icon: 'userX', text: 'Avoid faces and identifying details.' },
 ];
 
 export function PhotoTipsCard() {
-  const styles = createStyles(useTheme());
-
   return (
-    <View style={styles.infoCard}>
-      <ThemedText style={styles.infoTitle}>
-        Tips for a successful photo
-      </ThemedText>
+    <Card variant="panel">
+      <ThemedText style={styles.title}>Tips for a successful photo</ThemedText>
 
       {PHOTO_TIPS.map((tip) => (
-        <View key={tip} style={styles.tipRow}>
-          <ThemedText style={styles.tipIcon}>✓</ThemedText>
-          <ThemedText style={styles.tipText}>
-            {tip}
+        <View key={tip.text} style={styles.tipRow}>
+          <Icon name={tip.icon} size={TIP_ICON_SIZE} />
+          <ThemedText themeColor="textSecondary" style={styles.tipText}>
+            {tip.text}
           </ThemedText>
         </View>
       ))}
-    </View>
+    </Card>
   );
 }
 
-function createStyles(colors: ThemePalette) {
-  return StyleSheet.create({
-    infoCard: {
-      backgroundColor: colors.backgroundElement,
-      borderRadius: 18,
-      padding: 16,
-      marginBottom: 17,
-      elevation: 3,
-    },
-    infoTitle: {
-      color: colors.text,
-      fontSize: 14,
-      fontWeight: 'bold',
-      marginBottom: 12,
-    },
-    tipRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      marginBottom: 12,
-    },
-    tipIcon: {
-      color: colors.accent,
-      fontSize: 16,
-      fontWeight: 'bold',
-      marginRight: 10,
-    },
-    tipText: {
-      color: colors.textSecondary,
-      fontSize: 12,
-      flex: 1,
-    },
-  });
-}
+const styles = StyleSheet.create({
+  title: {
+    fontSize: FontSize.body,
+    lineHeight: LineHeight.body,
+    fontWeight: 'bold',
+  },
+  tipRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  tipText: {
+    flex: 1,
+    fontSize: FontSize.small,
+    lineHeight: LineHeight.small,
+    fontWeight: 'normal',
+  },
+});

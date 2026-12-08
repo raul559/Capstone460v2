@@ -1,79 +1,85 @@
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from '@/components/themed-text';
-import type { ThemePalette } from '@/constants/theme';
-import { ChatHeader } from '@/features/assistant/components/chat-header';
+import { IconButton } from '@/components/ui/icon-button';
+import { NoticeCard } from '@/components/ui/notice-card';
+import { ProjectFooter } from '@/components/ui/project-footer';
+import { ScreenHeader } from '@/components/ui/screen-header';
+import { SectionLabel } from '@/components/ui/section-label';
+import { Layout, Spacing, type ThemePalette } from '@/constants/theme';
 import { ChatInputBar } from '@/features/assistant/components/chat-input-bar';
 import { ChatMessageItem } from '@/features/assistant/components/chat-message-item';
-import { ChatProjectFooter } from '@/features/assistant/components/chat-project-footer';
 import { ChatSessionCard } from '@/features/assistant/components/chat-session-card';
 import { ChatSuggestion } from '@/features/assistant/components/chat-suggestion';
+import { SUGGESTED_QUESTION } from '@/features/assistant/constants';
 import { useChatMessages } from '@/features/assistant/hooks/use-chat-messages';
 import { useTheme } from '@/hooks/use-theme';
 
+const IOS_KEYBOARD_OFFSET = 10;
+
 export default function ChatScreen() {
-  const styles = createChatScreenStyles(useTheme());
-
-  const params = useLocalSearchParams<{
-    imageUri?: string;
-    from?: string;
-  }>();
-
-  const imageUri =
-    typeof params.imageUri === 'string' ? params.imageUri : undefined;
-
-  const openedFromResults = params.from === 'results';
+  const styles = createStyles(useTheme());
+  const params = useLocalSearchParams<{ imageUri?: string }>();
+  const imageUri = typeof params.imageUri === 'string' ? params.imageUri : undefined;
 
   const { message, setMessage, messages, sendMessage, updateFeedback } =
     useChatMessages(imageUri);
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <KeyboardAvoidingView
         style={styles.container}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 10 : 0}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? IOS_KEYBOARD_OFFSET : 0}
       >
-        <ChatHeader showBackButton={openedFromResults} />
+        <View style={styles.header}>
+          <ScreenHeader
+            title="SkinAI chat"
+            variant="page"
+            trailing={
+              <IconButton
+                variant="plain"
+                icon="circleHelp"
+                accessibilityLabel="About SkinAI"
+                onPress={() => router.push('/about')}
+              />
+            }
+          />
+        </View>
 
         <ScrollView
-          style={styles.chatArea}
-          contentContainerStyle={styles.chatContent}
+          style={styles.scroll}
+          contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <ChatSessionCard />
+          <NoticeCard title="Learning assistant, not a diagnosis">
+            Answers explain general skin-health information. They do not assess risk, change your
+            analysis result, or replace a dermatologist.
+          </NoticeCard>
 
-          <ThemedText style={styles.dateLabel}>
-            CONVERSATION
-          </ThemedText>
+          <SectionLabel label="Current session" />
+          <ChatSessionCard hasImage={Boolean(imageUri)} />
 
+          <SectionLabel label="Conversation" />
           {messages.map((item) => (
-            <ChatMessageItem
-              key={item.id}
-              message={item}
-              onFeedback={updateFeedback}
-            />
+            <ChatMessageItem key={item.id} message={item} onFeedback={updateFeedback} />
           ))}
 
-          <ChatSuggestion onSelect={sendMessage} />
+          <SectionLabel label="Suggested question" />
+          <ChatSuggestion question={SUGGESTED_QUESTION} onSelect={sendMessage} />
 
-          <ChatProjectFooter />
+          <ProjectFooter />
         </ScrollView>
 
-        <ChatInputBar
-          value={message}
-          onChangeText={setMessage}
-          onSend={sendMessage}
-        />
+        <ChatInputBar value={message} onChangeText={setMessage} onSend={sendMessage} />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
-function createChatScreenStyles(colors: ThemePalette) {
+function createStyles(colors: ThemePalette) {
   return StyleSheet.create({
     safeArea: {
       flex: 1,
@@ -81,22 +87,20 @@ function createChatScreenStyles(colors: ThemePalette) {
     },
     container: {
       flex: 1,
-      backgroundColor: colors.background,
     },
-    chatArea: {
+    header: {
+      paddingHorizontal: Layout.screenPadding,
+      paddingTop: Layout.screenPaddingTop,
+      paddingBottom: Spacing.two,
+    },
+    scroll: {
       flex: 1,
-      backgroundColor: colors.background,
     },
-    chatContent: {
-      padding: 16,
-      gap: 18,
-    },
-    dateLabel: {
-      color: colors.textSecondary,
-      fontSize: 10,
-      fontWeight: '700',
-      textAlign: 'center',
-      letterSpacing: 1.2,
+    content: {
+      paddingHorizontal: Layout.screenPadding,
+      paddingTop: Spacing.two,
+      paddingBottom: Layout.screenPaddingBottom,
+      gap: Layout.cardGap,
     },
   });
 }

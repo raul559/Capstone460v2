@@ -3,10 +3,10 @@ FROM node:20-slim AS frontend-builder
 
 WORKDIR /frontend
 
-COPY apps/web-v1/package.json ./
+COPY legacy/v1-web/package.json ./
 RUN npm install
 
-COPY apps/web-v1/ ./
+COPY legacy/v1-web/ ./
 
 # VITE_API_BASE_URL must be set at build time (baked into the bundle by Vite)
 # Pass it with: docker build --build-arg VITE_API_BASE_URL=https://your-python-service-url
