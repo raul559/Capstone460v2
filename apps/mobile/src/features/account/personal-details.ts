@@ -30,6 +30,8 @@ export const PERSONAL_DETAILS_COPY = {
 export const PROFILE_ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   unauthorized: 'Your session has ended. Sign in again, then try once more.',
   validation_error: 'Check the names and try again.',
+  bad_request: 'Something went wrong. Please try again.',
+  not_found: 'Your account could not be found. Sign in again.',
   service_unavailable: 'SkinAI is temporarily unavailable. Please try again soon.',
   timeout: 'That took too long. Check your connection and try again.',
   network: "Couldn't reach SkinAI. Check your connection and try again.",
