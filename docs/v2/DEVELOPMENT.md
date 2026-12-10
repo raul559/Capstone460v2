@@ -31,9 +31,119 @@ python scripts/development/start_app.py --model   # also install TensorFlow to r
 
 The manual steps below are what the script runs.
 
+## Teammate setup (first run on a new computer)
+
+Commands are given for PowerShell (Windows) first, then Bash (Mac, Linux, Git
+Bash). Run them from the repository root unless a line says otherwise.
+
+### 1. Install the tools
+
+| Tool | Version | Notes |
+|---|---|---|
+| Git | any | to clone the repository |
+| Node.js | 22 | newer majors (for example 26) are untested and Metro has crashed on them |
+| Python | 3.12 or 3.13 | TensorFlow does not support 3.14 yet |
+
+The GitHub CLI is **not** required. The model download script uses plain
+HTTPS.
+
+Check the versions:
+
+```powershell
+git --version; node --version; python --version
+```
+
+### 2. Clone the repository
+
+```powershell
+git clone https://github.com/raul559/Capstone460v2.git
+cd Capstone460v2
+```
+
+### 3. Create the two `.env` files
+
+Both are Git-ignored, so a clone does not include them. Without
+`services/api/.env`, the start script stops with
+`services/api/.env is missing`.
+
+```powershell
+Copy-Item services\api\.env.example services\api\.env
+Copy-Item apps\mobile\.env.example apps\mobile\.env
+```
+
+```bash
+cp services/api/.env.example services/api/.env
+cp apps/mobile/.env.example apps/mobile/.env
+```
+
+Fill in the values (never commit them, and never put a backend secret in
+`apps/mobile/.env`):
+
+| File | Variable | Source |
+|---|---|---|
+| `services/api/.env` | `DATABASE_URL` | The Supabase project's database settings. Session pooler or direct, port 5432, user `skinai_api`. A secret: get it from the project owner through a password manager. |
+| `services/api/.env` | `SUPABASE_URL` | Supabase API settings. Not a secret. |
+| `services/api/.env` | `SUPABASE_SERVICE_ROLE_KEY` | Supabase API settings. A secret that bypasses row-level security. |
+| `services/api/.env` | `SUPABASE_STORAGE_BUCKET`, `SIGNED_URL_TTL_SECONDS`, `CORS_ORIGINS` | Copy the example's values or the project owner's. |
+| `services/api/.env` | `GEMINI_API_KEY` | Optional. Your own key from a Google Cloud project with billing on. Without it only the chat assistant is off. |
+| `apps/mobile/.env` | `EXPO_PUBLIC_API_V2_URL` | `http://localhost:8000` for the web preview. |
+| `apps/mobile/.env` | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase API settings. Public, not secrets. |
+
+Use a development Supabase project, never the production one. If teammates
+share one project, their test accounts and analyses share it too. A free
+project pauses when idle: open its dashboard to wake it.
+
+### 4. Start the project
+
+```powershell
+python scripts\development\start_app.py --web --model
+```
+
+```bash
+python scripts/development/start_app.py --web --model
+```
+
+The first run creates the API virtual environment, installs the Python and
+npm packages, installs TensorFlow, and checks the database, which takes
+several minutes. If the model file is missing, download and verify it (217 MB,
+SHA-256 checked) and start again:
+
+```powershell
+python scripts\models\download_model_artifact.py
+```
+
+Without `--model` everything works except analyses, which answer 503
+`model_unavailable`.
+
+### 5. Check that it works
+
+```powershell
+curl.exe http://localhost:8000/api/v2/health
+```
+
+The answer is `{"status":"ok"}`. Then open `http://localhost:8081`, register,
+and run a scan. Ctrl+C in the terminal stops both servers.
+
+### Common problems
+
+| Message or symptom | Cause and fix |
+|---|---|
+| `services/api/.env is missing` | Step 3 was skipped. |
+| Database check fails within about 10 s | Wrong `DATABASE_URL` (use port 5432, not 6543, and user `skinai_api`), or the Supabase project is paused. |
+| `Port 8081 is being used by another process` | An old Expo is still running. Stop it, or find the owner with `netstat -ano \| findstr :8081`. |
+| Node crash with a V8 stack trace | Use Node 22. |
+| PowerShell blocks `Activate.ps1` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. Not needed when using `start_app.py`. |
+| Analyses answer 503 | The model is not installed: add `--model` and download it. |
+| Chat assistant answers 503 | No `GEMINI_API_KEY`. |
+
 ## Install
 
 Mobile app (Node 22):
+
+```powershell
+cd apps\mobile
+npm ci
+```
 
 ```bash
 cd apps/mobile
@@ -42,6 +152,13 @@ npm ci
 
 API (Python 3.12 or 3.13; TensorFlow does not support 3.14 yet). The API
 imports the intelligence package from `intelligence/`, so install both:
+
+```powershell
+cd services\api
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ..\..\intelligence -e ".[dev]"
+```
 
 ```bash
 cd services/api
@@ -54,10 +171,18 @@ To run real analyses, also install TensorFlow and download the model
 (`models/README.md`), or use `start_app.py --model`, which does the install and
 tells you the download command if the file is missing:
 
+```powershell
+pip install -e "..\..\intelligence[inference]"
+python ..\..\scripts\models\download_model_artifact.py
+```
+
 ```bash
 pip install -e "../../intelligence[inference]"
-gh release download model-resnet50-v4 -D ../../models/artifacts
+python ../../scripts/models/download_model_artifact.py
 ```
+
+(`gh release download model-resnet50-v4 -D models/artifacts` from the
+repository root also works if the GitHub CLI is installed.)
 
 The API verifies the model's checksum and loads it once at startup (about 8 s).
 If TensorFlow or the file is missing, or the checksum does not match, the
